@@ -1,0 +1,196 @@
+services:
+  postgres:
+    image: malisper/pgrust:latest
+    container_name: maroshop-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: maroshop_us
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env.local}"
+      POSTGRES_DB: maroshopdb
+      # Rust-based pg aims to default-fast; keep checkpoint/background writer
+      # settings low-impact for an app/dev workload rather than bulk bulk loads.
+    command:
+      - postgres
+      - -c
+      - wal_level=logical
+      - -c
+      - max_wal_size=2GB
+      - -c
+      - min_wal_size=512MB
+      - -c
+      - shared_buffers=2GB
+      - -c
+      - effective_cache_size=6GB
+      - -c
+      - work_mem=256MB
+      - -c
+      - maintenance_work_mem=1GB
+      - -c
+      - checkpoint_completion_target=0.9
+      - -c
+      - checkpoint_timeout=15min
+      - -c
+      - wal_buffers=64MB
+      - -c
+      - default_statistics_target=100
+      - -c
+      - random_page_cost=1.1
+      - -c
+      - effective_io_concurrency=200
+      - -c
+      - max_parallel_workers_per_gather=4
+      - -c
+      - max_parallel_workers=8
+      - -c
+      - max_parallel_maintenance_workers=4
+      - -c
+      - log_min_messages=warning
+      - -c
+      - log_min_duration_statement=1000
+    ports:
+      - "5432:5432"
+    volumes:
+      # Put the once-compose-per-project data dir onto a tmpfs-backed or
+      # fast local disk. Using a named volume on the host is the simplest
+      # durable option; for pure speed on a dev box, tmpfs can be faster but
+      # is not durable across restarts.
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U maroshop_us -d maroshopdb || exit 1"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    deploy:
+      resources:
+        limits:
+          cpus: "4"
+          memory: 8G
+        reservations:
+          cpus: "1"
+          memory: 2G
+
+  redis:
+    image: redis:8.10.3-alpine
+    container_name: maroshop-redis
+    restart: unless-stopped
+    environment:
+      REDIS_PASSWORD: ${REDIS_PASSWORD:-maroshop_redis_dev}
+    command:
+      - redis-server
+      - --port
+      - "6379"
+      - --bind
+      - 0.0.0.0
+      - --protected-mode
+      - "yes"
+      - --requirepass
+      - ${REDIS_PASSWORD:-maroshop_redis_dev}
+      # ---- Persistence off: every fsync/fork is latency. This is a cache,
+      # ---- so we trade durability for raw speed (data is lost on restart).
+      - --appendonly
+      - "no"
+      - --save
+      - ""
+      # ---- Memory: cap it, never swap, evict keys instead of failing writes.
+      - --maxmemory
+      - 4gb
+      - --maxmemory-policy
+      - allkeys-lru
+      - --maxmemory-samples
+      - "10"
+      # ---- Threading / syscalls. io-threads only helps with >=4 cores and
+      # ---- read/parse-heavy traffic; reads are always threaded in Redis 8.
+      - --io-threads
+      - "4"
+      - --tcp-backlog
+      - "2048"
+      - --tcp-keepalive
+      - "60"
+      - --timeout
+      - "0"
+      - --maxclients
+      - "10000"
+      # ---- Keep the main thread fast: reclaim/free memory off-thread and
+      # ---- avoid bursty expiry work blocking commands.
+      - --lazyfree-lazy-eviction
+      - "yes"
+      - --lazyfree-lazy-expire
+      - "yes"
+      - --lazyfree-lazy-server-del
+      - "yes"
+      - --lazyfree-lazy-user-del
+      - "yes"
+      - --lazyfree-lazy-user-flush
+      - "yes"
+      - --activedefrag
+      - "no"
+      - --hz
+      - "10"
+      - --dynamic-hz
+      - "yes"
+      - --disable-thp
+      - "yes"
+      - --jemalloc-bg-thread
+      - "yes"
+      - --loglevel
+      - warning
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli --no-auth-warning -a $$REDIS_PASSWORD ping | grep -q PONG"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 3s
+    deploy:
+      resources:
+        limits:
+          cpus: "4"
+          memory: 6G
+        reservations:
+          cpus: "0.5"
+          memory: 1G
+
+  rustfs:
+    image: ghcr.io/rustfs/rustfs:latest
+    container_name: maroshop-rustfs
+    restart: unless-stopped
+    environment:
+      RUSTFS_ADDRESS: ":9000"
+      RUSTFS_CONSOLE_ADDRESS: ":9001"
+      RUSTFS_ROOT_USER: ${RUSTFS_ROOT_USER:-admin}
+      RUSTFS_ROOT_PASSWORD: ${RUSTFS_ROOT_PASSWORD:-maroshop_rustfs_dev}
+      # Performance tuning: enable multi-threaded I/O, disable encryption for raw speed
+      RUSTFS_THREADS: "0"   # 0 = auto (use all cores)
+      RUSTFS_DISABLE_HTTP2: "false"
+    command:
+      - server
+      - /data
+      # Optional: enable erasure-code on multiple disks for performance; here single data dir
+    ports:
+      - "9000:9000"   # S3 API
+      - "9001:9001"   # Web console
+    volumes:
+      # Use a named volume on fast storage; for pure dev speed you could swap to tmpfs
+      - rustfs_data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:9000/minio/health/live || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    deploy:
+      resources:
+        limits:
+          cpus: "8"
+          memory: 16G
+        reservations:
+          cpus: "2"
+          memory: 4G
+
+volumes:
+  pg_data:
+    name: maroshop_pg_data
+  rustfs_data:
+    name: maroshop_rustfs_data

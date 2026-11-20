@@ -1,0 +1,34 @@
+{
+  "bundler": "vite",
+  "projectName": "maroshop",
+  "mode": "file-router",
+  "typescript": true,
+  "packageManager": "npm",
+  "includeExamples": false,
+  "tailwind": true,
+  "projectPreset": "default",
+  "routerOnly": false,
+  "addOnOptions": {
+    "drizzle": {
+      "database": "postgresql"
+    }
+  },
+  "git": true,
+  "install": true,
+  "intent": true,
+  "version": 1,
+  "framework": "react",
+  "chosenAddOns": [
+    "biome",
+    "nitro",
+    "compiler",
+    "db",
+    "form",
+    "mcp",
+    "shadcn",
+    "table",
+    "store",
+    "tanstack-query",
+    "drizzle"
+  ]
+}

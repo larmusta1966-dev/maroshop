@@ -33,14 +33,40 @@ Copy `.env.example` to `.env.local` and set:
 | `RESEND_API_KEY` | Resend API key. A *Sending access* key scoped to `marocshop.jp` is enough for the contact form. |
 | `RESEND_FROM_EMAIL` | Sender address, must be on `marocshop.jp`. Defaults to `contact@marocshop.jp`. |
 | `RESEND_TO_EMAIL` | Inbox that receives submissions. Defaults to the address in `RESEND_FROM_EMAIL`. |
+| `BETTER_AUTH_SECRET` | Secret used to sign and encrypt Better Auth data. Generate a unique value with `openssl rand -base64 32`. |
+| `BETTER_AUTH_URL` | Canonical app origin, such as `http://localhost:3000` locally and the HTTPS site URL in production. |
+| `BETTER_AUTH_TRUSTED_ORIGINS` | Comma-separated origins allowed to make auth requests. Include local and production origins as needed. |
+| `STORE_ADMIN_USER_ID` | User ID allowed into `/admin`. Set it only after the owner's first successful OTP sign-in. |
+| `REDIS_URL` | Redis connection URL used for atomic auth rate-limit counters. Sessions and OTP verification records stay in PostgreSQL. |
 
 The local Postgres service also reads `POSTGRES_PASSWORD` from `.env.local`. Start it with:
 
 ```bash
-docker compose --env-file .env.local up -d postgres
+docker compose --env-file .env.local up -d postgres redis
 ```
 
 The `/mcp` endpoint returns `503` until `MCP_API_TOKEN` is configured. Send it as an `Authorization: Bearer <token>` header. Todo data is stored in Postgres, so apply the Drizzle schema before using the `addTodo` tool.
+
+## Member authentication
+
+Members can browse the public catalog without signing in. `/sign-in` sends a six-digit email OTP through Resend; a new member account is created only after that code is verified. OTPs expire after five minutes and allow three attempts. Sessions last seven days and refresh while active. The account page shows the member email and provides sign out.
+
+The auth tables are in `src/db/schema.ts`. Generate and apply the migration with:
+
+```bash
+npm run db:generate
+npm run db:migrate
+```
+
+Redis stores only rate-limit counters through Better Auth's atomic custom storage interface. In production, set `REDIS_URL` to a private Redis endpoint and ensure its configuration does not evict rate-limit keys under memory pressure. The local Compose Redis configuration is for development.
+
+### Configure the single administrator
+
+1. Start the app and sign in once using the owner's email. This creates the owner account as a regular member.
+2. Read that account's `id` from the PostgreSQL `"user"` table using an operator database connection.
+3. Set `STORE_ADMIN_USER_ID` to that ID and restart the app. Public sign-up cannot assign or change this value.
+
+The `/admin` route checks the configured ID, and future admin server actions must also use `requireStoreOwnerFromHeaders`. Future purchase handlers must call `requireMemberFromHeaders(request.headers)` on the server; route protection alone is not authorization. This starter repository does not yet contain cart, checkout, product, or order routes, so those purchase checks cannot be wired into a checkout flow yet.
 
 ### Verify the domain (one-time, in the Resend dashboard)
 

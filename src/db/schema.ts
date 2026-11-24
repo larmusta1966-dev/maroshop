@@ -1,21 +1,29 @@
 import {
+	type AnyPgColumn,
 	boolean,
 	index,
+	integer,
 	pgTable,
 	serial,
 	text,
 	timestamp,
+	uniqueIndex,
 } from "drizzle-orm/pg-core";
 
-export const user = pgTable("user", {
-	id: text("id").primaryKey(),
-	name: text("name").notNull(),
-	email: text("email").notNull().unique(),
-	emailVerified: boolean("email_verified").notNull().default(false),
-	image: text("image"),
-	createdAt: timestamp("created_at").notNull(),
-	updatedAt: timestamp("updated_at").notNull(),
-});
+export const user = pgTable(
+	"user",
+	{
+		id: text("id").primaryKey(),
+		name: text("name").notNull(),
+		email: text("email").notNull().unique(),
+		emailVerified: boolean("email_verified").notNull().default(false),
+		image: text("image"),
+		deactivatedAt: timestamp("deactivated_at"),
+		createdAt: timestamp("created_at").notNull(),
+		updatedAt: timestamp("updated_at").notNull(),
+	},
+	(table) => [index("user_deactivated_at_idx").on(table.deactivatedAt)],
+);
 
 export const session = pgTable(
 	"session",
@@ -74,3 +82,46 @@ export const todos = pgTable("todos", {
 	title: text().notNull(),
 	createdAt: timestamp("created_at").defaultNow(),
 });
+
+export const category = pgTable(
+	"category",
+	{
+		id: serial().primaryKey(),
+		parentId: integer("parent_id").references((): AnyPgColumn => category.id, {
+			onDelete: "restrict",
+		}),
+		name: text("name").notNull(),
+		slug: text("slug").notNull(),
+		isActive: boolean("is_active").notNull().default(true),
+		createdAt: timestamp("created_at").notNull().defaultNow(),
+		updatedAt: timestamp("updated_at").notNull().defaultNow(),
+	},
+	(table) => [
+		uniqueIndex("category_slug_unique").on(table.slug),
+		index("category_parent_id_idx").on(table.parentId),
+	],
+);
+
+export const adminUserAudit = pgTable(
+	"admin_user_audit",
+	{
+		id: serial().primaryKey(),
+		targetUserId: text("target_user_id")
+			.notNull()
+			.references(() => user.id, { onDelete: "restrict" }),
+		actorUserId: text("actor_user_id")
+			.notNull()
+			.references(() => user.id, { onDelete: "restrict" }),
+		action: text("action").notNull(),
+		previousName: text("previous_name"),
+		nextName: text("next_name"),
+		reason: text("reason"),
+		createdAt: timestamp("created_at").notNull().defaultNow(),
+	},
+	(table) => [
+		index("admin_user_audit_target_created_idx").on(
+			table.targetUserId,
+			table.createdAt,
+		),
+	],
+);

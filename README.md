@@ -68,7 +68,19 @@ Redis stores only rate-limit counters through Better Auth's atomic custom storag
 2. Read that account's `id` from the PostgreSQL `"user"` table using an operator database connection.
 3. Set `STORE_ADMIN_USER_ID` to that ID and restart the app. Public sign-up cannot assign or change this value.
 
-The `/admin` route checks the configured ID, and future admin server actions must also use `requireStoreOwnerFromHeaders`. Future purchase handlers must call `requireMemberFromHeaders(request.headers)` on the server; route protection alone is not authorization. This starter repository does not yet contain cart, checkout, product, or order routes, so those purchase checks cannot be wired into a checkout flow yet.
+The owner dashboard is at `/admin`; member management is at `/admin/users`; category management is at `/admin/categories`. The member list searches name and email, supports status filters and 25-member pages, and excludes the configured owner from member counts and member actions. The owner can edit member names, deactivate accounts, reactivate them, and review each member's audit history. Email addresses are read-only in the dashboard.
+
+Category management supports a fixed two-level category/subcategory tree, generated unique slugs that remain stable after renames, active/inactive status, search, and alphabetical ordering. Deactivating a category hides its active subcategories without changing their saved status. Categories with subcategories cannot be deleted until those subcategories are moved or deleted.
+
+Deactivation retains the member record, revokes all sessions, and blocks new sign-ins. Status changes are audited and send a neutral email through Resend; if delivery fails, the account change remains in effect and the dashboard reports the failure. The optional admin reason is stored only in the audit history and is not included in email.
+
+Apply the admin schema migrations before using member or category management:
+
+```bash
+bun run db:migrate
+```
+
+Every admin server function checks `requireStoreOwnerFromHeaders`; route protection alone is not authorization. Future purchase handlers must call `requireMemberFromHeaders(request.headers)` on the server. This starter repository still does not contain cart, checkout, product, or order routes.
 
 ### Verify the domain (one-time, in the Resend dashboard)
 

@@ -1,11 +1,11 @@
 import { createServerFn } from "@tanstack/react-start";
 import { getRequestHeaders } from "@tanstack/react-start/server";
 
-import { auth } from "#/lib/auth";
+import { getSessionFromHeaders } from "#/lib/auth.server";
 
 export const getAuthContext = createServerFn({ method: "GET" }).handler(
 	async () => {
-		const session = await auth.api.getSession({ headers: getRequestHeaders() });
+		const session = await getSessionFromHeaders(getRequestHeaders());
 		if (!session) return null;
 
 		const ownerId = process.env.STORE_ADMIN_USER_ID?.trim();

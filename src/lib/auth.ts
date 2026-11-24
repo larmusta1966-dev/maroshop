@@ -7,6 +7,7 @@ import { db } from "#/db";
 import * as schema from "#/db/schema";
 import { sendAuthOtpEmail } from "#/lib/auth-email";
 import { redisRateLimitStorage } from "#/lib/auth-rate-limit";
+import { assertMemberCanSignIn } from "#/lib/member-access.server";
 
 const trustedOrigins = (
 	process.env.BETTER_AUTH_TRUSTED_ORIGINS ?? "http://localhost:3000"
@@ -25,6 +26,13 @@ export const auth = betterAuth({
 	session: {
 		expiresIn: 60 * 60 * 24 * 7,
 		updateAge: 60 * 60 * 24,
+	},
+	databaseHooks: {
+		session: {
+			create: {
+				before: async (newSession) => assertMemberCanSignIn(newSession.userId),
+			},
+		},
 	},
 	rateLimit: {
 		customStorage: redisRateLimitStorage,

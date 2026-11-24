@@ -1,4 +1,5 @@
 import { auth } from "#/lib/auth";
+import { isMemberActive } from "#/lib/member-access.server";
 
 export type AuthenticatedUser = {
 	id: string;
@@ -12,7 +13,9 @@ export function isStoreOwner(userId: string) {
 }
 
 export async function getSessionFromHeaders(headers: Headers) {
-	return auth.api.getSession({ headers });
+	const current = await auth.api.getSession({ headers });
+	if (!current) return null;
+	return (await isMemberActive(current.user.id)) ? current : null;
 }
 
 export async function requireMemberFromHeaders(

@@ -1,5 +1,5 @@
 // Smoke test for the Resend setup: sends a sample contact-form email.
-// Usage: npm run email:test
+// Usage: bun run email:test
 import { config } from 'dotenv'
 
 config({ path: '.env.local' })

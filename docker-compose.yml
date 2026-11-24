@@ -92,11 +92,11 @@ services:
       - "no"
       - --save
       - ""
-      # ---- Memory: cap it, never swap, evict keys instead of failing writes.
+      # ---- Preserve auth rate-limit counters; reject writes at the cap instead of evicting keys.
       - --maxmemory
       - 4gb
       - --maxmemory-policy
-      - allkeys-lru
+      - noeviction
       - --maxmemory-samples
       - "10"
       # ---- Threading / syscalls. io-threads only helps with >=4 cores and

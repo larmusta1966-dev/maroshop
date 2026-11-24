@@ -27,11 +27,34 @@ return { 1, 0 }
 const redisPrefix = "maroshop:better-auth:rate-limit:";
 const redisClient = createClient({ url: process.env.REDIS_URL });
 
+export type RateLimitRule = {
+	window: number;
+	max: number;
+};
+
+export type RateLimitResult = {
+	allowed: boolean;
+	retryAfter: number | null;
+};
+
 redisClient.on("error", (error) => {
 	console.error("Redis rate-limit storage error:", error);
 });
 
 let connection: Promise<void> | undefined;
+
+function validateRule(rule: RateLimitRule) {
+	if (
+		!Number.isFinite(rule.window) ||
+		rule.window <= 0 ||
+		!Number.isInteger(rule.max) ||
+		rule.max <= 0
+	) {
+		throw new TypeError(
+			"Rate-limit windows and maximum requests must be positive values.",
+		);
+	}
+}
 
 async function getConnectedRedis() {
 	if (!process.env.REDIS_URL) {
@@ -52,33 +75,30 @@ async function getConnectedRedis() {
 	return redisClient;
 }
 
+export async function consumeRateLimit(
+	key: string,
+	rule: RateLimitRule,
+): Promise<RateLimitResult> {
+	validateRule(rule);
+	const client = await getConnectedRedis();
+	const result = await client.eval(consumeScript, {
+		keys: [key],
+		arguments: [String(Date.now()), String(rule.window), String(rule.max)],
+	});
+
+	if (!Array.isArray(result) || result.length !== 2) {
+		throw new Error("Redis returned an invalid rate-limit result.");
+	}
+
+	const [allowed, retryAfter] = result.map(Number);
+	return {
+		allowed: allowed === 1,
+		retryAfter: allowed === 1 ? null : retryAfter,
+	};
+}
+
 export const redisRateLimitStorage: BetterAuthRateLimitStorage = {
 	async consume(key, rule) {
-		if (
-			!Number.isFinite(rule.window) ||
-			rule.window <= 0 ||
-			!Number.isInteger(rule.max) ||
-			rule.max <= 0
-		) {
-			throw new TypeError(
-				"Rate-limit windows and maximum requests must be positive values.",
-			);
-		}
-
-		const client = await getConnectedRedis();
-		const result = await client.eval(consumeScript, {
-			keys: [`${redisPrefix}${key}`],
-			arguments: [String(Date.now()), String(rule.window), String(rule.max)],
-		});
-
-		if (!Array.isArray(result) || result.length !== 2) {
-			throw new Error("Redis returned an invalid rate-limit result.");
-		}
-
-		const [allowed, retryAfter] = result.map(Number);
-		return {
-			allowed: allowed === 1,
-			retryAfter: allowed === 1 ? null : retryAfter,
-		};
+		return consumeRateLimit(`${redisPrefix}${key}`, rule);
 	},
 };

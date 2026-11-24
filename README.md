@@ -5,8 +5,8 @@ Welcome to your new TanStack Start app!
 To run this application:
 
 ```bash
-npm install
-npm run dev
+bun install
+bun run dev
 ```
 
 # Building For Production
@@ -14,7 +14,7 @@ npm run dev
 To build this application for production:
 
 ```bash
-npm run build
+bun run build
 ```
 
 ## Email (Resend)
@@ -39,6 +39,8 @@ Copy `.env.example` to `.env.local` and set:
 | `STORE_ADMIN_USER_ID` | User ID allowed into `/admin`. Set it only after the owner's first successful OTP sign-in. |
 | `REDIS_URL` | Redis connection URL used for atomic auth rate-limit counters. Sessions and OTP verification records stay in PostgreSQL. |
 
+The contact form limits each client address to five submissions per 15 minutes using Redis and includes a honeypot field. Requests over the limit receive `429`; if Redis is unavailable, the endpoint fails closed with `503`. In production, run behind a trusted proxy that overwrites `CF-Connecting-IP`, `X-Real-IP`, or `X-Forwarded-For`, and prevent direct public access to the app server. Without a client address header, requests share a single fallback limit.
+
 The local Postgres service also reads `POSTGRES_PASSWORD` from `.env.local`. Start it with:
 
 ```bash
@@ -54,8 +56,8 @@ Members can browse the public catalog without signing in. `/sign-in` sends a six
 The auth tables are in `src/db/schema.ts`. Generate and apply the migration with:
 
 ```bash
-npm run db:generate
-npm run db:migrate
+bun run db:generate
+bun run db:migrate
 ```
 
 Redis stores only rate-limit counters through Better Auth's atomic custom storage interface. In production, set `REDIS_URL` to a private Redis endpoint and ensure its configuration does not evict rate-limit keys under memory pressure. The local Compose Redis configuration is for development.
@@ -87,10 +89,19 @@ Send-only API keys cannot read the domain list over the API, so verification sta
 ### Testing the setup
 
 ```bash
-npm run email:test
+bun run email:test
 ```
 
 This sends a sample contact email through the exact production path and prints the Resend message id, or the API error.
+
+## Tests
+
+Vitest runs the test suite in jsdom. React Testing Library is used for component behavior tests. Test files live alongside source files with a `.test.ts` or `.test.tsx` suffix.
+
+```bash
+bun run test
+bun run test:watch
+```
 
 ## Styling
 
@@ -111,9 +122,9 @@ This project uses [Biome](https://biomejs.dev/) for linting and formatting. The 
 
 
 ```bash
-npm run lint
-npm run format
-npm run check
+bun run lint
+bun run format
+bun run check
 ```
 
 
@@ -122,7 +133,7 @@ npm run check
 This project uses Nitro as a generic server adapter, so it can run on any Node-compatible host.
 
 ```bash
-npm run build
+bun run build
 node .output/server/index.mjs
 ```
 
@@ -136,7 +147,7 @@ For host-specific presets (Vercel, Netlify, Cloudflare, AWS Lambda, etc.) and tu
 Add components using the latest version of [Shadcn](https://ui.shadcn.com/).
 
 ```bash
-pnpm dlx shadcn@latest add button
+bunx shadcn@latest add button
 ```
 
 

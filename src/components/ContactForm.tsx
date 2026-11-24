@@ -12,6 +12,7 @@ export function ContactForm() {
     name: '',
     email: '',
     message: '',
+    company: '',
   })
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle')
   const [errorMessage, setErrorMessage] = useState('')
@@ -35,7 +36,7 @@ export function ContactForm() {
       }
 
       setStatus('success')
-      setFormData({ name: '', email: '', message: '' })
+      setFormData({ name: '', email: '', message: '', company: '' })
     } catch (err) {
       setStatus('error')
       setErrorMessage(err instanceof Error ? err.message : 'Une erreur est survenue')
@@ -44,6 +45,19 @@ export function ContactForm() {
 
   return (
     <form onSubmit={handleSubmit} className="space-y-6" noValidate>
+      <div aria-hidden="true" className="absolute -left-[10000px] h-px w-px overflow-hidden">
+        <Label htmlFor="company">Company</Label>
+        <Input
+          id="company"
+          name="company"
+          type="text"
+          autoComplete="off"
+          tabIndex={-1}
+          value={formData.company}
+          onChange={(e) => setFormData({ ...formData, company: e.target.value })}
+        />
+      </div>
+
       <div>
         <Label htmlFor="name" className="mb-2 block">
           Nom complet *

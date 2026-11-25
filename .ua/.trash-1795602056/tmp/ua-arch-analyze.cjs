@@ -41,7 +41,7 @@ try {
   for(const e of imports){ const a=nodeById.get(e.source),b=nodeById.get(e.target);if(!a||!b)continue;const ga=groupOf(a),gb=groupOf(b); total[ga]=(total[ga]||0)+1;total[gb]=(total[gb]||0)+1;if(ga===gb)internal[ga]=(internal[ga]||0)+1; }
   for(const e of edges){const a=nodeById.get(e.source),b=nodeById.get(e.target);if(!a||!b)continue;const k=a.type+' -> '+b.type+' ('+e.type+')';catCounts[k]=(catCounts[k]||0)+1;}
   const pattern = {};
-  const map={routes:'api',api:'api',components:'ui',ui:'ui',pages:'ui',lib:'service',utils:'utility',db:'data',drizzle:'data',public:'assets',scripts:'test',test:'test',tests:'test',.ua:'analysis-data','.agents':'documentation'};
+  const map={routes:'api',api:'api',components:'ui',ui:'ui',pages:'ui',lib:'service',utils:'utility',db:'data',drizzle:'data',public:'assets',scripts:'test',test:'test',tests:'test','.ua':'analysis-data','.agents':'documentation'};
   for(const g of Object.keys(directoryGroups)) pattern[g]=map[g]|| (g==='(root)'?'root':'other');
   const fp = paths;
   const infraFiles=fp.filter(p=>/dockerfile|docker-compose|\.tf$|\.tfvars$|^k8s\/|^kubernetes\//i.test(p));

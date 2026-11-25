@@ -1,0 +1,5 @@
+ALTER TABLE "orders" ADD CONSTRAINT "orders_discount_within_subtotal" CHECK ("orders"."discount_amount" <= "orders"."subtotal_amount");--> statement-breakpoint
+ALTER TABLE "orders" ADD CONSTRAINT "orders_total_matches_components" CHECK ("orders"."total_amount" = "orders"."subtotal_amount" - "orders"."discount_amount" + "orders"."shipping_amount" + "orders"."tax_amount");--> statement-breakpoint
+ALTER TABLE "product_translations" ADD CONSTRAINT "product_translations_name_nonempty" CHECK (length(trim("product_translations"."name")) > 0);--> statement-breakpoint
+ALTER TABLE "product_translations" ADD CONSTRAINT "product_translations_slug_nonempty" CHECK (length(trim("product_translations"."slug")) > 0);--> statement-breakpoint
+ALTER TABLE "product_variants" ADD CONSTRAINT "product_variants_sku_nonempty" CHECK (length(trim("product_variants"."sku")) > 0);

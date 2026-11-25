@@ -1,0 +1,3212 @@
+{
+  "version": "1.0.0",
+  "gitCommitHash": "5791ca212aa6bc91e87132bf4fdd01716c003fc8",
+  "generatedAt": "2026-11-25T10:20:41.343Z",
+  "files": {
+    ".agents/skills/better-auth-best-practices/SKILL.md": {
+      "filePath": ".agents/skills/better-auth-best-practices/SKILL.md",
+      "contentHash": "a5337f186300d187fea2c8f7af339e091afdd130d36c070d0a2dcb8ca04dd413",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 193,
+      "hasStructuralAnalysis": false
+    },
+    ".agents/skills/better-auth-security-best-practices/SKILL.md": {
+      "filePath": ".agents/skills/better-auth-security-best-practices/SKILL.md",
+      "contentHash": "042f01c76b63b436c71797c8a1b84470c5b6e0c7cd2400aa0928f733da96facf",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 433,
+      "hasStructuralAnalysis": false
+    },
+    ".agents/skills/create-auth/SKILL.md": {
+      "filePath": ".agents/skills/create-auth/SKILL.md",
+      "contentHash": "e3f24141de734690c803c577cc30f19aa0b7a6e408def0d0de7f8e1b6780c5fc",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 391,
+      "hasStructuralAnalysis": false
+    },
+    ".agents/skills/email-and-password-best-practices/SKILL.md": {
+      "filePath": ".agents/skills/email-and-password-best-practices/SKILL.md",
+      "contentHash": "70591495def0161b5adec5c697dd7740b75e80b16526654beff51f5611098e0a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 213,
+      "hasStructuralAnalysis": false
+    },
+    ".agents/skills/organization-best-practices/SKILL.md": {
+      "filePath": ".agents/skills/organization-best-practices/SKILL.md",
+      "contentHash": "d0450769aab02fbddfddca5c17257dca451233ac8ae7c6b395fa6a3bad104d27",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 480,
+      "hasStructuralAnalysis": false
+    },
+    ".agents/skills/two-factor-authentication-best-practices/SKILL.md": {
+      "filePath": ".agents/skills/two-factor-authentication-best-practices/SKILL.md",
+      "contentHash": "a9d80a07fcedb8298277356f8dcc2ea4f1bddfc8341075edee675f886ea57d5b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 332,
+      "hasStructuralAnalysis": false
+    },
+    ".cta.json": {
+      "filePath": ".cta.json",
+      "contentHash": "4d6f3d71d9c12fdbaa399b0e0ebf156fbe6b6479324b9af954c4330820442b6b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 34,
+      "hasStructuralAnalysis": false
+    },
+    ".cursorrules": {
+      "filePath": ".cursorrules",
+      "contentHash": "0f5f02187ad0b905566d485cacbe21b6823add6bcd01a3c39c9448a49f260ea0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 8,
+      "hasStructuralAnalysis": false
+    },
+    ".env.example": {
+      "filePath": ".env.example",
+      "contentHash": "e76e3d8b6657e92ba3799525036ff64f8b5d56ef1a8debe8f13a8b6d20977d3b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 34,
+      "hasStructuralAnalysis": false
+    },
+    ".ua/intermediate/batch-1.json": {
+      "filePath": ".ua/intermediate/batch-1.json",
+      "contentHash": "6f2075920021a9cd26f3a36a93183a46168b3fe9c0d49b716b168ad36d791e6a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 677,
+      "hasStructuralAnalysis": false
+    },
+    ".ua/intermediate/batch-2.json": {
+      "filePath": ".ua/intermediate/batch-2.json",
+      "contentHash": "786ab5b55ca2d066bdac2cc2041388a2b6c1806f7a7beeeea704ce646eb784be",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 586,
+      "hasStructuralAnalysis": false
+    },
+    ".ua/intermediate/batch-3.json": {
+      "filePath": ".ua/intermediate/batch-3.json",
+      "contentHash": "122b1f5d35bfdd41045ca434527afd0fd5503cf4aee98ad8df3bbb12051d6395",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 664,
+      "hasStructuralAnalysis": false
+    },
+    ".ua/intermediate/batch-4.json": {
+      "filePath": ".ua/intermediate/batch-4.json",
+      "contentHash": "99ad66203cc749be42cc5e69270b95249c6bbca3c36a418a86c93639039384b3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 945,
+      "hasStructuralAnalysis": false
+    },
+    ".ua/intermediate/batch-5.json": {
+      "filePath": ".ua/intermediate/batch-5.json",
+      "contentHash": "70ed3e1f88706e467d624ffcd1d93700eb73b89895d60c124747e1588def3a4b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 144,
+      "hasStructuralAnalysis": false
+    },
+    ".ua/intermediate/batches.json": {
+      "filePath": ".ua/intermediate/batches.json",
+      "contentHash": "c8234979d5627ceae94d5ecfad9857aace8373f3144c884e827a9607ab71a8a6",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1529,
+      "hasStructuralAnalysis": false
+    },
+    ".ua/intermediate/scan-result.json": {
+      "filePath": ".ua/intermediate/scan-result.json",
+      "contentHash": "25bf9b63e33e9ee51cc1bf17bde040657cf3eccfc3259d88d0f6fe64e74921a8",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 871,
+      "hasStructuralAnalysis": false
+    },
+    ".ua/tmp/build-batch-1.cjs": {
+      "filePath": ".ua/tmp/build-batch-1.cjs",
+      "contentHash": "b340cd3697eb4b5817fe54f8ee90ba5ed544a5fb04563420351817b364e822be",
+      "functions": [
+        {
+          "name": "typeFor",
+          "params": [],
+          "exported": false,
+          "lineCount": 1
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 61,
+      "hasStructuralAnalysis": true
+    },
+    ".ua/tmp/ua-file-analyzer-input-1.json": {
+      "filePath": ".ua/tmp/ua-file-analyzer-input-1.json",
+      "contentHash": "2644f5194169d7d7adcf2f19006bb53330fd450c0246ee9611c60d176a6922c8",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 138,
+      "hasStructuralAnalysis": false
+    },
+    ".ua/tmp/ua-file-analyzer-input-2.json": {
+      "filePath": ".ua/tmp/ua-file-analyzer-input-2.json",
+      "contentHash": "cbe1231e19c4eebaf3012e14f5266481ad61fdfbf0fe2f3c59bb92f33124c6e7",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 109,
+      "hasStructuralAnalysis": false
+    },
+    ".ua/tmp/ua-file-analyzer-input-3.json": {
+      "filePath": ".ua/tmp/ua-file-analyzer-input-3.json",
+      "contentHash": "367777ddc7f629daeb55317c03a328ab3b9117928fc2796cfa99ba1f72fac00a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 215,
+      "hasStructuralAnalysis": false
+    },
+    ".ua/tmp/ua-file-analyzer-input-4.json": {
+      "filePath": ".ua/tmp/ua-file-analyzer-input-4.json",
+      "contentHash": "82a0a18dc8f5237a2f0d1ff44f7b476efa9ea43e20423a09ec66bd5a83836a78",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 68,
+      "hasStructuralAnalysis": false
+    },
+    ".ua/tmp/ua-file-analyzer-input-5.json": {
+      "filePath": ".ua/tmp/ua-file-analyzer-input-5.json",
+      "contentHash": "f3b6fe3b6e75e8b0ef325bab901cc0f93b00fbd310cb6ba536ceea7c02dc3d74",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 51,
+      "hasStructuralAnalysis": false
+    },
+    ".ua/tmp/ua-file-analyzer-input-6.json": {
+      "filePath": ".ua/tmp/ua-file-analyzer-input-6.json",
+      "contentHash": "b6ba172aa09cf57d23d43de2ff9bda5c508a88636650bcdfcae2765c573ce7ec",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 84,
+      "hasStructuralAnalysis": false
+    },
+    ".ua/tmp/ua-file-analyzer-input-7.json": {
+      "filePath": ".ua/tmp/ua-file-analyzer-input-7.json",
+      "contentHash": "0dcfef8f863d4d79f0548c5c87d162e75fdcc263702b421fb4212dcd72fd8308",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 56,
+      "hasStructuralAnalysis": false
+    },
+    ".ua/tmp/ua-file-extract-results-1.json": {
+      "filePath": ".ua/tmp/ua-file-extract-results-1.json",
+      "contentHash": "00a843c472f8e14034e4a4473d367bbefeda3da46c220c9d9285867328638858",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 876,
+      "hasStructuralAnalysis": false
+    },
+    ".ua/tmp/ua-file-extract-results-2.json": {
+      "filePath": ".ua/tmp/ua-file-extract-results-2.json",
+      "contentHash": "cac4e55eceb9923370a392c12b3e167304ea1e86e86119863954c07ec4e37df0",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 832,
+      "hasStructuralAnalysis": false
+    },
+    ".ua/tmp/ua-file-extract-results-3.json": {
+      "filePath": ".ua/tmp/ua-file-extract-results-3.json",
+      "contentHash": "70b127414b5dd980db0119ee5d411dbc344d7907e00d29553876e14f5cadd122",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1078,
+      "hasStructuralAnalysis": false
+    },
+    ".ua/tmp/ua-file-extract-results-4.json": {
+      "filePath": ".ua/tmp/ua-file-extract-results-4.json",
+      "contentHash": "718d83b27689049473cf87c0815e08cb71b087664d45144349bf0ebc7303978c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 1161,
+      "hasStructuralAnalysis": false
+    },
+    ".ua/tmp/ua-file-extract-results-5.json": {
+      "filePath": ".ua/tmp/ua-file-extract-results-5.json",
+      "contentHash": "93992522a0d39eb736d2df3ceef415f81ea82666cd917efc335fd366484b365c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 374,
+      "hasStructuralAnalysis": false
+    },
+    ".ua/tmp/ua-file-extract-results-6.json": {
+      "filePath": ".ua/tmp/ua-file-extract-results-6.json",
+      "contentHash": "3b6d02743bf9e630e5fde86e0d01d64da7b4c9a4b079d352929373d33e1a856a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 611,
+      "hasStructuralAnalysis": false
+    },
+    ".ua/tmp/ua-file-extract-results-7.json": {
+      "filePath": ".ua/tmp/ua-file-extract-results-7.json",
+      "contentHash": "e88e6d4e96bbf9eff3a0e381bca82a51c299678efec39589838316940bcfb4ef",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 255,
+      "hasStructuralAnalysis": false
+    },
+    ".ua/tmp/ua-import-map-input.json": {
+      "filePath": ".ua/tmp/ua-import-map-input.json",
+      "contentHash": "ff93d9944d97a37d73d1bbfe804dfd3dbd07a10adf91bbe290c0167d14303992",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 530,
+      "hasStructuralAnalysis": false
+    },
+    ".ua/tmp/ua-import-map-output.json": {
+      "filePath": ".ua/tmp/ua-import-map-output.json",
+      "contentHash": "ded02685ce6906257d35c614a7025d984ad2c0639bb6811476304fe19fb69bdb",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 220,
+      "hasStructuralAnalysis": false
+    },
+    ".ua/tmp/ua-scan-files.json": {
+      "filePath": ".ua/tmp/ua-scan-files.json",
+      "contentHash": "b2be975e7734e224c14a2f071feff589327de69e75ca4fccdbc4c12cb2bea5e4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 662,
+      "hasStructuralAnalysis": false
+    },
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "a08aceaffa8978bf5d563da66b6f8d8dd735aeb2d84f0594229b40514d4948e2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 316,
+      "hasStructuralAnalysis": false
+    },
+    "biome.json": {
+      "filePath": "biome.json",
+      "contentHash": "ffb636c730cb94e500341548b7e58fd0cd77d3d8262892e949955f48d5ca7398",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 38,
+      "hasStructuralAnalysis": false
+    },
+    "components.json": {
+      "filePath": "components.json",
+      "contentHash": "0f0a9381043de888db925ab93c1cf3a9b0e2459711b248731e257a407e6a6db6",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 21,
+      "hasStructuralAnalysis": false
+    },
+    "docker-compose.yml": {
+      "filePath": "docker-compose.yml",
+      "contentHash": "db5ad3a75632c2f230e7070e2fa43975f2f3f0406c14db6797932305c1e54836",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 197,
+      "hasStructuralAnalysis": false
+    },
+    "drizzle.config.ts": {
+      "filePath": "drizzle.config.ts",
+      "contentHash": "b39dd067b1bb09728cfbb8ebe1b63d187f9e71fe0a24215c88d0fb04614a345f",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "dotenv",
+          "specifiers": [
+            "config"
+          ]
+        },
+        {
+          "source": "drizzle-kit",
+          "specifiers": [
+            "defineConfig"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 14,
+      "hasStructuralAnalysis": true
+    },
+    "drizzle/0000_thankful_marrow.sql": {
+      "filePath": "drizzle/0000_thankful_marrow.sql",
+      "contentHash": "9e3069081d953c32e1366a383db4ee60f9cbd720c8ec63df55de11b3d065843c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 59,
+      "hasStructuralAnalysis": false
+    },
+    "drizzle/0001_nostalgic_true_believers.sql": {
+      "filePath": "drizzle/0001_nostalgic_true_believers.sql",
+      "contentHash": "3c20b4a67ce943b7753554d38bdae3c6a471549a92faf8cfc636cdaed22ba0e3",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 16,
+      "hasStructuralAnalysis": false
+    },
+    "drizzle/0002_damp_sentinel.sql": {
+      "filePath": "drizzle/0002_damp_sentinel.sql",
+      "contentHash": "5b1d793a55695a296e02db3b3b3ecbf086dbc11bc3339734e3b72a44287bd310",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 13,
+      "hasStructuralAnalysis": false
+    },
+    "drizzle/meta/0000_snapshot.json": {
+      "filePath": "drizzle/meta/0000_snapshot.json",
+      "contentHash": "9dfa948ad2e7e0f40d99d50e7454a6c40e3803fc0b59371973adbc171ec1171b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 400,
+      "hasStructuralAnalysis": false
+    },
+    "drizzle/meta/0001_snapshot.json": {
+      "filePath": "drizzle/meta/0001_snapshot.json",
+      "contentHash": "5d938ed742a8e6660a55ccc2a916a00d6624303cb8beeda58729fa65523fb7df",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 533,
+      "hasStructuralAnalysis": false
+    },
+    "drizzle/meta/0002_snapshot.json": {
+      "filePath": "drizzle/meta/0002_snapshot.json",
+      "contentHash": "65f3c7fa9598c0baf18fa3493fb25a9174c2682a9eb0936766e08d4e555c62c4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 636,
+      "hasStructuralAnalysis": false
+    },
+    "drizzle/meta/_journal.json": {
+      "filePath": "drizzle/meta/_journal.json",
+      "contentHash": "fe040aa3dca5e7079b6fa652a56182a3b89596006a860656115ea10fad51be94",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 27,
+      "hasStructuralAnalysis": false
+    },
+    "package.json": {
+      "filePath": "package.json",
+      "contentHash": "e0ee179cc9d58d7f9a724b76655b94972803e78848454e7532058be6c6f288be",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 87,
+      "hasStructuralAnalysis": false
+    },
+    "pnpm-workspace.yaml": {
+      "filePath": "pnpm-workspace.yaml",
+      "contentHash": "d6d0c24446d91ef762d37c6ba801bb516e65d7055aa9f8027fcd457409a97ce1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3,
+      "hasStructuralAnalysis": false
+    },
+    "scripts/test-email.ts": {
+      "filePath": "scripts/test-email.ts",
+      "contentHash": "52cab8890f3f1c4d4afb0c1c7302f349ba4ef40f2acf856e245ed3b3b611cbb4",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "dotenv",
+          "specifiers": [
+            "config"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 24,
+      "hasStructuralAnalysis": true
+    },
+    "skills-lock.json": {
+      "filePath": "skills-lock.json",
+      "contentHash": "9f5360a4b82ad62b8378c1bafe6bb9bef3e79fb826ad559cde371fc6a94e0125",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 48,
+      "hasStructuralAnalysis": false
+    },
+    "src/components/ContactForm.test.tsx": {
+      "filePath": "src/components/ContactForm.test.tsx",
+      "contentHash": "ba77a4a4aadca42c93c9d92884ac86e21f9bcc3e6a6562d391190600be8e2e1a",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@testing-library/react",
+          "specifiers": [
+            "render",
+            "screen",
+            "waitFor"
+          ]
+        },
+        {
+          "source": "@testing-library/user-event",
+          "specifiers": [
+            "userEvent"
+          ]
+        },
+        {
+          "source": "vitest",
+          "specifiers": [
+            "afterEach",
+            "describe",
+            "expect",
+            "it",
+            "vi"
+          ]
+        },
+        {
+          "source": "./ContactForm",
+          "specifiers": [
+            "ContactForm"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 40,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ContactForm.tsx": {
+      "filePath": "src/components/ContactForm.tsx",
+      "contentHash": "9908f79274f8d03e4b35d41c5566bf83fa7403ab940aeba6aa5d0d904fb794be",
+      "functions": [
+        {
+          "name": "ContactForm",
+          "params": [],
+          "exported": true,
+          "lineCount": 164
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useState"
+          ]
+        },
+        {
+          "source": "@/components/ui/button",
+          "specifiers": [
+            "Button"
+          ]
+        },
+        {
+          "source": "@/components/ui/input",
+          "specifiers": [
+            "Input"
+          ]
+        },
+        {
+          "source": "@/components/ui/label",
+          "specifiers": [
+            "Label"
+          ]
+        },
+        {
+          "source": "@/components/ui/textarea",
+          "specifiers": [
+            "Textarea"
+          ]
+        },
+        {
+          "source": "cn",
+          "specifiers": [
+            "cn"
+          ]
+        }
+      ],
+      "exports": [
+        "ContactForm"
+      ],
+      "totalLines": 174,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ui/button.tsx": {
+      "filePath": "src/components/ui/button.tsx",
+      "contentHash": "79dd6f75f8136394442202d6b8b922fb269eaad0a5dba579397c9d5b41f893bb",
+      "functions": [
+        {
+          "name": "Button",
+          "params": [
+            "{\n  className,\n  variant = \"default\",\n  size = \"default\",\n  asChild = false,\n  ...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 22
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "* as React"
+          ]
+        },
+        {
+          "source": "class-variance-authority",
+          "specifiers": [
+            "cva",
+            "VariantProps"
+          ]
+        },
+        {
+          "source": "cn",
+          "specifiers": [
+            "cn"
+          ]
+        },
+        {
+          "source": "radix-ui",
+          "specifiers": [
+            "Slot"
+          ]
+        }
+      ],
+      "exports": [
+        "Button",
+        "buttonVariants"
+      ],
+      "totalLines": 64,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ui/input.tsx": {
+      "filePath": "src/components/ui/input.tsx",
+      "contentHash": "0c9457181f6ddc80969bcf854e92c362903a55b6e889fbef3fd85343ecc4af5b",
+      "functions": [
+        {
+          "name": "Input",
+          "params": [
+            "{ className, type, ...props }"
+          ],
+          "exported": true,
+          "lineCount": 15
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "* as React"
+          ]
+        },
+        {
+          "source": "cn",
+          "specifiers": [
+            "cn"
+          ]
+        }
+      ],
+      "exports": [
+        "Input"
+      ],
+      "totalLines": 21,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ui/label.tsx": {
+      "filePath": "src/components/ui/label.tsx",
+      "contentHash": "344bde38b8531615dbf8e14af3895517c24d8ef6ce56ddeda7e2e6fe4b5d0c00",
+      "functions": [
+        {
+          "name": "Label",
+          "params": [
+            "{\n  className,\n  ...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 15
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "* as React"
+          ]
+        },
+        {
+          "source": "cn",
+          "specifiers": [
+            "cn"
+          ]
+        },
+        {
+          "source": "radix-ui",
+          "specifiers": [
+            "LabelPrimitive"
+          ]
+        }
+      ],
+      "exports": [
+        "Label"
+      ],
+      "totalLines": 24,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ui/select.tsx": {
+      "filePath": "src/components/ui/select.tsx",
+      "contentHash": "9293fd75923693411cd443049fba313135014c4ad6997cfcde1e37693fc85b04",
+      "functions": [
+        {
+          "name": "Select",
+          "params": [
+            "{\n  ...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "SelectGroup",
+          "params": [
+            "{\n  ...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "SelectValue",
+          "params": [
+            "{\n  ...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "SelectTrigger",
+          "params": [
+            "{\n  className,\n  size = \"default\",\n  children,\n  ...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 25
+        },
+        {
+          "name": "SelectContent",
+          "params": [
+            "{\n  className,\n  children,\n  position = \"item-aligned\",\n  align = \"center\",\n  ...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 36
+        },
+        {
+          "name": "SelectLabel",
+          "params": [
+            "{\n  className,\n  ...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "SelectItem",
+          "params": [
+            "{\n  className,\n  children,\n  ...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 26
+        },
+        {
+          "name": "SelectSeparator",
+          "params": [
+            "{\n  className,\n  ...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "SelectScrollUpButton",
+          "params": [
+            "{\n  className,\n  ...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "SelectScrollDownButton",
+          "params": [
+            "{\n  className,\n  ...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 17
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "* as React"
+          ]
+        },
+        {
+          "source": "cn",
+          "specifiers": [
+            "cn"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "CheckIcon",
+            "ChevronDownIcon",
+            "ChevronUpIcon"
+          ]
+        },
+        {
+          "source": "radix-ui",
+          "specifiers": [
+            "SelectPrimitive"
+          ]
+        }
+      ],
+      "exports": [
+        "Select",
+        "SelectContent",
+        "SelectGroup",
+        "SelectItem",
+        "SelectLabel",
+        "SelectScrollDownButton",
+        "SelectScrollUpButton",
+        "SelectSeparator",
+        "SelectTrigger",
+        "SelectValue"
+      ],
+      "totalLines": 188,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ui/slider.tsx": {
+      "filePath": "src/components/ui/slider.tsx",
+      "contentHash": "6a531f6182de6efec2c25d30a7626b66cbf11cf52d505e47f907124934f7188e",
+      "functions": [
+        {
+          "name": "Slider",
+          "params": [
+            "{\n  className,\n  defaultValue,\n  value,\n  min = 0,\n  max = 100,\n  ...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 54
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "* as React"
+          ]
+        },
+        {
+          "source": "cn",
+          "specifiers": [
+            "cn"
+          ]
+        },
+        {
+          "source": "radix-ui",
+          "specifiers": [
+            "SliderPrimitive"
+          ]
+        }
+      ],
+      "exports": [
+        "Slider"
+      ],
+      "totalLines": 63,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ui/switch.tsx": {
+      "filePath": "src/components/ui/switch.tsx",
+      "contentHash": "b43b0fd1a9a753d9aa777eeab68e468d37fa18a7ef74341c616c204160ea0390",
+      "functions": [
+        {
+          "name": "Switch",
+          "params": [
+            "{\n  className,\n  size = \"default\",\n  ...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 26
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "* as React"
+          ]
+        },
+        {
+          "source": "cn",
+          "specifiers": [
+            "cn"
+          ]
+        },
+        {
+          "source": "radix-ui",
+          "specifiers": [
+            "SwitchPrimitive"
+          ]
+        }
+      ],
+      "exports": [
+        "Switch"
+      ],
+      "totalLines": 33,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ui/textarea.tsx": {
+      "filePath": "src/components/ui/textarea.tsx",
+      "contentHash": "5cafcfeeee29534f449387a16b585f5923d2faab1a0cdc50a874416b175f59ce",
+      "functions": [
+        {
+          "name": "Textarea",
+          "params": [
+            "{ className, ...props }"
+          ],
+          "exported": true,
+          "lineCount": 12
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "* as React"
+          ]
+        },
+        {
+          "source": "cn",
+          "specifiers": [
+            "cn"
+          ]
+        }
+      ],
+      "exports": [
+        "Textarea"
+      ],
+      "totalLines": 18,
+      "hasStructuralAnalysis": true
+    },
+    "src/db-collections/index.ts": {
+      "filePath": "src/db-collections/index.ts",
+      "contentHash": "7a4302ac5f548be354c3a8b8c5520b18ec968cb48f86eb472e427ddaf842c2fc",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-db",
+          "specifiers": [
+            "createCollection",
+            "localOnlyCollectionOptions"
+          ]
+        },
+        {
+          "source": "zod",
+          "specifiers": [
+            "z"
+          ]
+        }
+      ],
+      "exports": [
+        "messagesCollection"
+      ],
+      "totalLines": 21,
+      "hasStructuralAnalysis": true
+    },
+    "src/db/index.ts": {
+      "filePath": "src/db/index.ts",
+      "contentHash": "16321026bf9f238f2ca71bc198afea8e93cc67639a3b1d523fae14e17e833856",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "drizzle-orm/node-postgres",
+          "specifiers": [
+            "drizzle"
+          ]
+        },
+        {
+          "source": "./schema.ts",
+          "specifiers": [
+            "* as schema"
+          ]
+        }
+      ],
+      "exports": [
+        "db"
+      ],
+      "totalLines": 6,
+      "hasStructuralAnalysis": true
+    },
+    "src/db/schema.ts": {
+      "filePath": "src/db/schema.ts",
+      "contentHash": "c05e558f836b21f986af27cf383cc6a7ff7b3b1586fd6ca0ec326905ef2f96c0",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "drizzle-orm/pg-core",
+          "specifiers": [
+            "AnyPgColumn",
+            "boolean",
+            "index",
+            "integer",
+            "pgTable",
+            "serial",
+            "text",
+            "timestamp",
+            "uniqueIndex"
+          ]
+        }
+      ],
+      "exports": [
+        "user",
+        "session",
+        "account",
+        "verification",
+        "todos",
+        "category",
+        "adminUserAudit"
+      ],
+      "totalLines": 128,
+      "hasStructuralAnalysis": true
+    },
+    "src/integrations/tanstack-query/devtools.tsx": {
+      "filePath": "src/integrations/tanstack-query/devtools.tsx",
+      "contentHash": "dd0df4634f6203172fd441f860ea1c59d0571ff0bf8ae33de6d3b6f0579ff019",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-query-devtools",
+          "specifiers": [
+            "ReactQueryDevtoolsPanel"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": true
+    },
+    "src/integrations/tanstack-query/root-provider.tsx": {
+      "filePath": "src/integrations/tanstack-query/root-provider.tsx",
+      "contentHash": "71b7f82cabfad950237827efa233729dbbf6f0010c6149b1ee6082f4e9152811",
+      "functions": [
+        {
+          "name": "getContext",
+          "params": [],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "TanstackQueryProvider",
+          "params": [],
+          "exported": true,
+          "lineCount": 1
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-query",
+          "specifiers": [
+            "QueryClient"
+          ]
+        }
+      ],
+      "exports": [
+        "getContext",
+        "TanstackQueryProvider"
+      ],
+      "totalLines": 11,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/admin-categories.functions.ts": {
+      "filePath": "src/lib/admin-categories.functions.ts",
+      "contentHash": "915a25e48ec60b5857f0a73dd18e43a22d261c7a12674b7a6eed79df0bfed6ba",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-start",
+          "specifiers": [
+            "createServerFn"
+          ]
+        },
+        {
+          "source": "@tanstack/react-start/server",
+          "specifiers": [
+            "getRequestHeaders"
+          ]
+        },
+        {
+          "source": "zod",
+          "specifiers": [
+            "z"
+          ]
+        },
+        {
+          "source": "#/lib/admin-categories.server",
+          "specifiers": [
+            "createAdminCategory",
+            "deleteAdminCategory",
+            "listAdminCategories",
+            "updateAdminCategory"
+          ]
+        },
+        {
+          "source": "#/lib/auth.server",
+          "specifiers": [
+            "requireStoreOwnerFromHeaders"
+          ]
+        }
+      ],
+      "exports": [
+        "listAdminCategoriesFn",
+        "createAdminCategoryFn",
+        "updateAdminCategoryFn",
+        "deleteAdminCategoryFn"
+      ],
+      "totalLines": 60,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/admin-categories.server.test.ts": {
+      "filePath": "src/lib/admin-categories.server.test.ts",
+      "contentHash": "97d3e7c003ec3d45865ff39aedd6012c500467e7eb64f60d937639bafbc29085",
+      "functions": [
+        {
+          "name": "selectRows",
+          "params": [
+            "rows"
+          ],
+          "exported": false,
+          "lineCount": 9
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "beforeEach",
+            "describe",
+            "expect",
+            "it",
+            "vi"
+          ]
+        },
+        {
+          "source": "#/db/schema",
+          "specifiers": [
+            "category"
+          ]
+        },
+        {
+          "source": "#/lib/admin-categories.server",
+          "specifiers": [
+            "CategoryHasChildrenError",
+            "createAdminCategory",
+            "deleteAdminCategory",
+            "listAdminCategories",
+            "slugifyCategoryName",
+            "updateAdminCategory"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 164,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/admin-categories.server.ts": {
+      "filePath": "src/lib/admin-categories.server.ts",
+      "contentHash": "54019d30802c6f5d752f1542e356cb9defd1ef9c047d03d681ff80cbd2aa7d8a",
+      "functions": [
+        {
+          "name": "slugifyCategoryName",
+          "params": [
+            "name"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "getUniqueSlug",
+          "params": [
+            "name"
+          ],
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "matchesStatus",
+          "params": [
+            "record",
+            "status"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "matchesQuery",
+          "params": [
+            "record",
+            "query"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "listAdminCategories",
+          "params": [
+            "{\n\tquery,\n\tstatus,\n}"
+          ],
+          "exported": true,
+          "lineCount": 42
+        },
+        {
+          "name": "assertTopLevelCategory",
+          "params": [
+            "parentId"
+          ],
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "createAdminCategory",
+          "params": [
+            "{\n\tname,\n\tparentId,\n}"
+          ],
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "updateAdminCategory",
+          "params": [
+            "{\n\tid,\n\tname,\n\tparentId,\n\tisActive,\n}"
+          ],
+          "exported": true,
+          "lineCount": 35
+        },
+        {
+          "name": "deleteAdminCategory",
+          "params": [
+            "id"
+          ],
+          "exported": true,
+          "lineCount": 16
+        }
+      ],
+      "classes": [
+        {
+          "name": "CategoryNotFoundError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "CategoryHasChildrenError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "imports": [
+        {
+          "source": "drizzle-orm",
+          "specifiers": [
+            "asc",
+            "eq"
+          ]
+        },
+        {
+          "source": "#/db",
+          "specifiers": [
+            "db"
+          ]
+        },
+        {
+          "source": "#/db/schema",
+          "specifiers": [
+            "category"
+          ]
+        }
+      ],
+      "exports": [
+        "CategoryNotFoundError",
+        "CategoryHasChildrenError",
+        "slugifyCategoryName",
+        "listAdminCategories",
+        "createAdminCategory",
+        "updateAdminCategory",
+        "deleteAdminCategory"
+      ],
+      "totalLines": 177,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/admin-user-email.ts": {
+      "filePath": "src/lib/admin-user-email.ts",
+      "contentHash": "6b06fa7ae4a7acb53763746ec290ea4ea0d13e85b1ed0ea3815d63068e9a6b86",
+      "functions": [
+        {
+          "name": "escapeHtml",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "getResend",
+          "params": [],
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "sendMemberStatusEmail",
+          "params": [
+            "{\n\temail,\n\tname,\n\tactive,\n}"
+          ],
+          "exported": true,
+          "lineCount": 29
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "resend",
+          "specifiers": [
+            "Resend"
+          ]
+        }
+      ],
+      "exports": [
+        "sendMemberStatusEmail"
+      ],
+      "totalLines": 50,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/admin-users.functions.ts": {
+      "filePath": "src/lib/admin-users.functions.ts",
+      "contentHash": "d65526da302402f216ab56109a5edff452c9754defdc526e6f479ee7dfb7d532",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-start",
+          "specifiers": [
+            "createServerFn"
+          ]
+        },
+        {
+          "source": "@tanstack/react-start/server",
+          "specifiers": [
+            "getRequestHeaders"
+          ]
+        },
+        {
+          "source": "zod",
+          "specifiers": [
+            "z"
+          ]
+        },
+        {
+          "source": "#/lib/admin-users.server",
+          "specifiers": [
+            "getAdminUserDetail",
+            "getAdminUserSummary",
+            "listAdminUsers",
+            "setAdminUserActive",
+            "updateAdminUserName"
+          ]
+        },
+        {
+          "source": "#/lib/auth.server",
+          "specifiers": [
+            "requireStoreOwnerFromHeaders"
+          ]
+        }
+      ],
+      "exports": [
+        "getAdminUserSummaryFn",
+        "listAdminUsersFn",
+        "getAdminUserDetailFn",
+        "updateAdminUserNameFn",
+        "setAdminUserActiveFn"
+      ],
+      "totalLines": 75,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/admin-users.server.test.ts": {
+      "filePath": "src/lib/admin-users.server.test.ts",
+      "contentHash": "f8d44d9946ad311d5d6383a9f88117c67703c5e222cacc066463e3542df4419d",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "beforeEach",
+            "describe",
+            "expect",
+            "it",
+            "vi"
+          ]
+        },
+        {
+          "source": "#/db/schema",
+          "specifiers": [
+            "adminUserAudit",
+            "session",
+            "user"
+          ]
+        },
+        {
+          "source": "#/lib/admin-users.server",
+          "specifiers": [
+            "setAdminUserActive",
+            "updateAdminUserName"
+          ]
+        },
+        {
+          "source": "#/lib/member-access.server",
+          "specifiers": [
+            "assertMemberCanSignIn",
+            "isMemberActive"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 202,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/admin-users.server.ts": {
+      "filePath": "src/lib/admin-users.server.ts",
+      "contentHash": "66fa363e348934a6da2e8b6fe2756cc3ccfe2eb3a12a76bd97ebfce17833b644",
+      "functions": [
+        {
+          "name": "getStoreOwnerId",
+          "params": [],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "escapeLike",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "getMemberConditions",
+          "params": [
+            "input"
+          ],
+          "exported": false,
+          "lineCount": 20
+        },
+        {
+          "name": "assertManageableMember",
+          "params": [
+            "member"
+          ],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "getAdminUserSummary",
+          "params": [],
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "listAdminUsers",
+          "params": [
+            "input"
+          ],
+          "exported": true,
+          "lineCount": 50
+        },
+        {
+          "name": "getAdminUserDetail",
+          "params": [
+            "targetUserId"
+          ],
+          "exported": true,
+          "lineCount": 39
+        },
+        {
+          "name": "updateAdminUserName",
+          "params": [
+            "{\n\tactorUserId,\n\ttargetUserId,\n\tname,\n}"
+          ],
+          "exported": true,
+          "lineCount": 38
+        },
+        {
+          "name": "setAdminUserActive",
+          "params": [
+            "{\n\tactorUserId,\n\ttargetUserId,\n\tactive,\n\treason,\n}"
+          ],
+          "exported": true,
+          "lineCount": 69
+        }
+      ],
+      "classes": [
+        {
+          "name": "AdminUserNotFoundError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "imports": [
+        {
+          "source": "drizzle-orm",
+          "specifiers": [
+            "and",
+            "count",
+            "desc",
+            "eq",
+            "ilike",
+            "isNull",
+            "ne",
+            "or",
+            "sql"
+          ]
+        },
+        {
+          "source": "#/db",
+          "specifiers": [
+            "db"
+          ]
+        },
+        {
+          "source": "#/db/schema",
+          "specifiers": [
+            "adminUserAudit",
+            "session",
+            "user"
+          ]
+        },
+        {
+          "source": "#/lib/admin-user-email",
+          "specifiers": [
+            "sendMemberStatusEmail"
+          ]
+        }
+      ],
+      "exports": [
+        "AdminUserNotFoundError",
+        "getAdminUserSummary",
+        "listAdminUsers",
+        "getAdminUserDetail",
+        "updateAdminUserName",
+        "setAdminUserActive"
+      ],
+      "totalLines": 280,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/auth-client.ts": {
+      "filePath": "src/lib/auth-client.ts",
+      "contentHash": "5c38bb8cdc6820e1305343a28045526ad9be9e97ccbaedfad70ac151214f3ff8",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "better-auth/client/plugins",
+          "specifiers": [
+            "emailOTPClient"
+          ]
+        },
+        {
+          "source": "better-auth/react",
+          "specifiers": [
+            "createAuthClient"
+          ]
+        }
+      ],
+      "exports": [
+        "authClient"
+      ],
+      "totalLines": 7,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/auth-email.ts": {
+      "filePath": "src/lib/auth-email.ts",
+      "contentHash": "22756a9360bf1c0fed22c63b85fd541ee02da43943a0ee6207d21d351d4f818e",
+      "functions": [
+        {
+          "name": "escapeHtml",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "sendAuthOtpEmail",
+          "params": [
+            "{\n\temail,\n\totp,\n\ttype,\n}"
+          ],
+          "exported": true,
+          "lineCount": 36
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "resend",
+          "specifiers": [
+            "Resend"
+          ]
+        }
+      ],
+      "exports": [
+        "sendAuthOtpEmail"
+      ],
+      "totalLines": 83,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/auth-rate-limit.ts": {
+      "filePath": "src/lib/auth-rate-limit.ts",
+      "contentHash": "1ea9830588d92a620900a327da2854b4f570be5fd8fa8706fe69af8490bdc664",
+      "functions": [
+        {
+          "name": "validateRule",
+          "params": [
+            "rule"
+          ],
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "getConnectedRedis",
+          "params": [],
+          "exported": false,
+          "lineCount": 18
+        },
+        {
+          "name": "consumeRateLimit",
+          "params": [
+            "key",
+            "rule"
+          ],
+          "returnType": "Promise<RateLimitResult>",
+          "exported": true,
+          "lineCount": 21
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "better-auth",
+          "specifiers": [
+            "BetterAuthRateLimitStorage"
+          ]
+        },
+        {
+          "source": "redis",
+          "specifiers": [
+            "createClient"
+          ]
+        }
+      ],
+      "exports": [
+        "consumeRateLimit",
+        "redisRateLimitStorage"
+      ],
+      "totalLines": 105,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/auth.functions.ts": {
+      "filePath": "src/lib/auth.functions.ts",
+      "contentHash": "85f011d0069ccf527d1d153c6c3ef81bf2ae7b60e40ef48b74e21ebbbcded7e5",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-start",
+          "specifiers": [
+            "createServerFn"
+          ]
+        },
+        {
+          "source": "@tanstack/react-start/server",
+          "specifiers": [
+            "getRequestHeaders"
+          ]
+        },
+        {
+          "source": "#/lib/auth.server",
+          "specifiers": [
+            "getSessionFromHeaders"
+          ]
+        }
+      ],
+      "exports": [
+        "getAuthContext"
+      ],
+      "totalLines": 22,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/auth.server.test.ts": {
+      "filePath": "src/lib/auth.server.test.ts",
+      "contentHash": "7b05325f35d38663ad6ecc8bdcf32233f38882e4b69fe2c75e4107cf38959f7b",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "beforeEach",
+            "describe",
+            "expect",
+            "it",
+            "vi"
+          ]
+        },
+        {
+          "source": "#/lib/auth.server",
+          "specifiers": [
+            "requireStoreOwnerFromHeaders"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 60,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/auth.server.ts": {
+      "filePath": "src/lib/auth.server.ts",
+      "contentHash": "7fcb53292a5d192bdf90f9b293d802597330f36518f49e284468b2640cd9de9a",
+      "functions": [
+        {
+          "name": "isStoreOwner",
+          "params": [
+            "userId"
+          ],
+          "exported": true,
+          "lineCount": 4
+        },
+        {
+          "name": "getSessionFromHeaders",
+          "params": [
+            "headers"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "requireMemberFromHeaders",
+          "params": [
+            "headers"
+          ],
+          "returnType": "Promise<AuthenticatedUser>",
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "requireStoreOwnerFromHeaders",
+          "params": [
+            "headers"
+          ],
+          "returnType": "Promise<AuthenticatedUser>",
+          "exported": true,
+          "lineCount": 7
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "#/lib/auth",
+          "specifiers": [
+            "auth"
+          ]
+        },
+        {
+          "source": "#/lib/member-access.server",
+          "specifiers": [
+            "isMemberActive"
+          ]
+        }
+      ],
+      "exports": [
+        "isStoreOwner",
+        "getSessionFromHeaders",
+        "requireMemberFromHeaders",
+        "requireStoreOwnerFromHeaders"
+      ],
+      "totalLines": 41,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/auth.ts": {
+      "filePath": "src/lib/auth.ts",
+      "contentHash": "1f285edeb473ee7add3940891be702b0df5a35e81acaeb3e9decf67bbac6cb16",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "better-auth",
+          "specifiers": [
+            "betterAuth"
+          ]
+        },
+        {
+          "source": "better-auth/adapters/drizzle",
+          "specifiers": [
+            "drizzleAdapter"
+          ]
+        },
+        {
+          "source": "better-auth/plugins/email-otp",
+          "specifiers": [
+            "emailOTP"
+          ]
+        },
+        {
+          "source": "better-auth/tanstack-start",
+          "specifiers": [
+            "tanstackStartCookies"
+          ]
+        },
+        {
+          "source": "#/db",
+          "specifiers": [
+            "db"
+          ]
+        },
+        {
+          "source": "#/db/schema",
+          "specifiers": [
+            "* as schema"
+          ]
+        },
+        {
+          "source": "#/lib/auth-email",
+          "specifiers": [
+            "sendAuthOtpEmail"
+          ]
+        },
+        {
+          "source": "#/lib/auth-rate-limit",
+          "specifiers": [
+            "redisRateLimitStorage"
+          ]
+        },
+        {
+          "source": "#/lib/member-access.server",
+          "specifiers": [
+            "assertMemberCanSignIn"
+          ]
+        }
+      ],
+      "exports": [
+        "auth"
+      ],
+      "totalLines": 53,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/email.ts": {
+      "filePath": "src/lib/email.ts",
+      "contentHash": "16f5317a2f3543b7f8d37923c69ed5c996fbb017a813e9e84fc113f35fb2b718",
+      "functions": [
+        {
+          "name": "getResend",
+          "params": [],
+          "returnType": "Resend",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "formatFrom",
+          "params": [
+            "value"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "sendContactEmail",
+          "params": [
+            "{ name, email, message }"
+          ],
+          "exported": true,
+          "lineCount": 59
+        },
+        {
+          "name": "escapeHtml",
+          "params": [
+            "str"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 8
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "resend",
+          "specifiers": [
+            "Resend"
+          ]
+        }
+      ],
+      "exports": [
+        "sendContactEmail"
+      ],
+      "totalLines": 97,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/member-access.server.ts": {
+      "filePath": "src/lib/member-access.server.ts",
+      "contentHash": "6e78c299dee51b3c0bb80183904182e011540f3d74691d3dc7834fc4c4779266",
+      "functions": [
+        {
+          "name": "isMemberActive",
+          "params": [
+            "userId"
+          ],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "assertMemberCanSignIn",
+          "params": [
+            "userId"
+          ],
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "better-auth/api",
+          "specifiers": [
+            "APIError"
+          ]
+        },
+        {
+          "source": "drizzle-orm",
+          "specifiers": [
+            "eq"
+          ]
+        },
+        {
+          "source": "#/db",
+          "specifiers": [
+            "db"
+          ]
+        },
+        {
+          "source": "#/db/schema",
+          "specifiers": [
+            "user"
+          ]
+        }
+      ],
+      "exports": [
+        "isMemberActive",
+        "assertMemberCanSignIn"
+      ],
+      "totalLines": 24,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/utils.ts": {
+      "filePath": "src/lib/utils.ts",
+      "contentHash": "1f220dc4695697dadeba9d04b6851b87dcbe37faf945950c0f43349ff3eb02c3",
+      "functions": [
+        {
+          "name": "cn",
+          "params": [
+            "...inputs"
+          ],
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "clsx",
+          "specifiers": [
+            "ClassValue"
+          ]
+        },
+        {
+          "source": "clsx",
+          "specifiers": [
+            "clsx"
+          ]
+        },
+        {
+          "source": "tailwind-merge",
+          "specifiers": [
+            "twMerge"
+          ]
+        }
+      ],
+      "exports": [
+        "cn"
+      ],
+      "totalLines": 8,
+      "hasStructuralAnalysis": true
+    },
+    "src/mcp-todos.ts": {
+      "filePath": "src/mcp-todos.ts",
+      "contentHash": "0b650b51b107335219871c903f3ab659d982ebbeae82ae3a47560e803694f2b8",
+      "functions": [
+        {
+          "name": "getTodos",
+          "params": [],
+          "returnType": "Promise<Todo[]>",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "addTodo",
+          "params": [
+            "title"
+          ],
+          "returnType": "Promise<Todo>",
+          "exported": true,
+          "lineCount": 12
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "#/db",
+          "specifiers": [
+            "db"
+          ]
+        },
+        {
+          "source": "#/db/schema",
+          "specifiers": [
+            "todos"
+          ]
+        }
+      ],
+      "exports": [
+        "getTodos",
+        "addTodo"
+      ],
+      "totalLines": 25,
+      "hasStructuralAnalysis": true
+    },
+    "src/routeTree.gen.ts": {
+      "filePath": "src/routeTree.gen.ts",
+      "contentHash": "be60053efb11da75682158c681ec0d7f72349781f3b7867d1b4c73b26f5b3837",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./routes/__root",
+          "specifiers": [
+            "rootRouteImport"
+          ]
+        },
+        {
+          "source": "./routes/index",
+          "specifiers": [
+            "IndexRouteImport"
+          ]
+        },
+        {
+          "source": "./routes/account",
+          "specifiers": [
+            "AccountRouteImport"
+          ]
+        },
+        {
+          "source": "./routes/admin",
+          "specifiers": [
+            "AdminRouteImport"
+          ]
+        },
+        {
+          "source": "./routes/contact",
+          "specifiers": [
+            "ContactRouteImport"
+          ]
+        },
+        {
+          "source": "./routes/mcp",
+          "specifiers": [
+            "McpRouteImport"
+          ]
+        },
+        {
+          "source": "./routes/sign-in",
+          "specifiers": [
+            "SignInRouteImport"
+          ]
+        },
+        {
+          "source": "./routes/admin.index",
+          "specifiers": [
+            "AdminIndexRouteImport"
+          ]
+        },
+        {
+          "source": "./routes/admin.categories",
+          "specifiers": [
+            "AdminCategoriesRouteImport"
+          ]
+        },
+        {
+          "source": "./routes/admin.users",
+          "specifiers": [
+            "AdminUsersRouteImport"
+          ]
+        },
+        {
+          "source": "./routes/api/contact",
+          "specifiers": [
+            "ApiContactRouteImport"
+          ]
+        },
+        {
+          "source": "./routes/admin.users.index",
+          "specifiers": [
+            "AdminUsersIndexRouteImport"
+          ]
+        },
+        {
+          "source": "./routes/admin.users.$userId",
+          "specifiers": [
+            "AdminUsersUserIdRouteImport"
+          ]
+        },
+        {
+          "source": "./routes/api/auth/$",
+          "specifiers": [
+            "ApiAuthSplatRouteImport"
+          ]
+        },
+        {
+          "source": "./router.tsx",
+          "specifiers": [
+            "getRouter"
+          ]
+        },
+        {
+          "source": "@tanstack/react-start",
+          "specifiers": [
+            "createStart"
+          ]
+        }
+      ],
+      "exports": [
+        "routeTree"
+      ],
+      "totalLines": 339,
+      "hasStructuralAnalysis": true
+    },
+    "src/router.tsx": {
+      "filePath": "src/router.tsx",
+      "contentHash": "4389289be6c0487a73ed3c0f7d0dc4bb867adafd50749a95809b9ecdfc8b7ee3",
+      "functions": [
+        {
+          "name": "getRouter",
+          "params": [],
+          "exported": true,
+          "lineCount": 15
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "createTanStackRouter"
+          ]
+        },
+        {
+          "source": "./routeTree.gen",
+          "specifiers": [
+            "routeTree"
+          ]
+        },
+        {
+          "source": "@tanstack/react-router-ssr-query",
+          "specifiers": [
+            "setupRouterSsrQueryIntegration"
+          ]
+        },
+        {
+          "source": "./integrations/tanstack-query/root-provider",
+          "specifiers": [
+            "getContext"
+          ]
+        }
+      ],
+      "exports": [
+        "getRouter"
+      ],
+      "totalLines": 29,
+      "hasStructuralAnalysis": true
+    },
+    "src/routes/__root.tsx": {
+      "filePath": "src/routes/__root.tsx",
+      "contentHash": "e7dd875f68fcf53352ec4ea40a33bacb3f42d2aaaee6170ae4b0b6d0095ad0fd",
+      "functions": [
+        {
+          "name": "RootDocument",
+          "params": [
+            "{ children }"
+          ],
+          "exported": false,
+          "lineCount": 25
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "HeadContent",
+            "Scripts",
+            "createRootRouteWithContext"
+          ]
+        },
+        {
+          "source": "@tanstack/react-router-devtools",
+          "specifiers": [
+            "TanStackRouterDevtoolsPanel"
+          ]
+        },
+        {
+          "source": "@tanstack/react-devtools",
+          "specifiers": [
+            "TanStackDevtools"
+          ]
+        },
+        {
+          "source": "../integrations/tanstack-query/devtools",
+          "specifiers": [
+            "TanStackQueryDevtools"
+          ]
+        },
+        {
+          "source": "../styles.css?url",
+          "specifiers": [
+            "appCss"
+          ]
+        },
+        {
+          "source": "@tanstack/react-query",
+          "specifiers": [
+            "QueryClient"
+          ]
+        }
+      ],
+      "exports": [
+        "Route"
+      ],
+      "totalLines": 68,
+      "hasStructuralAnalysis": true
+    },
+    "src/routes/account.tsx": {
+      "filePath": "src/routes/account.tsx",
+      "contentHash": "08ac5739c99b5aea47fd3a9a5d4774f3391c449c9d611160fc792731dc99fbaa",
+      "functions": [
+        {
+          "name": "AccountPage",
+          "params": [],
+          "exported": false,
+          "lineCount": 37
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "createFileRoute",
+            "Link",
+            "redirect"
+          ]
+        },
+        {
+          "source": "#/lib/auth.functions",
+          "specifiers": [
+            "getAuthContext"
+          ]
+        },
+        {
+          "source": "#/lib/auth-client",
+          "specifiers": [
+            "authClient"
+          ]
+        }
+      ],
+      "exports": [
+        "Route"
+      ],
+      "totalLines": 53,
+      "hasStructuralAnalysis": true
+    },
+    "src/routes/admin.categories.tsx": {
+      "filePath": "src/routes/admin.categories.tsx",
+      "contentHash": "25c734182e9244320c0897000e0649996282e6f3f4f38a3d252143d1fd8beb5e",
+      "functions": [
+        {
+          "name": "validateSearch",
+          "params": [
+            "search"
+          ],
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "formatError",
+          "params": [
+            "error"
+          ],
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "AdminCategoriesPage",
+          "params": [],
+          "exported": false,
+          "lineCount": 250
+        },
+        {
+          "name": "CategoryCard",
+          "params": [
+            "{\n\troot,\n\tbusy,\n\tonCreateChild,\n\tonDelete,\n\tonEdit,\n\tonToggle,\n}"
+          ],
+          "exported": false,
+          "lineCount": 92
+        },
+        {
+          "name": "ActionButtons",
+          "params": [
+            "{\n\trecord,\n\tbusy,\n\tcanDelete,\n\tonDelete,\n\tonEdit,\n\tonToggle,\n}"
+          ],
+          "exported": false,
+          "lineCount": 44
+        },
+        {
+          "name": "CategoryEditor",
+          "params": [
+            "{\n\tcategories,\n\tbusy,\n\terror,\n\teditor,\n\tonClose,\n\tonSubmit,\n}"
+          ],
+          "exported": false,
+          "lineCount": 104
+        },
+        {
+          "name": "Dialog",
+          "params": [
+            "{\n\tchildren,\n\ttitle,\n\tonClose,\n}"
+          ],
+          "exported": false,
+          "lineCount": 35
+        },
+        {
+          "name": "StatusBadge",
+          "params": [
+            "{ active }"
+          ],
+          "exported": false,
+          "lineCount": 13
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "createFileRoute",
+            "useRouter"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "FormEvent",
+            "useEffect",
+            "useState"
+          ]
+        },
+        {
+          "source": "#/components/ui/button",
+          "specifiers": [
+            "Button"
+          ]
+        },
+        {
+          "source": "#/components/ui/input",
+          "specifiers": [
+            "Input"
+          ]
+        },
+        {
+          "source": "#/lib/admin-categories.functions",
+          "specifiers": [
+            "createAdminCategoryFn",
+            "deleteAdminCategoryFn",
+            "listAdminCategoriesFn",
+            "updateAdminCategoryFn"
+          ]
+        },
+        {
+          "source": "#/lib/admin-categories.server",
+          "specifiers": [
+            "CategoryRecord",
+            "CategoryStatusFilter",
+            "CategoryTreeItem"
+          ]
+        }
+      ],
+      "exports": [
+        "Route"
+      ],
+      "totalLines": 593,
+      "hasStructuralAnalysis": true
+    },
+    "src/routes/admin.index.tsx": {
+      "filePath": "src/routes/admin.index.tsx",
+      "contentHash": "bb2e91c6c803e6babe2e12f637ff9aed493966ab55fca4d2bab29308a9d28e19",
+      "functions": [
+        {
+          "name": "AdminDashboard",
+          "params": [],
+          "exported": false,
+          "lineCount": 63
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "createFileRoute",
+            "Link"
+          ]
+        },
+        {
+          "source": "#/lib/admin-users.functions",
+          "specifiers": [
+            "getAdminUserSummaryFn"
+          ]
+        }
+      ],
+      "exports": [
+        "Route"
+      ],
+      "totalLines": 73,
+      "hasStructuralAnalysis": true
+    },
+    "src/routes/admin.tsx": {
+      "filePath": "src/routes/admin.tsx",
+      "contentHash": "d2a7e927e69d02da697f6ecdcc9b9544d2ac0cfb1eec95545756756035cce028",
+      "functions": [
+        {
+          "name": "AdminLayout",
+          "params": [],
+          "exported": false,
+          "lineCount": 58
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "createFileRoute",
+            "Link",
+            "Outlet",
+            "redirect"
+          ]
+        },
+        {
+          "source": "#/lib/auth.functions",
+          "specifiers": [
+            "getAuthContext"
+          ]
+        }
+      ],
+      "exports": [
+        "Route"
+      ],
+      "totalLines": 80,
+      "hasStructuralAnalysis": true
+    },
+    "src/routes/admin.users.$userId.tsx": {
+      "filePath": "src/routes/admin.users.$userId.tsx",
+      "contentHash": "f6fdc21dd6671509fc0ad88c966eb5ab6b402f8563a57ea7422ba2f7697448f0",
+      "functions": [
+        {
+          "name": "formatDateTime",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "AdminUserDetailPage",
+          "params": [],
+          "exported": false,
+          "lineCount": 318
+        },
+        {
+          "name": "auditActionLabel",
+          "params": [
+            "action"
+          ],
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "StatusBadge",
+          "params": [
+            "{ active, label }"
+          ],
+          "exported": false,
+          "lineCount": 13
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "createFileRoute",
+            "Link",
+            "useRouter"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "FormEvent",
+            "useEffect",
+            "useState"
+          ]
+        },
+        {
+          "source": "#/components/ui/button",
+          "specifiers": [
+            "Button"
+          ]
+        },
+        {
+          "source": "#/components/ui/input",
+          "specifiers": [
+            "Input"
+          ]
+        },
+        {
+          "source": "#/components/ui/textarea",
+          "specifiers": [
+            "Textarea"
+          ]
+        },
+        {
+          "source": "#/lib/admin-users.functions",
+          "specifiers": [
+            "getAdminUserDetailFn",
+            "setAdminUserActiveFn",
+            "updateAdminUserNameFn"
+          ]
+        },
+        {
+          "source": "#/lib/admin-users.server",
+          "specifiers": [
+            "AdminUserAuditAction"
+          ]
+        }
+      ],
+      "exports": [
+        "Route"
+      ],
+      "totalLines": 366,
+      "hasStructuralAnalysis": true
+    },
+    "src/routes/admin.users.index.tsx": {
+      "filePath": "src/routes/admin.users.index.tsx",
+      "contentHash": "56d6acd1d911325585c2b648788ece7e78a3bf5b7296d99cf18491a962c32570",
+      "functions": [
+        {
+          "name": "formatDate",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "AdminUsersPage",
+          "params": [],
+          "exported": false,
+          "lineCount": 191
+        },
+        {
+          "name": "StatusBadge",
+          "params": [
+            "{\n\tlabel,\n\tkind,\n}"
+          ],
+          "exported": false,
+          "lineCount": 22
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "createFileRoute",
+            "Link"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "FormEvent",
+            "useEffect",
+            "useState"
+          ]
+        },
+        {
+          "source": "#/components/ui/button",
+          "specifiers": [
+            "Button"
+          ]
+        },
+        {
+          "source": "#/components/ui/input",
+          "specifiers": [
+            "Input"
+          ]
+        },
+        {
+          "source": "#/lib/admin-users.functions",
+          "specifiers": [
+            "listAdminUsersFn"
+          ]
+        },
+        {
+          "source": "#/lib/admin-users.server",
+          "specifiers": [
+            "AdminUserStatus"
+          ]
+        }
+      ],
+      "exports": [
+        "Route"
+      ],
+      "totalLines": 237,
+      "hasStructuralAnalysis": true
+    },
+    "src/routes/admin.users.tsx": {
+      "filePath": "src/routes/admin.users.tsx",
+      "contentHash": "9d69ee0eef018c19c78f62af51403076fd8afe8e01a7ffa542aae3e0d435aa98",
+      "functions": [
+        {
+          "name": "validateAdminUsersSearch",
+          "params": [
+            "search"
+          ],
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "AdminUsersLayout",
+          "params": [],
+          "exported": false,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "createFileRoute",
+            "Outlet"
+          ]
+        }
+      ],
+      "exports": [
+        "validateAdminUsersSearch",
+        "Route"
+      ],
+      "totalLines": 27,
+      "hasStructuralAnalysis": true
+    },
+    "src/routes/api/auth/$.ts": {
+      "filePath": "src/routes/api/auth/$.ts",
+      "contentHash": "80f2a3c1c9a7149d6b076bc853dccedc7cd0412727cde43672d8c2a0d003c8db",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "createFileRoute"
+          ]
+        },
+        {
+          "source": "#/lib/auth",
+          "specifiers": [
+            "auth"
+          ]
+        }
+      ],
+      "exports": [
+        "Route"
+      ],
+      "totalLines": 13,
+      "hasStructuralAnalysis": true
+    },
+    "src/routes/api/contact.ts": {
+      "filePath": "src/routes/api/contact.ts",
+      "contentHash": "50e2815f8cabd463bfafaef7f991eefe4175ed50894f112f91b29617e96b2096",
+      "functions": [
+        {
+          "name": "getClientAddress",
+          "params": [
+            "request"
+          ],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "getRateLimitKey",
+          "params": [
+            "address"
+          ],
+          "exported": false,
+          "lineCount": 4
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "createFileRoute"
+          ]
+        },
+        {
+          "source": "node:crypto",
+          "specifiers": [
+            "createHash"
+          ]
+        },
+        {
+          "source": "node:net",
+          "specifiers": [
+            "isIP"
+          ]
+        },
+        {
+          "source": "zod",
+          "specifiers": [
+            "z"
+          ]
+        },
+        {
+          "source": "#/lib/auth-rate-limit",
+          "specifiers": [
+            "consumeRateLimit",
+            "RateLimitResult"
+          ]
+        },
+        {
+          "source": "#/lib/email",
+          "specifiers": [
+            "sendContactEmail"
+          ]
+        }
+      ],
+      "exports": [
+        "Route"
+      ],
+      "totalLines": 88,
+      "hasStructuralAnalysis": true
+    },
+    "src/routes/contact.tsx": {
+      "filePath": "src/routes/contact.tsx",
+      "contentHash": "b173943cebd0b52b7ef125b5aed64773f2ddf799eba135f5af56ad9a3361c84a",
+      "functions": [
+        {
+          "name": "ContactPage",
+          "params": [],
+          "exported": false,
+          "lineCount": 24
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "createFileRoute"
+          ]
+        },
+        {
+          "source": "@/components/ContactForm",
+          "specifiers": [
+            "ContactForm"
+          ]
+        }
+      ],
+      "exports": [
+        "Route"
+      ],
+      "totalLines": 32,
+      "hasStructuralAnalysis": true
+    },
+    "src/routes/index.tsx": {
+      "filePath": "src/routes/index.tsx",
+      "contentHash": "166db78a4ec690ff8d921bdff009b5efa5e8f19c0abba9b31afaa7952c6fd94b",
+      "functions": [
+        {
+          "name": "Home",
+          "params": [],
+          "exported": false,
+          "lineCount": 16
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "createFileRoute",
+            "Link"
+          ]
+        }
+      ],
+      "exports": [
+        "Route"
+      ],
+      "totalLines": 21,
+      "hasStructuralAnalysis": true
+    },
+    "src/routes/mcp.ts": {
+      "filePath": "src/routes/mcp.ts",
+      "contentHash": "981a59bf3548e228c855065fb07ba03ecc3f3942a93abe1e4d0612d7539ff73b",
+      "functions": [
+        {
+          "name": "createMcpServer",
+          "params": [],
+          "exported": false,
+          "lineCount": 25
+        },
+        {
+          "name": "isAuthorized",
+          "params": [
+            "request",
+            "expectedToken"
+          ],
+          "returnType": "boolean",
+          "exported": false,
+          "lineCount": 8
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@modelcontextprotocol/sdk/server/mcp.js",
+          "specifiers": [
+            "McpServer"
+          ]
+        },
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "createFileRoute"
+          ]
+        },
+        {
+          "source": "node:buffer",
+          "specifiers": [
+            "Buffer"
+          ]
+        },
+        {
+          "source": "node:crypto",
+          "specifiers": [
+            "timingSafeEqual"
+          ]
+        },
+        {
+          "source": "zod",
+          "specifiers": [
+            "z"
+          ]
+        },
+        {
+          "source": "#/mcp-todos",
+          "specifiers": [
+            "addTodo"
+          ]
+        },
+        {
+          "source": "#/utils/mcp-handler",
+          "specifiers": [
+            "handleMcpRequest"
+          ]
+        }
+      ],
+      "exports": [
+        "Route"
+      ],
+      "totalLines": 66,
+      "hasStructuralAnalysis": true
+    },
+    "src/routes/sign-in.tsx": {
+      "filePath": "src/routes/sign-in.tsx",
+      "contentHash": "a9bea23584d783e128a965234663bf17f5f6a767b4ebc19c5d049f549a7012c8",
+      "functions": [
+        {
+          "name": "safeReturnPath",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "SignInPage",
+          "params": [],
+          "exported": false,
+          "lineCount": 202
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "createFileRoute"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "FormEvent",
+            "useState"
+          ]
+        },
+        {
+          "source": "zod",
+          "specifiers": [
+            "z"
+          ]
+        },
+        {
+          "source": "#/lib/auth-client",
+          "specifiers": [
+            "authClient"
+          ]
+        }
+      ],
+      "exports": [
+        "Route"
+      ],
+      "totalLines": 222,
+      "hasStructuralAnalysis": true
+    },
+    "src/styles.css": {
+      "filePath": "src/styles.css",
+      "contentHash": "4fc7d331738737059325ec0cedd40eacf23985bc8aacdcb70265ed6dfc265e79",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 348,
+      "hasStructuralAnalysis": false
+    },
+    "src/test/setup.ts": {
+      "filePath": "src/test/setup.ts",
+      "contentHash": "81c5f1d7ba79bea949bc636250c52d71d18f2d56bfeff58ac15181786b93211d",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@testing-library/jest-dom/vitest",
+          "specifiers": []
+        },
+        {
+          "source": "@testing-library/react",
+          "specifiers": [
+            "cleanup"
+          ]
+        },
+        {
+          "source": "vitest",
+          "specifiers": [
+            "afterEach"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 9,
+      "hasStructuralAnalysis": true
+    },
+    "src/utils/mcp-handler.ts": {
+      "filePath": "src/utils/mcp-handler.ts",
+      "contentHash": "bafe7bc6f0d6113bcd57950b470da16931d31f14fdeb2f2e1baba4c11a339938",
+      "functions": [
+        {
+          "name": "handleMcpRequest",
+          "params": [
+            "request",
+            "server"
+          ],
+          "returnType": "Promise<Response>",
+          "exported": true,
+          "lineCount": 71
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@modelcontextprotocol/sdk/inMemory.js",
+          "specifiers": [
+            "InMemoryTransport"
+          ]
+        },
+        {
+          "source": "@modelcontextprotocol/sdk/server/mcp.js",
+          "specifiers": [
+            "McpServer"
+          ]
+        },
+        {
+          "source": "@modelcontextprotocol/sdk/types.js",
+          "specifiers": [
+            "JSONRPCMessage"
+          ]
+        }
+      ],
+      "exports": [
+        "handleMcpRequest"
+      ],
+      "totalLines": 77,
+      "hasStructuralAnalysis": true
+    },
+    "tsconfig.json": {
+      "filePath": "tsconfig.json",
+      "contentHash": "5e37c9c14b1d594ea5fa1c6e33cb4e031a58390111feec32d7da9bfe294f4f8c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 29,
+      "hasStructuralAnalysis": false
+    },
+    "tsr.config.json": {
+      "filePath": "tsr.config.json",
+      "contentHash": "863e154da45deb155c4dc5a062b026374745e8f4eee74e7f4e4f8ab6c56f5406",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": false
+    },
+    "vite.config.ts": {
+      "filePath": "vite.config.ts",
+      "contentHash": "162005114e9246b0932aec4f844d007df660a33b1e7dc6662dc34475040b27e8",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vite",
+          "specifiers": [
+            "defineConfig"
+          ]
+        },
+        {
+          "source": "@tanstack/devtools-vite",
+          "specifiers": [
+            "devtools"
+          ]
+        },
+        {
+          "source": "@tanstack/react-start/plugin/vite",
+          "specifiers": [
+            "tanstackStart"
+          ]
+        },
+        {
+          "source": "@vitejs/plugin-react",
+          "specifiers": [
+            "viteReact",
+            "reactCompilerPreset"
+          ]
+        },
+        {
+          "source": "@rolldown/plugin-babel",
+          "specifiers": [
+            "babel"
+          ]
+        },
+        {
+          "source": "@tailwindcss/vite",
+          "specifiers": [
+            "tailwindcss"
+          ]
+        },
+        {
+          "source": "nitro/vite",
+          "specifiers": [
+            "nitro"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 24,
+      "hasStructuralAnalysis": true
+    },
+    "vitest.config.ts": {
+      "filePath": "vitest.config.ts",
+      "contentHash": "231b725ded52e0714d994466a03ad9068e46ca2bae6a446772c1204fc9061202",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@vitejs/plugin-react",
+          "specifiers": [
+            "react"
+          ]
+        },
+        {
+          "source": "vitest/config",
+          "specifiers": [
+            "defineConfig"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 15,
+      "hasStructuralAnalysis": true
+    }
+  }
+}

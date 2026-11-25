@@ -22,6 +22,27 @@
       "when": 1795502923376,
       "tag": "0002_damp_sentinel",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1795603899852,
+      "tag": "0003_careful_valeria_richards",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1795603991036,
+      "tag": "0004_legal_edwin_jarvis",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1795604055726,
+      "tag": "0005_wide_christian_walker",
+      "breakpoints": true
     }
   ]
 }

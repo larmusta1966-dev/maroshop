@@ -1,0 +1,167 @@
+[
+  {
+    "id": "layer:ui",
+    "name": "Storefront UI",
+    "description": "Reusable React components and global styling that render the customer-facing storefront and account forms.",
+    "nodeIds": [
+      "file:src/components/ContactForm.tsx",
+      "file:src/components/ui/button.tsx",
+      "file:src/components/ui/input.tsx",
+      "file:src/components/ui/label.tsx",
+      "file:src/components/ui/textarea.tsx",
+      "file:src/components/ui/select.tsx",
+      "file:src/components/ui/slider.tsx",
+      "file:src/components/ui/switch.tsx",
+      "file:src/styles.css"
+    ]
+  },
+  {
+    "id": "layer:routing-api",
+    "name": "Routing and API",
+    "description": "TanStack routes and router metadata that connect storefront pages, admin screens, and server endpoints.",
+    "nodeIds": [
+      "file:src/routeTree.gen.ts",
+      "file:src/router.tsx",
+      "file:src/routes/__root.tsx",
+      "file:src/routes/account.tsx",
+      "file:src/routes/admin.tsx",
+      "file:src/routes/admin.users.tsx",
+      "file:src/routes/index.tsx",
+      "file:src/routes/mcp.ts",
+      "file:src/routes/sign-in.tsx",
+      "file:src/routes/admin.index.tsx",
+      "file:src/routes/admin.users.$userId.tsx",
+      "file:src/routes/admin.users.index.tsx",
+      "file:src/routes/contact.tsx",
+      "file:src/routes/api/auth/$.ts",
+      "file:src/routes/admin.categories.tsx",
+      "file:src/routes/api/contact.ts"
+    ]
+  },
+  {
+    "id": "layer:application-services",
+    "name": "Application Services",
+    "description": "Authentication, admin operations, email delivery, MCP handling, shared utilities, and query integration used by route handlers and UI.",
+    "nodeIds": [
+      "file:src/integrations/tanstack-query/devtools.tsx",
+      "file:src/integrations/tanstack-query/root-provider.tsx",
+      "file:src/lib/auth-client.ts",
+      "file:src/lib/auth.functions.ts",
+      "file:src/utils/mcp-handler.ts",
+      "file:src/lib/admin-users.functions.ts",
+      "file:src/lib/admin-user-email.ts",
+      "file:src/lib/admin-users.server.ts",
+      "file:src/lib/auth-email.ts",
+      "file:src/lib/auth.ts",
+      "file:src/lib/member-access.server.ts",
+      "file:src/mcp-todos.ts",
+      "file:src/lib/admin-categories.functions.ts",
+      "file:src/lib/admin-categories.server.ts",
+      "file:src/lib/auth.server.ts",
+      "file:src/lib/auth-rate-limit.ts",
+      "file:src/lib/email.ts",
+      "file:src/lib/utils.ts"
+    ]
+  },
+  {
+    "id": "layer:data-persistence",
+    "name": "Data and Persistence",
+    "description": "Drizzle schemas, database access, collection wiring, migrations, and generated snapshots that define Marocshop’s PostgreSQL data model.",
+    "nodeIds": [
+      "file:src/db/index.ts",
+      "file:src/db/schema.ts",
+      "table:drizzle/0000_thankful_marrow.sql:account",
+      "table:drizzle/0000_thankful_marrow.sql:session",
+      "table:drizzle/0000_thankful_marrow.sql:todos",
+      "table:drizzle/0000_thankful_marrow.sql:user",
+      "table:drizzle/0000_thankful_marrow.sql:verification",
+      "table:drizzle/0001_nostalgic_true_believers.sql:admin_user_audit",
+      "table:drizzle/0002_damp_sentinel.sql:category",
+      "config:drizzle/meta/0000_snapshot.json",
+      "config:drizzle/meta/0001_snapshot.json",
+      "config:drizzle/meta/0002_snapshot.json",
+      "config:drizzle/meta/_journal.json",
+      "file:drizzle.config.ts",
+      "file:src/db-collections/index.ts"
+    ]
+  },
+  {
+    "id": "layer:testing",
+    "name": "Testing",
+    "description": "Test cases, test setup, the email test script, and Vitest configuration that support local verification of application behavior.",
+    "nodeIds": [
+      "file:src/components/ContactForm.test.tsx",
+      "file:src/lib/admin-users.server.test.ts",
+      "file:src/lib/admin-categories.server.test.ts",
+      "file:src/lib/auth.server.test.ts",
+      "file:scripts/test-email.ts",
+      "file:src/test/setup.ts",
+      "file:vitest.config.ts"
+    ]
+  },
+  {
+    "id": "layer:project-configuration",
+    "name": "Project Configuration",
+    "description": "Package, compiler, UI, lint, and build settings plus the Compose definition for running the application’s supporting services.",
+    "nodeIds": [
+      "config:.cta.json",
+      "config:.env.example",
+      "config:biome.json",
+      "config:components.json",
+      "service:docker-compose.yml",
+      "config:package.json",
+      "config:pnpm-workspace.yaml",
+      "config:skills-lock.json",
+      "config:tsconfig.json",
+      "config:tsr.config.json",
+      "file:vite.config.ts"
+    ]
+  },
+  {
+    "id": "layer:documentation",
+    "name": "Documentation and Guidance",
+    "description": "The project overview and repository-specific authentication and contributor guidance for developers working on the application.",
+    "nodeIds": [
+      "document:README.md",
+      "document:.agents/skills/better-auth-best-practices/SKILL.md",
+      "document:.agents/skills/better-auth-security-best-practices/SKILL.md",
+      "document:.agents/skills/create-auth/SKILL.md",
+      "document:.agents/skills/email-and-password-best-practices/SKILL.md",
+      "document:.agents/skills/organization-best-practices/SKILL.md",
+      "document:.agents/skills/two-factor-authentication-best-practices/SKILL.md",
+      "file:.cursorrules"
+    ]
+  },
+  {
+    "id": "layer:understand-artifacts",
+    "name": "Understand Analysis Artifacts",
+    "description": "Generated Understand scan, batch, and extraction files retained in the repository’s .ua workspace for graph analysis.",
+    "nodeIds": [
+      "config:.ua/intermediate/batch-1.json",
+      "config:.ua/intermediate/batch-2.json",
+      "config:.ua/intermediate/batch-3.json",
+      "config:.ua/intermediate/batch-4.json",
+      "config:.ua/intermediate/batch-5.json",
+      "config:.ua/intermediate/batches.json",
+      "config:.ua/intermediate/scan-result.json",
+      "config:.ua/tmp/ua-file-analyzer-input-1.json",
+      "config:.ua/tmp/ua-file-analyzer-input-2.json",
+      "config:.ua/tmp/ua-file-analyzer-input-3.json",
+      "config:.ua/tmp/ua-file-analyzer-input-4.json",
+      "config:.ua/tmp/ua-file-analyzer-input-5.json",
+      "config:.ua/tmp/ua-file-analyzer-input-6.json",
+      "config:.ua/tmp/ua-file-analyzer-input-7.json",
+      "config:.ua/tmp/ua-file-extract-results-1.json",
+      "config:.ua/tmp/ua-file-extract-results-2.json",
+      "config:.ua/tmp/ua-file-extract-results-3.json",
+      "config:.ua/tmp/ua-file-extract-results-4.json",
+      "config:.ua/tmp/ua-file-extract-results-5.json",
+      "config:.ua/tmp/ua-file-extract-results-6.json",
+      "config:.ua/tmp/ua-file-extract-results-7.json",
+      "config:.ua/tmp/ua-import-map-input.json",
+      "config:.ua/tmp/ua-import-map-output.json",
+      "config:.ua/tmp/ua-scan-files.json",
+      "file:.ua/tmp/build-batch-1.cjs"
+    ]
+  }
+]

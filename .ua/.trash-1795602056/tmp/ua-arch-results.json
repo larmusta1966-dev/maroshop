@@ -1,0 +1,438 @@
+{
+  "scriptCompleted": true,
+  "directoryGroups": {
+    "src": [
+      "file:src/integrations/tanstack-query/devtools.tsx",
+      "file:src/integrations/tanstack-query/root-provider.tsx",
+      "file:src/lib/auth-client.ts",
+      "file:src/lib/auth.functions.ts",
+      "file:src/routeTree.gen.ts",
+      "file:src/router.tsx",
+      "file:src/routes/__root.tsx",
+      "file:src/routes/account.tsx",
+      "file:src/routes/admin.tsx",
+      "file:src/routes/admin.users.tsx",
+      "file:src/routes/index.tsx",
+      "file:src/routes/mcp.ts",
+      "file:src/routes/sign-in.tsx",
+      "file:src/utils/mcp-handler.ts",
+      "file:src/components/ContactForm.test.tsx",
+      "file:src/components/ContactForm.tsx",
+      "file:src/components/ui/button.tsx",
+      "file:src/components/ui/input.tsx",
+      "file:src/components/ui/label.tsx",
+      "file:src/components/ui/textarea.tsx",
+      "file:src/lib/admin-users.functions.ts",
+      "file:src/routes/admin.index.tsx",
+      "file:src/routes/admin.users.$userId.tsx",
+      "file:src/routes/admin.users.index.tsx",
+      "file:src/routes/contact.tsx",
+      "file:src/db/index.ts",
+      "file:src/db/schema.ts",
+      "file:src/lib/admin-user-email.ts",
+      "file:src/lib/admin-users.server.test.ts",
+      "file:src/lib/admin-users.server.ts",
+      "file:src/lib/auth-email.ts",
+      "file:src/lib/auth.ts",
+      "file:src/lib/member-access.server.ts",
+      "file:src/mcp-todos.ts",
+      "file:src/routes/api/auth/$.ts",
+      "file:src/lib/admin-categories.functions.ts",
+      "file:src/lib/admin-categories.server.test.ts",
+      "file:src/lib/admin-categories.server.ts",
+      "file:src/lib/auth.server.test.ts",
+      "file:src/lib/auth.server.ts",
+      "file:src/routes/admin.categories.tsx",
+      "file:src/lib/auth-rate-limit.ts",
+      "file:src/lib/email.ts",
+      "file:src/routes/api/contact.ts",
+      "file:src/components/ui/select.tsx",
+      "file:src/components/ui/slider.tsx",
+      "file:src/components/ui/switch.tsx",
+      "file:src/db-collections/index.ts",
+      "file:src/lib/utils.ts",
+      "file:src/test/setup.ts",
+      "file:src/styles.css"
+    ],
+    "(root)": [
+      "config:.cta.json",
+      "config:.env.example",
+      "document:README.md",
+      "config:biome.json",
+      "config:components.json",
+      "service:docker-compose.yml",
+      "config:package.json",
+      "config:pnpm-workspace.yaml",
+      "config:skills-lock.json",
+      "config:tsconfig.json",
+      "config:tsr.config.json",
+      "file:.cursorrules",
+      "file:drizzle.config.ts",
+      "file:vite.config.ts",
+      "file:vitest.config.ts"
+    ],
+    ".ua": [
+      "config:.ua/intermediate/batch-1.json",
+      "config:.ua/intermediate/batch-2.json",
+      "config:.ua/intermediate/batch-3.json",
+      "config:.ua/intermediate/batch-4.json",
+      "config:.ua/intermediate/batch-5.json",
+      "config:.ua/intermediate/batches.json",
+      "config:.ua/intermediate/scan-result.json",
+      "config:.ua/tmp/ua-file-analyzer-input-1.json",
+      "config:.ua/tmp/ua-file-analyzer-input-2.json",
+      "config:.ua/tmp/ua-file-analyzer-input-3.json",
+      "config:.ua/tmp/ua-file-analyzer-input-4.json",
+      "config:.ua/tmp/ua-file-analyzer-input-5.json",
+      "config:.ua/tmp/ua-file-analyzer-input-6.json",
+      "config:.ua/tmp/ua-file-analyzer-input-7.json",
+      "config:.ua/tmp/ua-file-extract-results-1.json",
+      "config:.ua/tmp/ua-file-extract-results-2.json",
+      "config:.ua/tmp/ua-file-extract-results-3.json",
+      "config:.ua/tmp/ua-file-extract-results-4.json",
+      "config:.ua/tmp/ua-file-extract-results-5.json",
+      "config:.ua/tmp/ua-file-extract-results-6.json",
+      "config:.ua/tmp/ua-file-extract-results-7.json",
+      "config:.ua/tmp/ua-import-map-input.json",
+      "config:.ua/tmp/ua-import-map-output.json",
+      "config:.ua/tmp/ua-scan-files.json",
+      "file:.ua/tmp/build-batch-1.cjs"
+    ],
+    "drizzle": [
+      "table:drizzle/0000_thankful_marrow.sql:account",
+      "table:drizzle/0000_thankful_marrow.sql:session",
+      "table:drizzle/0000_thankful_marrow.sql:todos",
+      "table:drizzle/0000_thankful_marrow.sql:user",
+      "table:drizzle/0000_thankful_marrow.sql:verification",
+      "table:drizzle/0001_nostalgic_true_believers.sql:admin_user_audit",
+      "table:drizzle/0002_damp_sentinel.sql:category",
+      "config:drizzle/meta/0000_snapshot.json",
+      "config:drizzle/meta/0001_snapshot.json",
+      "config:drizzle/meta/0002_snapshot.json",
+      "config:drizzle/meta/_journal.json"
+    ],
+    ".agents": [
+      "document:.agents/skills/better-auth-best-practices/SKILL.md",
+      "document:.agents/skills/better-auth-security-best-practices/SKILL.md",
+      "document:.agents/skills/create-auth/SKILL.md",
+      "document:.agents/skills/email-and-password-best-practices/SKILL.md",
+      "document:.agents/skills/organization-best-practices/SKILL.md",
+      "document:.agents/skills/two-factor-authentication-best-practices/SKILL.md"
+    ],
+    "scripts": [
+      "file:scripts/test-email.ts"
+    ]
+  },
+  "nodeTypeGroups": {
+    "file": [
+      "file:src/integrations/tanstack-query/devtools.tsx",
+      "file:src/integrations/tanstack-query/root-provider.tsx",
+      "file:src/lib/auth-client.ts",
+      "file:src/lib/auth.functions.ts",
+      "file:src/routeTree.gen.ts",
+      "file:src/router.tsx",
+      "file:src/routes/__root.tsx",
+      "file:src/routes/account.tsx",
+      "file:src/routes/admin.tsx",
+      "file:src/routes/admin.users.tsx",
+      "file:src/routes/index.tsx",
+      "file:src/routes/mcp.ts",
+      "file:src/routes/sign-in.tsx",
+      "file:src/utils/mcp-handler.ts",
+      "file:src/components/ContactForm.test.tsx",
+      "file:src/components/ContactForm.tsx",
+      "file:src/components/ui/button.tsx",
+      "file:src/components/ui/input.tsx",
+      "file:src/components/ui/label.tsx",
+      "file:src/components/ui/textarea.tsx",
+      "file:src/lib/admin-users.functions.ts",
+      "file:src/routes/admin.index.tsx",
+      "file:src/routes/admin.users.$userId.tsx",
+      "file:src/routes/admin.users.index.tsx",
+      "file:src/routes/contact.tsx",
+      "file:src/db/index.ts",
+      "file:src/db/schema.ts",
+      "file:src/lib/admin-user-email.ts",
+      "file:src/lib/admin-users.server.test.ts",
+      "file:src/lib/admin-users.server.ts",
+      "file:src/lib/auth-email.ts",
+      "file:src/lib/auth.ts",
+      "file:src/lib/member-access.server.ts",
+      "file:src/mcp-todos.ts",
+      "file:src/routes/api/auth/$.ts",
+      "file:src/lib/admin-categories.functions.ts",
+      "file:src/lib/admin-categories.server.test.ts",
+      "file:src/lib/admin-categories.server.ts",
+      "file:src/lib/auth.server.test.ts",
+      "file:src/lib/auth.server.ts",
+      "file:src/routes/admin.categories.tsx",
+      "file:src/lib/auth-rate-limit.ts",
+      "file:src/lib/email.ts",
+      "file:src/routes/api/contact.ts",
+      "file:.cursorrules",
+      "file:.ua/tmp/build-batch-1.cjs",
+      "file:drizzle.config.ts",
+      "file:scripts/test-email.ts",
+      "file:src/components/ui/select.tsx",
+      "file:src/components/ui/slider.tsx",
+      "file:src/components/ui/switch.tsx",
+      "file:src/db-collections/index.ts",
+      "file:src/lib/utils.ts",
+      "file:src/test/setup.ts",
+      "file:vite.config.ts",
+      "file:vitest.config.ts",
+      "file:src/styles.css"
+    ],
+    "config": [
+      "config:.cta.json",
+      "config:.env.example",
+      "config:biome.json",
+      "config:components.json",
+      "config:package.json",
+      "config:pnpm-workspace.yaml",
+      "config:skills-lock.json",
+      "config:tsconfig.json",
+      "config:tsr.config.json",
+      "config:.ua/intermediate/batch-1.json",
+      "config:.ua/intermediate/batch-2.json",
+      "config:.ua/intermediate/batch-3.json",
+      "config:.ua/intermediate/batch-4.json",
+      "config:.ua/intermediate/batch-5.json",
+      "config:.ua/intermediate/batches.json",
+      "config:.ua/intermediate/scan-result.json",
+      "config:.ua/tmp/ua-file-analyzer-input-1.json",
+      "config:.ua/tmp/ua-file-analyzer-input-2.json",
+      "config:.ua/tmp/ua-file-analyzer-input-3.json",
+      "config:.ua/tmp/ua-file-analyzer-input-4.json",
+      "config:.ua/tmp/ua-file-analyzer-input-5.json",
+      "config:.ua/tmp/ua-file-analyzer-input-6.json",
+      "config:.ua/tmp/ua-file-analyzer-input-7.json",
+      "config:.ua/tmp/ua-file-extract-results-1.json",
+      "config:.ua/tmp/ua-file-extract-results-2.json",
+      "config:.ua/tmp/ua-file-extract-results-3.json",
+      "config:.ua/tmp/ua-file-extract-results-4.json",
+      "config:.ua/tmp/ua-file-extract-results-5.json",
+      "config:.ua/tmp/ua-file-extract-results-6.json",
+      "config:.ua/tmp/ua-file-extract-results-7.json",
+      "config:.ua/tmp/ua-import-map-input.json",
+      "config:.ua/tmp/ua-import-map-output.json",
+      "config:.ua/tmp/ua-scan-files.json",
+      "config:drizzle/meta/0000_snapshot.json",
+      "config:drizzle/meta/0001_snapshot.json",
+      "config:drizzle/meta/0002_snapshot.json",
+      "config:drizzle/meta/_journal.json"
+    ],
+    "document": [
+      "document:README.md",
+      "document:.agents/skills/better-auth-best-practices/SKILL.md",
+      "document:.agents/skills/better-auth-security-best-practices/SKILL.md",
+      "document:.agents/skills/create-auth/SKILL.md",
+      "document:.agents/skills/email-and-password-best-practices/SKILL.md",
+      "document:.agents/skills/organization-best-practices/SKILL.md",
+      "document:.agents/skills/two-factor-authentication-best-practices/SKILL.md"
+    ],
+    "service": [
+      "service:docker-compose.yml"
+    ],
+    "table": [
+      "table:drizzle/0000_thankful_marrow.sql:account",
+      "table:drizzle/0000_thankful_marrow.sql:session",
+      "table:drizzle/0000_thankful_marrow.sql:todos",
+      "table:drizzle/0000_thankful_marrow.sql:user",
+      "table:drizzle/0000_thankful_marrow.sql:verification",
+      "table:drizzle/0001_nostalgic_true_believers.sql:admin_user_audit",
+      "table:drizzle/0002_damp_sentinel.sql:category"
+    ]
+  },
+  "crossCategoryEdges": [
+    {
+      "relationship": "file -> file (imports)",
+      "count": 75
+    },
+    {
+      "relationship": "file -> file (tested_by)",
+      "count": 4
+    },
+    {
+      "relationship": "config -> file (configures)",
+      "count": 10
+    },
+    {
+      "relationship": "document -> file (documents)",
+      "count": 4
+    },
+    {
+      "relationship": "service -> file (depends_on)",
+      "count": 2
+    },
+    {
+      "relationship": "table -> table (related)",
+      "count": 3
+    },
+    {
+      "relationship": "config -> config (depends_on)",
+      "count": 2
+    },
+    {
+      "relationship": "config -> config (related)",
+      "count": 3
+    }
+  ],
+  "interGroupImports": [],
+  "intraGroupDensity": {
+    "src": {
+      "internalEdges": 75,
+      "totalEdges": 150,
+      "density": 0.5
+    },
+    "(root)": {
+      "internalEdges": 0,
+      "totalEdges": 0,
+      "density": 0
+    },
+    ".ua": {
+      "internalEdges": 0,
+      "totalEdges": 0,
+      "density": 0
+    },
+    "drizzle": {
+      "internalEdges": 0,
+      "totalEdges": 0,
+      "density": 0
+    },
+    ".agents": {
+      "internalEdges": 0,
+      "totalEdges": 0,
+      "density": 0
+    },
+    "scripts": {
+      "internalEdges": 0,
+      "totalEdges": 0,
+      "density": 0
+    }
+  },
+  "patternMatches": {
+    "src": "other",
+    "(root)": "root",
+    ".ua": "analysis-data",
+    "drizzle": "data",
+    ".agents": "documentation",
+    "scripts": "test"
+  },
+  "deploymentTopology": {
+    "hasDockerfile": false,
+    "hasCompose": true,
+    "hasK8s": false,
+    "hasTerraform": false,
+    "hasCI": false,
+    "infraFiles": [
+      "docker-compose.yml"
+    ]
+  },
+  "dataPipeline": {
+    "schemaFiles": [],
+    "migrationFiles": [
+      "drizzle/0000_thankful_marrow.sql",
+      "drizzle/0000_thankful_marrow.sql",
+      "drizzle/0000_thankful_marrow.sql",
+      "drizzle/0000_thankful_marrow.sql",
+      "drizzle/0000_thankful_marrow.sql",
+      "drizzle/0001_nostalgic_true_believers.sql",
+      "drizzle/0002_damp_sentinel.sql"
+    ],
+    "dataModelFiles": [
+      "src/db/index.ts",
+      "src/db/schema.ts"
+    ],
+    "apiHandlerFiles": [
+      "src/routes/__root.tsx",
+      "src/routes/account.tsx",
+      "src/routes/admin.tsx",
+      "src/routes/admin.users.tsx",
+      "src/routes/index.tsx",
+      "src/routes/mcp.ts",
+      "src/routes/sign-in.tsx",
+      "src/routes/admin.index.tsx",
+      "src/routes/admin.users.$userId.tsx",
+      "src/routes/admin.users.index.tsx",
+      "src/routes/contact.tsx",
+      "src/routes/api/auth/$.ts",
+      "src/routes/admin.categories.tsx",
+      "src/routes/api/contact.ts"
+    ]
+  },
+  "docCoverage": {
+    "groupsWithDocs": 2,
+    "totalGroups": 6,
+    "coverageRatio": 0.3333333333333333,
+    "undocumentedGroups": [
+      "src",
+      ".ua",
+      "drizzle",
+      "scripts"
+    ]
+  },
+  "dependencyDirection": [],
+  "fileStats": {
+    "totalFileNodes": 109,
+    "filesPerGroup": {
+      "src": 51,
+      "(root)": 15,
+      ".ua": 25,
+      "drizzle": 11,
+      ".agents": 6,
+      "scripts": 1
+    },
+    "nodeTypeCounts": {
+      "file": 57,
+      "config": 37,
+      "document": 7,
+      "service": 1,
+      "table": 7
+    }
+  },
+  "fileFanIn": {
+    "file:src/db/schema.ts": 8,
+    "file:src/db/index.ts": 5,
+    "file:src/lib/auth.server.ts": 4,
+    "file:src/components/ui/button.tsx": 4,
+    "file:src/components/ui/input.tsx": 4,
+    "file:src/lib/admin-users.server.ts": 4,
+    "file:src/lib/admin-users.functions.ts": 3,
+    "file:src/lib/member-access.server.ts": 3,
+    "file:src/lib/admin-categories.server.ts": 3,
+    "file:src/lib/auth-client.ts": 2,
+    "file:src/lib/auth.functions.ts": 2,
+    "file:src/components/ContactForm.tsx": 2,
+    "file:src/components/ui/textarea.tsx": 2,
+    "file:src/lib/auth-rate-limit.ts": 2,
+    "file:src/lib/auth.ts": 2,
+    "file:src/router.tsx": 1,
+    "file:src/routes/__root.tsx": 1,
+    "file:src/routes/account.tsx": 1,
+    "file:src/routes/admin.categories.tsx": 1,
+    "file:src/routes/admin.index.tsx": 1
+  },
+  "fileFanOut": {
+    "file:src/routeTree.gen.ts": 15,
+    "file:src/routes/admin.users.$userId.tsx": 5,
+    "file:src/lib/auth.ts": 5,
+    "file:src/components/ContactForm.tsx": 4,
+    "file:src/routes/admin.users.index.tsx": 4,
+    "file:src/routes/admin.categories.tsx": 4,
+    "file:src/lib/admin-users.server.test.ts": 3,
+    "file:src/lib/admin-users.server.ts": 3,
+    "file:src/router.tsx": 2,
+    "file:src/routes/account.tsx": 2,
+    "file:src/routes/mcp.ts": 2,
+    "file:src/lib/admin-users.functions.ts": 2,
+    "file:src/lib/member-access.server.ts": 2,
+    "file:src/mcp-todos.ts": 2,
+    "file:src/lib/admin-categories.functions.ts": 2,
+    "file:src/lib/admin-categories.server.test.ts": 2,
+    "file:src/lib/admin-categories.server.ts": 2,
+    "file:src/lib/auth.server.ts": 2,
+    "file:src/routes/api/contact.ts": 2,
+    "file:src/lib/auth.functions.ts": 1
+  }
+}

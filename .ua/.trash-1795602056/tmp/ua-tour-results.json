@@ -1,0 +1,1183 @@
+{
+  "scriptCompleted": true,
+  "entryPointCandidates": [
+    {
+      "id": "document:README.md",
+      "score": 5,
+      "name": "README.md",
+      "summary": "Project guide covering setup, authentication and administrator configuration, contact email, tests, styling, deployment with Nitro, routing, server functions, and data fetching.",
+      "type": "document"
+    },
+    {
+      "id": "file:src/db-collections/index.ts",
+      "score": 4,
+      "name": "index.ts",
+      "summary": "Defines the local TanStack DB messages collection and its Zod schema, keyed by numeric message ID.",
+      "type": "file"
+    },
+    {
+      "id": "file:src/db/index.ts",
+      "score": 3,
+      "name": "index.ts",
+      "summary": "Creates the shared Drizzle database client from DATABASE_URL and supplies the PostgreSQL schema to the ORM.",
+      "type": "file"
+    },
+    {
+      "id": "file:.cursorrules",
+      "score": 2,
+      "name": ".cursorrules",
+      "summary": "Project-specific UI component guidance directing contributors to install shadcn components through the CLI.",
+      "type": "file"
+    },
+    {
+      "id": "file:scripts/test-email.ts",
+      "score": 2,
+      "name": "test-email.ts",
+      "summary": "A manual Resend smoke-test script that loads local environment settings and sends a sample MarocShop contact email.",
+      "type": "file"
+    }
+  ],
+  "fanInRanking": [
+    {
+      "id": "file:src/db/schema.ts",
+      "fanIn": 8,
+      "name": "schema.ts"
+    },
+    {
+      "id": "file:src/db/index.ts",
+      "fanIn": 6,
+      "name": "index.ts"
+    },
+    {
+      "id": "file:src/components/ui/button.tsx",
+      "fanIn": 5,
+      "name": "button.tsx"
+    },
+    {
+      "id": "file:src/lib/auth.server.ts",
+      "fanIn": 5,
+      "name": "auth.server.ts"
+    },
+    {
+      "id": "file:src/components/ui/input.tsx",
+      "fanIn": 4,
+      "name": "input.tsx"
+    },
+    {
+      "id": "file:src/lib/admin-users.server.ts",
+      "fanIn": 4,
+      "name": "admin-users.server.ts"
+    },
+    {
+      "id": "file:src/lib/auth-rate-limit.ts",
+      "fanIn": 4,
+      "name": "auth-rate-limit.ts"
+    },
+    {
+      "id": "file:src/lib/admin-categories.server.ts",
+      "fanIn": 3,
+      "name": "admin-categories.server.ts"
+    },
+    {
+      "id": "file:src/lib/admin-users.functions.ts",
+      "fanIn": 3,
+      "name": "admin-users.functions.ts"
+    },
+    {
+      "id": "file:src/lib/auth.ts",
+      "fanIn": 3,
+      "name": "auth.ts"
+    },
+    {
+      "id": "file:src/lib/email.ts",
+      "fanIn": 3,
+      "name": "email.ts"
+    },
+    {
+      "id": "file:src/lib/member-access.server.ts",
+      "fanIn": 3,
+      "name": "member-access.server.ts"
+    },
+    {
+      "id": "file:src/router.tsx",
+      "fanIn": 3,
+      "name": "router.tsx"
+    },
+    {
+      "id": "table:drizzle/0000_thankful_marrow.sql:user",
+      "fanIn": 3,
+      "name": "user"
+    },
+    {
+      "id": "config:drizzle/meta/0000_snapshot.json",
+      "fanIn": 2,
+      "name": "0000_snapshot.json"
+    },
+    {
+      "id": "config:drizzle/meta/0001_snapshot.json",
+      "fanIn": 2,
+      "name": "0001_snapshot.json"
+    },
+    {
+      "id": "file:src/components/ContactForm.tsx",
+      "fanIn": 2,
+      "name": "ContactForm.tsx"
+    },
+    {
+      "id": "file:src/components/ui/textarea.tsx",
+      "fanIn": 2,
+      "name": "textarea.tsx"
+    },
+    {
+      "id": "file:src/lib/auth-client.ts",
+      "fanIn": 2,
+      "name": "auth-client.ts"
+    },
+    {
+      "id": "file:src/lib/auth.functions.ts",
+      "fanIn": 2,
+      "name": "auth.functions.ts"
+    }
+  ],
+  "fanOutRanking": [
+    {
+      "id": "file:src/routeTree.gen.ts",
+      "fanOut": 15,
+      "name": "routeTree.gen.ts"
+    },
+    {
+      "id": "file:src/components/ContactForm.tsx",
+      "fanOut": 5,
+      "name": "ContactForm.tsx"
+    },
+    {
+      "id": "file:src/lib/auth.ts",
+      "fanOut": 5,
+      "name": "auth.ts"
+    },
+    {
+      "id": "file:src/routes/admin.users.$userId.tsx",
+      "fanOut": 5,
+      "name": "admin.users.$userId.tsx"
+    },
+    {
+      "id": "document:README.md",
+      "fanOut": 4,
+      "name": "README.md"
+    },
+    {
+      "id": "file:src/lib/admin-users.server.ts",
+      "fanOut": 4,
+      "name": "admin-users.server.ts"
+    },
+    {
+      "id": "file:src/routes/admin.categories.tsx",
+      "fanOut": 4,
+      "name": "admin.categories.tsx"
+    },
+    {
+      "id": "file:src/routes/admin.users.index.tsx",
+      "fanOut": 4,
+      "name": "admin.users.index.tsx"
+    },
+    {
+      "id": "config:.env.example",
+      "fanOut": 3,
+      "name": ".env.example"
+    },
+    {
+      "id": "config:drizzle/meta/_journal.json",
+      "fanOut": 3,
+      "name": "_journal.json"
+    },
+    {
+      "id": "file:src/lib/admin-categories.server.ts",
+      "fanOut": 3,
+      "name": "admin-categories.server.ts"
+    },
+    {
+      "id": "file:src/lib/admin-users.server.test.ts",
+      "fanOut": 3,
+      "name": "admin-users.server.test.ts"
+    },
+    {
+      "id": "file:src/lib/auth.server.ts",
+      "fanOut": 3,
+      "name": "auth.server.ts"
+    },
+    {
+      "id": "config:components.json",
+      "fanOut": 2,
+      "name": "components.json"
+    },
+    {
+      "id": "config:package.json",
+      "fanOut": 2,
+      "name": "package.json"
+    },
+    {
+      "id": "file:src/lib/admin-categories.functions.ts",
+      "fanOut": 2,
+      "name": "admin-categories.functions.ts"
+    },
+    {
+      "id": "file:src/lib/admin-categories.server.test.ts",
+      "fanOut": 2,
+      "name": "admin-categories.server.test.ts"
+    },
+    {
+      "id": "file:src/lib/admin-users.functions.ts",
+      "fanOut": 2,
+      "name": "admin-users.functions.ts"
+    },
+    {
+      "id": "file:src/lib/member-access.server.ts",
+      "fanOut": 2,
+      "name": "member-access.server.ts"
+    },
+    {
+      "id": "file:src/mcp-todos.ts",
+      "fanOut": 2,
+      "name": "mcp-todos.ts"
+    }
+  ],
+  "bfsTraversal": {
+    "startNode": "file:src/db-collections/index.ts",
+    "order": [
+      "file:src/db-collections/index.ts"
+    ],
+    "depthMap": {
+      "file:src/db-collections/index.ts": 0
+    },
+    "byDepth": {
+      "0": [
+        "file:src/db-collections/index.ts"
+      ]
+    }
+  },
+  "nonCodeFiles": {
+    "documentation": [
+      {
+        "id": "document:README.md",
+        "name": "README.md",
+        "type": "document",
+        "summary": "Project guide covering setup, authentication and administrator configuration, contact email, tests, styling, deployment with Nitro, routing, server functions, and data fetching."
+      },
+      {
+        "id": "document:.agents/skills/better-auth-best-practices/SKILL.md",
+        "name": "SKILL.md",
+        "type": "document",
+        "summary": "Better Auth integration guidance covering version-aware documentation lookup, installation, server/client configuration, database adapters, sessions, plugins, and environment variables."
+      },
+      {
+        "id": "document:.agents/skills/better-auth-security-best-practices/SKILL.md",
+        "name": "SKILL.md",
+        "type": "document",
+        "summary": "Security guidance for Better Auth covering secret management, rate limiting, CSRF and trusted origins, session cookies, OAuth token protection, IP tracking, and audit logging."
+      },
+      {
+        "id": "document:.agents/skills/create-auth/SKILL.md",
+        "name": "SKILL.md",
+        "type": "document",
+        "summary": "A staged implementation guide for adding Better Auth to JavaScript and TypeScript apps, from framework and database discovery through route handlers and authentication UI."
+      },
+      {
+        "id": "document:.agents/skills/email-and-password-best-practices/SKILL.md",
+        "name": "SKILL.md",
+        "type": "document",
+        "summary": "Guidance for email/password authentication, including verification and reset flows, password policy, and secure hashing configuration."
+      },
+      {
+        "id": "document:.agents/skills/organization-best-practices/SKILL.md",
+        "name": "SKILL.md",
+        "type": "document",
+        "summary": "Guidance for Better Auth organization features, including multi-tenant setup, memberships, invitations, teams, roles, and permission configuration."
+      },
+      {
+        "id": "document:.agents/skills/two-factor-authentication-best-practices/SKILL.md",
+        "name": "SKILL.md",
+        "type": "document",
+        "summary": "Guidance for implementing Better Auth multi-factor authentication with TOTP, email or SMS codes, backup codes, trusted devices, and sign-in flows."
+      }
+    ],
+    "infrastructure": [
+      {
+        "id": "service:docker-compose.yml",
+        "name": "docker-compose.yml",
+        "type": "service",
+        "summary": "Defines local Postgres, Redis, and RustFS services with health checks, persistent Postgres and object-storage volumes, authentication settings, and resource limits."
+      }
+    ],
+    "data": [
+      {
+        "id": "table:drizzle/0000_thankful_marrow.sql:account",
+        "name": "account",
+        "type": "table",
+        "summary": "Stores external authentication provider accounts and optional OAuth tokens, linked to a user by user_id."
+      },
+      {
+        "id": "table:drizzle/0000_thankful_marrow.sql:session",
+        "name": "session",
+        "type": "table",
+        "summary": "Stores authenticated sessions with expiry, token, request metadata, and a user foreign key."
+      },
+      {
+        "id": "table:drizzle/0000_thankful_marrow.sql:todos",
+        "name": "todos",
+        "type": "table",
+        "summary": "Stores todo items with an auto-incrementing identifier, title, and creation timestamp."
+      },
+      {
+        "id": "table:drizzle/0000_thankful_marrow.sql:user",
+        "name": "user",
+        "type": "table",
+        "summary": "Stores user identity and profile fields, enforcing unique email addresses and verification state."
+      },
+      {
+        "id": "table:drizzle/0000_thankful_marrow.sql:verification",
+        "name": "verification",
+        "type": "table",
+        "summary": "Stores expiring verification values keyed by identifier for account verification flows."
+      },
+      {
+        "id": "table:drizzle/0001_nostalgic_true_believers.sql:admin_user_audit",
+        "name": "admin_user_audit",
+        "type": "table",
+        "summary": "Records administrator changes to user accounts, including the actor, target, action, reason, and before/after names."
+      },
+      {
+        "id": "table:drizzle/0002_damp_sentinel.sql:category",
+        "name": "category",
+        "type": "table",
+        "summary": "Stores hierarchical product categories with parent references, unique slugs, activation state, and timestamps."
+      }
+    ],
+    "config": [
+      {
+        "id": "config:.cta.json",
+        "name": ".cta.json",
+        "type": "config",
+        "summary": "Records the TanStack Start project generator choices used to scaffold MarocShop, including framework, TypeScript, styling, package manager, and selected add-ons."
+      },
+      {
+        "id": "config:.env.example",
+        "name": ".env.example",
+        "type": "config",
+        "summary": "Template for local and production environment settings covering Postgres, Better Auth, Redis, the MCP endpoint, and Resend contact email delivery."
+      },
+      {
+        "id": "config:biome.json",
+        "name": "biome.json",
+        "type": "config",
+        "summary": "Configures Biome's source-file scope, tab indentation, double-quoted JavaScript strings, formatting, import organization, and recommended lint rules."
+      },
+      {
+        "id": "config:components.json",
+        "name": "components.json",
+        "type": "config",
+        "summary": "Sets up shadcn component generation with the New York style, Tailwind CSS variables, Lucide icons, and aliases into the project's component and library directories."
+      },
+      {
+        "id": "config:package.json",
+        "name": "package.json",
+        "type": "config",
+        "summary": "Declares the maroshop package, Bun package-manager metadata, application and database scripts, and the TanStack Start, React, Vite, Drizzle, Better Auth, Redis, and Resend dependencies."
+      },
+      {
+        "id": "config:pnpm-workspace.yaml",
+        "name": "pnpm-workspace.yaml",
+        "type": "config",
+        "summary": "Sets the workspace-level allowBuilds policy for esbuild, requiring an explicit true or false choice."
+      },
+      {
+        "id": "config:skills-lock.json",
+        "name": "skills-lock.json",
+        "type": "config",
+        "summary": "Pins six Better Auth guidance skills to a source commit and records each skill path and content hash for reproducible local skill setup."
+      },
+      {
+        "id": "config:tsconfig.json",
+        "name": "tsconfig.json",
+        "type": "config",
+        "summary": "Configures strict TypeScript checking for TS and TSX files with ES2022, bundler module resolution, React JSX, Vite types, and project path aliases."
+      },
+      {
+        "id": "config:tsr.config.json",
+        "name": "tsr.config.json",
+        "type": "config",
+        "summary": "Selects React as the target for TanStack Router's route-generation tooling."
+      },
+      {
+        "id": "config:.ua/intermediate/batch-1.json",
+        "name": "batch-1.json",
+        "type": "config",
+        "summary": "Intermediate graph fragment containing analyzed node and edge records from an earlier Understand run."
+      },
+      {
+        "id": "config:.ua/intermediate/batch-2.json",
+        "name": "batch-2.json",
+        "type": "config",
+        "summary": "Intermediate graph fragment containing analyzed node and edge records from an earlier Understand run."
+      },
+      {
+        "id": "config:.ua/intermediate/batch-3.json",
+        "name": "batch-3.json",
+        "type": "config",
+        "summary": "Intermediate graph fragment containing analyzed node and edge records from an earlier Understand run."
+      },
+      {
+        "id": "config:.ua/intermediate/batch-4.json",
+        "name": "batch-4.json",
+        "type": "config",
+        "summary": "Intermediate graph fragment containing analyzed node and edge records from an earlier Understand run."
+      },
+      {
+        "id": "config:.ua/intermediate/batch-5.json",
+        "name": "batch-5.json",
+        "type": "config",
+        "summary": "Intermediate graph fragment containing analyzed node and edge records from an earlier Understand run."
+      },
+      {
+        "id": "config:.ua/intermediate/batches.json",
+        "name": "batches.json",
+        "type": "config",
+        "summary": "Understand analysis plan mapping the scanned repository files into semantic analyzer batches."
+      },
+      {
+        "id": "config:.ua/intermediate/scan-result.json",
+        "name": "scan-result.json",
+        "type": "config",
+        "summary": "Understand scan inventory recording project files, language and category metadata, and resolved internal imports."
+      },
+      {
+        "id": "config:.ua/tmp/ua-file-analyzer-input-1.json",
+        "name": "ua-file-analyzer-input-1.json",
+        "type": "config",
+        "summary": "Stores the file list and resolved internal imports supplied to an earlier file analysis batch."
+      },
+      {
+        "id": "config:.ua/tmp/ua-file-analyzer-input-2.json",
+        "name": "ua-file-analyzer-input-2.json",
+        "type": "config",
+        "summary": "Stores the file list and resolved internal imports supplied to an earlier file analysis batch."
+      },
+      {
+        "id": "config:.ua/tmp/ua-file-analyzer-input-3.json",
+        "name": "ua-file-analyzer-input-3.json",
+        "type": "config",
+        "summary": "Stores the file list and resolved internal imports supplied to an earlier file analysis batch."
+      },
+      {
+        "id": "config:.ua/tmp/ua-file-analyzer-input-4.json",
+        "name": "ua-file-analyzer-input-4.json",
+        "type": "config",
+        "summary": "Stores the file list and resolved internal imports supplied to an earlier file analysis batch."
+      },
+      {
+        "id": "config:.ua/tmp/ua-file-analyzer-input-5.json",
+        "name": "ua-file-analyzer-input-5.json",
+        "type": "config",
+        "summary": "Stores the file list and resolved internal imports supplied to an earlier file analysis batch."
+      },
+      {
+        "id": "config:.ua/tmp/ua-file-analyzer-input-6.json",
+        "name": "ua-file-analyzer-input-6.json",
+        "type": "config",
+        "summary": "Stores the file list and resolved internal imports supplied to an earlier file analysis batch."
+      },
+      {
+        "id": "config:.ua/tmp/ua-file-analyzer-input-7.json",
+        "name": "ua-file-analyzer-input-7.json",
+        "type": "config",
+        "summary": "Stores the file list and resolved internal imports supplied to an earlier file analysis batch."
+      },
+      {
+        "id": "config:.ua/tmp/ua-file-extract-results-1.json",
+        "name": "ua-file-extract-results-1.json",
+        "type": "config",
+        "summary": "Stores structural extraction results from an earlier analysis batch, including file metrics and parsed sections."
+      },
+      {
+        "id": "config:.ua/tmp/ua-file-extract-results-2.json",
+        "name": "ua-file-extract-results-2.json",
+        "type": "config",
+        "summary": "Stores structural extraction results from an earlier analysis batch, including file metrics and parsed sections."
+      },
+      {
+        "id": "config:.ua/tmp/ua-file-extract-results-3.json",
+        "name": "ua-file-extract-results-3.json",
+        "type": "config",
+        "summary": "Stores structural extraction results from an earlier analysis batch, including file metrics and parsed sections."
+      },
+      {
+        "id": "config:.ua/tmp/ua-file-extract-results-4.json",
+        "name": "ua-file-extract-results-4.json",
+        "type": "config",
+        "summary": "Stores structural extraction results from an earlier analysis batch, including file metrics and parsed sections."
+      },
+      {
+        "id": "config:.ua/tmp/ua-file-extract-results-5.json",
+        "name": "ua-file-extract-results-5.json",
+        "type": "config",
+        "summary": "Stores structural extraction results from an earlier analysis batch, including file metrics and parsed sections."
+      },
+      {
+        "id": "config:.ua/tmp/ua-file-extract-results-6.json",
+        "name": "ua-file-extract-results-6.json",
+        "type": "config",
+        "summary": "Stores structural extraction results from an earlier analysis batch, including file metrics and parsed sections."
+      },
+      {
+        "id": "config:.ua/tmp/ua-file-extract-results-7.json",
+        "name": "ua-file-extract-results-7.json",
+        "type": "config",
+        "summary": "Stores structural extraction results from an earlier analysis batch, including file metrics and parsed sections."
+      },
+      {
+        "id": "config:.ua/tmp/ua-import-map-input.json",
+        "name": "ua-import-map-input.json",
+        "type": "config",
+        "summary": "Provides the project file inventory used as input to the deterministic import-map extractor."
+      },
+      {
+        "id": "config:.ua/tmp/ua-import-map-output.json",
+        "name": "ua-import-map-output.json",
+        "type": "config",
+        "summary": "Stores resolved project-internal import relationships produced by the import-map extractor."
+      },
+      {
+        "id": "config:.ua/tmp/ua-scan-files.json",
+        "name": "ua-scan-files.json",
+        "type": "config",
+        "summary": "Stores the deterministic project scan inventory, including file paths, languages, and categories."
+      },
+      {
+        "id": "config:drizzle/meta/0000_snapshot.json",
+        "name": "0000_snapshot.json",
+        "type": "config",
+        "summary": "Drizzle Kit's initial PostgreSQL schema snapshot, recording the account, session, todos, user, and verification tables as the baseline for migration history."
+      },
+      {
+        "id": "config:drizzle/meta/0001_snapshot.json",
+        "name": "0001_snapshot.json",
+        "type": "config",
+        "summary": "Drizzle Kit schema snapshot after the next migration, preserving the base PostgreSQL tables and adding the admin_user_audit table."
+      },
+      {
+        "id": "config:drizzle/meta/0002_snapshot.json",
+        "name": "0002_snapshot.json",
+        "type": "config",
+        "summary": "Latest Drizzle Kit schema snapshot in this sequence, retaining prior tables and adding the category table to the PostgreSQL schema state."
+      },
+      {
+        "id": "config:drizzle/meta/_journal.json",
+        "name": "_journal.json",
+        "type": "config",
+        "summary": "Drizzle Kit migration journal listing the ordered PostgreSQL migration tags and their sequence metadata."
+      }
+    ]
+  },
+  "clusters": [
+    {
+      "nodes": [
+        "file:src/routeTree.gen.ts",
+        "file:src/router.tsx"
+      ],
+      "edgeCount": 2
+    }
+  ],
+  "layers": {
+    "count": 8,
+    "list": [
+      {
+        "id": "layer:ui",
+        "name": "Storefront UI",
+        "description": "Reusable React components and global styling that render the customer-facing storefront and account forms."
+      },
+      {
+        "id": "layer:routing-api",
+        "name": "Routing and API",
+        "description": "TanStack routes and router metadata that connect storefront pages, admin screens, and server endpoints."
+      },
+      {
+        "id": "layer:application-services",
+        "name": "Application Services",
+        "description": "Authentication, admin operations, email delivery, MCP handling, shared utilities, and query integration used by route handlers and UI."
+      },
+      {
+        "id": "layer:data-persistence",
+        "name": "Data and Persistence",
+        "description": "Drizzle schemas, database access, collection wiring, migrations, and generated snapshots that define Marocshop’s PostgreSQL data model."
+      },
+      {
+        "id": "layer:testing",
+        "name": "Testing",
+        "description": "Test cases, test setup, the email test script, and Vitest configuration that support local verification of application behavior."
+      },
+      {
+        "id": "layer:project-configuration",
+        "name": "Project Configuration",
+        "description": "Package, compiler, UI, lint, and build settings plus the Compose definition for running the application’s supporting services."
+      },
+      {
+        "id": "layer:documentation",
+        "name": "Documentation and Guidance",
+        "description": "The project overview and repository-specific authentication and contributor guidance for developers working on the application."
+      },
+      {
+        "id": "layer:understand-artifacts",
+        "name": "Understand Analysis Artifacts",
+        "description": "Generated Understand scan, batch, and extraction files retained in the repository’s .ua workspace for graph analysis."
+      }
+    ]
+  },
+  "nodeSummaryIndex": {
+    "file:src/integrations/tanstack-query/devtools.tsx": {
+      "name": "devtools.tsx",
+      "type": "file",
+      "summary": "Exports the TanStack Query Devtools panel as a plugin descriptor for the root developer-tools UI."
+    },
+    "file:src/integrations/tanstack-query/root-provider.tsx": {
+      "name": "root-provider.tsx",
+      "type": "file",
+      "summary": "Creates the QueryClient context for the router and exports the TanStack Query provider placeholder component."
+    },
+    "file:src/lib/auth-client.ts": {
+      "name": "auth-client.ts",
+      "type": "file",
+      "summary": "Configures the browser-side Better Auth client with email OTP support for sign-in flows."
+    },
+    "file:src/lib/auth.functions.ts": {
+      "name": "auth.functions.ts",
+      "type": "file",
+      "summary": "Defines a GET server function that reads the current session and returns the signed-in user context and store-owner status."
+    },
+    "file:src/routeTree.gen.ts": {
+      "name": "routeTree.gen.ts",
+      "type": "file",
+      "summary": "Generated TanStack Router route tree that assembles the application's file-based routes into the runtime route hierarchy."
+    },
+    "file:src/router.tsx": {
+      "name": "router.tsx",
+      "type": "file",
+      "summary": "Builds the TanStack Router with the generated route tree, query context, scroll restoration, and server-side query integration."
+    },
+    "file:src/routes/__root.tsx": {
+      "name": "__root.tsx",
+      "type": "file",
+      "summary": "Defines the root route metadata and HTML shell, loading global styles and mounting Router and Query developer tools."
+    },
+    "file:src/routes/account.tsx": {
+      "name": "account.tsx",
+      "type": "file",
+      "summary": "Implements the authenticated account page, redirects signed-out visitors, displays profile details, and offers sign-out and owner navigation."
+    },
+    "file:src/routes/admin.tsx": {
+      "name": "admin.tsx",
+      "type": "file",
+      "summary": "Guards the administration route to store owners and renders the shared admin header and nested route outlet."
+    },
+    "file:src/routes/admin.users.tsx": {
+      "name": "admin.users.tsx",
+      "type": "file",
+      "summary": "Defines the admin-users parent route, validates pagination, query, and status search parameters, and hosts nested user pages."
+    },
+    "file:src/routes/index.tsx": {
+      "name": "index.tsx",
+      "type": "file",
+      "summary": "Renders the home page welcome screen and links visitors to the sign-in flow."
+    },
+    "file:src/routes/mcp.ts": {
+      "name": "mcp.ts",
+      "type": "file",
+      "summary": "Provides the authenticated POST endpoint for the Model Context Protocol server and registers the add-todo tool."
+    },
+    "file:src/routes/sign-in.tsx": {
+      "name": "sign-in.tsx",
+      "type": "file",
+      "summary": "Implements email one-time-code sign-in, including requesting, verifying, and resending codes with status and error feedback."
+    },
+    "file:src/utils/mcp-handler.ts": {
+      "name": "mcp-handler.ts",
+      "type": "file",
+      "summary": "Bridges an HTTP JSON-RPC request to an MCP server through paired in-memory transports and returns or times out the response."
+    },
+    "file:src/components/ContactForm.test.tsx": {
+      "name": "ContactForm.test.tsx",
+      "type": "file",
+      "summary": "Tests the contact form submission flow, including successful feedback and the POST request payload sent to the contact API."
+    },
+    "file:src/components/ContactForm.tsx": {
+      "name": "ContactForm.tsx",
+      "type": "file",
+      "summary": "Implements the client-side contact form with controlled fields, submission state, error feedback, and a honeypot field before posting to the contact API."
+    },
+    "file:src/components/ui/button.tsx": {
+      "name": "button.tsx",
+      "type": "file",
+      "summary": "Defines the shared button variants and sizes, then renders a button or Radix Slot with consistent styling and forwarded props."
+    },
+    "file:src/components/ui/input.tsx": {
+      "name": "input.tsx",
+      "type": "file",
+      "summary": "Provides the shared styled input component, combining native input props with the project’s class-name utility."
+    },
+    "file:src/components/ui/label.tsx": {
+      "name": "label.tsx",
+      "type": "file",
+      "summary": "Provides a shared, styled form label that forwards label props and supports consistent class-name composition."
+    },
+    "file:src/components/ui/textarea.tsx": {
+      "name": "textarea.tsx",
+      "type": "file",
+      "summary": "Provides the shared styled textarea component for multiline form input."
+    },
+    "file:src/lib/admin-users.functions.ts": {
+      "name": "admin-users.functions.ts",
+      "type": "file",
+      "summary": "Exposes validated TanStack Start server functions for listing, summarizing, retrieving, renaming, and activating or deactivating admin-managed users."
+    },
+    "file:src/routes/admin.index.tsx": {
+      "name": "admin.index.tsx",
+      "type": "file",
+      "summary": "Defines the admin dashboard route and presents active and deactivated member totals with links to category and member management."
+    },
+    "file:src/routes/admin.users.$userId.tsx": {
+      "name": "admin.users.$userId.tsx",
+      "type": "file",
+      "summary": "Implements the admin user detail route, including profile updates, activation controls, and a chronological audit-event view."
+    },
+    "file:src/routes/admin.users.index.tsx": {
+      "name": "admin.users.index.tsx",
+      "type": "file",
+      "summary": "Defines the admin user list route with search, status filtering, pagination, member summaries, and links to individual profiles."
+    },
+    "file:src/routes/contact.tsx": {
+      "name": "contact.tsx",
+      "type": "file",
+      "summary": "Defines the contact page route and places the contact form within the page’s introductory content."
+    },
+    "file:src/db/index.ts": {
+      "name": "index.ts",
+      "type": "file",
+      "summary": "Creates the shared Drizzle database client from DATABASE_URL and supplies the PostgreSQL schema to the ORM."
+    },
+    "file:src/db/schema.ts": {
+      "name": "schema.ts",
+      "type": "file",
+      "summary": "Defines the Better Auth tables, todo and category data, and audit records using Drizzle PostgreSQL table declarations."
+    },
+    "file:src/lib/admin-user-email.ts": {
+      "name": "admin-user-email.ts",
+      "type": "file",
+      "summary": "Builds and sends French member status notifications through Resend, escaping the recipient name before embedding it in HTML."
+    },
+    "file:src/lib/admin-users.server.test.ts": {
+      "name": "admin-users.server.test.ts",
+      "type": "file",
+      "summary": "Tests administrative member changes and member sign-in access with mocked database transactions and email delivery."
+    },
+    "file:src/lib/admin-users.server.ts": {
+      "name": "admin-users.server.ts",
+      "type": "file",
+      "summary": "Implements admin member search, detail retrieval, name changes, and activation controls with transactional audit logging."
+    },
+    "file:src/lib/auth-email.ts": {
+      "name": "auth-email.ts",
+      "type": "file",
+      "summary": "Sends localized one-time-password emails for sign-in and account verification through Resend, with escaped HTML output."
+    },
+    "file:src/lib/auth.ts": {
+      "name": "auth.ts",
+      "type": "file",
+      "summary": "Configures Better Auth with the Drizzle PostgreSQL adapter, email OTP, trusted origins, rate limiting, and active-member sign-in checks."
+    },
+    "file:src/lib/member-access.server.ts": {
+      "name": "member-access.server.ts",
+      "type": "file",
+      "summary": "Checks whether a member account is active and rejects sign-in for deactivated accounts using a generic invalid-credentials response."
+    },
+    "file:src/mcp-todos.ts": {
+      "name": "mcp-todos.ts",
+      "type": "file",
+      "summary": "Provides typed database operations for listing and creating todo records, used by the MCP todo integration."
+    },
+    "file:src/routes/api/auth/$.ts": {
+      "name": "$.ts",
+      "type": "file",
+      "summary": "Defines the catch-all authentication API route and forwards GET and POST requests to Better Auth's handler."
+    },
+    "file:src/lib/admin-categories.functions.ts": {
+      "name": "admin-categories.functions.ts",
+      "type": "file",
+      "summary": "Defines authenticated TanStack server functions for listing, creating, updating, and deleting product categories. Each handler validates input and requires store-owner authorization before calling the category service."
+    },
+    "file:src/lib/admin-categories.server.test.ts": {
+      "name": "admin-categories.server.test.ts",
+      "type": "file",
+      "summary": "Unit tests for category listing, slug generation, updates, and deletion behavior using mocked Drizzle queries. The cases cover accent-safe slugs, parent-child rules, and filtering."
+    },
+    "file:src/lib/admin-categories.server.ts": {
+      "name": "admin-categories.server.ts",
+      "type": "file",
+      "summary": "Implements category persistence and business rules, including French-aware slug generation, hierarchical listing, uniqueness, updates, and guarded deletion."
+    },
+    "file:src/lib/auth.server.test.ts": {
+      "name": "auth.server.test.ts",
+      "type": "file",
+      "summary": "Tests store-owner authorization through mocked sessions and membership checks, covering allowed owners and 401/403 rejection paths."
+    },
+    "file:src/lib/auth.server.ts": {
+      "name": "auth.server.ts",
+      "type": "file",
+      "summary": "Provides server-side session, active-member, and store-owner checks from request headers. It converts failed authentication or authorization into HTTP responses."
+    },
+    "file:src/routes/admin.categories.tsx": {
+      "name": "admin.categories.tsx",
+      "type": "file",
+      "summary": "Renders the store-owner category management route with search and status filters, nested category listings, create/edit forms, activation controls, and deletion confirmation."
+    },
+    "file:src/lib/auth-rate-limit.ts": {
+      "name": "auth-rate-limit.ts",
+      "type": "file",
+      "summary": "Implements Better Auth rate limiting with validated rules and a Redis-backed fixed-window counter. It lazily connects to Redis and returns retry timing when a key exceeds its limit."
+    },
+    "file:src/lib/email.ts": {
+      "name": "email.ts",
+      "type": "file",
+      "summary": "Sends contact form messages through Resend using configured sender and recipient addresses. It escapes submitted content before composing the HTML email and includes a plain-text alternative."
+    },
+    "file:src/routes/api/contact.ts": {
+      "name": "contact.ts",
+      "type": "file",
+      "summary": "Defines the POST handler for contact form submissions, validating payloads, applying hashed-IP rate limits, and returning appropriate error responses. Valid submissions are forwarded to the email service, while the honeypot field silently accepts bots."
+    },
+    "config:.cta.json": {
+      "name": ".cta.json",
+      "type": "config",
+      "summary": "Records the TanStack Start project generator choices used to scaffold MarocShop, including framework, TypeScript, styling, package manager, and selected add-ons."
+    },
+    "config:.env.example": {
+      "name": ".env.example",
+      "type": "config",
+      "summary": "Template for local and production environment settings covering Postgres, Better Auth, Redis, the MCP endpoint, and Resend contact email delivery."
+    },
+    "document:README.md": {
+      "name": "README.md",
+      "type": "document",
+      "summary": "Project guide covering setup, authentication and administrator configuration, contact email, tests, styling, deployment with Nitro, routing, server functions, and data fetching."
+    },
+    "config:biome.json": {
+      "name": "biome.json",
+      "type": "config",
+      "summary": "Configures Biome's source-file scope, tab indentation, double-quoted JavaScript strings, formatting, import organization, and recommended lint rules."
+    },
+    "config:components.json": {
+      "name": "components.json",
+      "type": "config",
+      "summary": "Sets up shadcn component generation with the New York style, Tailwind CSS variables, Lucide icons, and aliases into the project's component and library directories."
+    },
+    "service:docker-compose.yml": {
+      "name": "docker-compose.yml",
+      "type": "service",
+      "summary": "Defines local Postgres, Redis, and RustFS services with health checks, persistent Postgres and object-storage volumes, authentication settings, and resource limits."
+    },
+    "config:package.json": {
+      "name": "package.json",
+      "type": "config",
+      "summary": "Declares the maroshop package, Bun package-manager metadata, application and database scripts, and the TanStack Start, React, Vite, Drizzle, Better Auth, Redis, and Resend dependencies."
+    },
+    "config:pnpm-workspace.yaml": {
+      "name": "pnpm-workspace.yaml",
+      "type": "config",
+      "summary": "Sets the workspace-level allowBuilds policy for esbuild, requiring an explicit true or false choice."
+    },
+    "config:skills-lock.json": {
+      "name": "skills-lock.json",
+      "type": "config",
+      "summary": "Pins six Better Auth guidance skills to a source commit and records each skill path and content hash for reproducible local skill setup."
+    },
+    "config:tsconfig.json": {
+      "name": "tsconfig.json",
+      "type": "config",
+      "summary": "Configures strict TypeScript checking for TS and TSX files with ES2022, bundler module resolution, React JSX, Vite types, and project path aliases."
+    },
+    "config:tsr.config.json": {
+      "name": "tsr.config.json",
+      "type": "config",
+      "summary": "Selects React as the target for TanStack Router's route-generation tooling."
+    },
+    "config:.ua/intermediate/batch-1.json": {
+      "name": "batch-1.json",
+      "type": "config",
+      "summary": "Intermediate graph fragment containing analyzed node and edge records from an earlier Understand run."
+    },
+    "config:.ua/intermediate/batch-2.json": {
+      "name": "batch-2.json",
+      "type": "config",
+      "summary": "Intermediate graph fragment containing analyzed node and edge records from an earlier Understand run."
+    },
+    "config:.ua/intermediate/batch-3.json": {
+      "name": "batch-3.json",
+      "type": "config",
+      "summary": "Intermediate graph fragment containing analyzed node and edge records from an earlier Understand run."
+    },
+    "config:.ua/intermediate/batch-4.json": {
+      "name": "batch-4.json",
+      "type": "config",
+      "summary": "Intermediate graph fragment containing analyzed node and edge records from an earlier Understand run."
+    },
+    "config:.ua/intermediate/batch-5.json": {
+      "name": "batch-5.json",
+      "type": "config",
+      "summary": "Intermediate graph fragment containing analyzed node and edge records from an earlier Understand run."
+    },
+    "config:.ua/intermediate/batches.json": {
+      "name": "batches.json",
+      "type": "config",
+      "summary": "Understand analysis plan mapping the scanned repository files into semantic analyzer batches."
+    },
+    "config:.ua/intermediate/scan-result.json": {
+      "name": "scan-result.json",
+      "type": "config",
+      "summary": "Understand scan inventory recording project files, language and category metadata, and resolved internal imports."
+    },
+    "config:.ua/tmp/ua-file-analyzer-input-1.json": {
+      "name": "ua-file-analyzer-input-1.json",
+      "type": "config",
+      "summary": "Stores the file list and resolved internal imports supplied to an earlier file analysis batch."
+    },
+    "config:.ua/tmp/ua-file-analyzer-input-2.json": {
+      "name": "ua-file-analyzer-input-2.json",
+      "type": "config",
+      "summary": "Stores the file list and resolved internal imports supplied to an earlier file analysis batch."
+    },
+    "config:.ua/tmp/ua-file-analyzer-input-3.json": {
+      "name": "ua-file-analyzer-input-3.json",
+      "type": "config",
+      "summary": "Stores the file list and resolved internal imports supplied to an earlier file analysis batch."
+    },
+    "config:.ua/tmp/ua-file-analyzer-input-4.json": {
+      "name": "ua-file-analyzer-input-4.json",
+      "type": "config",
+      "summary": "Stores the file list and resolved internal imports supplied to an earlier file analysis batch."
+    },
+    "config:.ua/tmp/ua-file-analyzer-input-5.json": {
+      "name": "ua-file-analyzer-input-5.json",
+      "type": "config",
+      "summary": "Stores the file list and resolved internal imports supplied to an earlier file analysis batch."
+    },
+    "config:.ua/tmp/ua-file-analyzer-input-6.json": {
+      "name": "ua-file-analyzer-input-6.json",
+      "type": "config",
+      "summary": "Stores the file list and resolved internal imports supplied to an earlier file analysis batch."
+    },
+    "config:.ua/tmp/ua-file-analyzer-input-7.json": {
+      "name": "ua-file-analyzer-input-7.json",
+      "type": "config",
+      "summary": "Stores the file list and resolved internal imports supplied to an earlier file analysis batch."
+    },
+    "config:.ua/tmp/ua-file-extract-results-1.json": {
+      "name": "ua-file-extract-results-1.json",
+      "type": "config",
+      "summary": "Stores structural extraction results from an earlier analysis batch, including file metrics and parsed sections."
+    },
+    "config:.ua/tmp/ua-file-extract-results-2.json": {
+      "name": "ua-file-extract-results-2.json",
+      "type": "config",
+      "summary": "Stores structural extraction results from an earlier analysis batch, including file metrics and parsed sections."
+    },
+    "config:.ua/tmp/ua-file-extract-results-3.json": {
+      "name": "ua-file-extract-results-3.json",
+      "type": "config",
+      "summary": "Stores structural extraction results from an earlier analysis batch, including file metrics and parsed sections."
+    },
+    "config:.ua/tmp/ua-file-extract-results-4.json": {
+      "name": "ua-file-extract-results-4.json",
+      "type": "config",
+      "summary": "Stores structural extraction results from an earlier analysis batch, including file metrics and parsed sections."
+    },
+    "config:.ua/tmp/ua-file-extract-results-5.json": {
+      "name": "ua-file-extract-results-5.json",
+      "type": "config",
+      "summary": "Stores structural extraction results from an earlier analysis batch, including file metrics and parsed sections."
+    },
+    "config:.ua/tmp/ua-file-extract-results-6.json": {
+      "name": "ua-file-extract-results-6.json",
+      "type": "config",
+      "summary": "Stores structural extraction results from an earlier analysis batch, including file metrics and parsed sections."
+    },
+    "config:.ua/tmp/ua-file-extract-results-7.json": {
+      "name": "ua-file-extract-results-7.json",
+      "type": "config",
+      "summary": "Stores structural extraction results from an earlier analysis batch, including file metrics and parsed sections."
+    },
+    "config:.ua/tmp/ua-import-map-input.json": {
+      "name": "ua-import-map-input.json",
+      "type": "config",
+      "summary": "Provides the project file inventory used as input to the deterministic import-map extractor."
+    },
+    "config:.ua/tmp/ua-import-map-output.json": {
+      "name": "ua-import-map-output.json",
+      "type": "config",
+      "summary": "Stores resolved project-internal import relationships produced by the import-map extractor."
+    },
+    "config:.ua/tmp/ua-scan-files.json": {
+      "name": "ua-scan-files.json",
+      "type": "config",
+      "summary": "Stores the deterministic project scan inventory, including file paths, languages, and categories."
+    },
+    "table:drizzle/0000_thankful_marrow.sql:account": {
+      "name": "account",
+      "type": "table",
+      "summary": "Stores external authentication provider accounts and optional OAuth tokens, linked to a user by user_id."
+    },
+    "table:drizzle/0000_thankful_marrow.sql:session": {
+      "name": "session",
+      "type": "table",
+      "summary": "Stores authenticated sessions with expiry, token, request metadata, and a user foreign key."
+    },
+    "table:drizzle/0000_thankful_marrow.sql:todos": {
+      "name": "todos",
+      "type": "table",
+      "summary": "Stores todo items with an auto-incrementing identifier, title, and creation timestamp."
+    },
+    "table:drizzle/0000_thankful_marrow.sql:user": {
+      "name": "user",
+      "type": "table",
+      "summary": "Stores user identity and profile fields, enforcing unique email addresses and verification state."
+    },
+    "table:drizzle/0000_thankful_marrow.sql:verification": {
+      "name": "verification",
+      "type": "table",
+      "summary": "Stores expiring verification values keyed by identifier for account verification flows."
+    },
+    "table:drizzle/0001_nostalgic_true_believers.sql:admin_user_audit": {
+      "name": "admin_user_audit",
+      "type": "table",
+      "summary": "Records administrator changes to user accounts, including the actor, target, action, reason, and before/after names."
+    },
+    "table:drizzle/0002_damp_sentinel.sql:category": {
+      "name": "category",
+      "type": "table",
+      "summary": "Stores hierarchical product categories with parent references, unique slugs, activation state, and timestamps."
+    },
+    "config:drizzle/meta/0000_snapshot.json": {
+      "name": "0000_snapshot.json",
+      "type": "config",
+      "summary": "Drizzle Kit's initial PostgreSQL schema snapshot, recording the account, session, todos, user, and verification tables as the baseline for migration history."
+    },
+    "config:drizzle/meta/0001_snapshot.json": {
+      "name": "0001_snapshot.json",
+      "type": "config",
+      "summary": "Drizzle Kit schema snapshot after the next migration, preserving the base PostgreSQL tables and adding the admin_user_audit table."
+    },
+    "config:drizzle/meta/0002_snapshot.json": {
+      "name": "0002_snapshot.json",
+      "type": "config",
+      "summary": "Latest Drizzle Kit schema snapshot in this sequence, retaining prior tables and adding the category table to the PostgreSQL schema state."
+    },
+    "config:drizzle/meta/_journal.json": {
+      "name": "_journal.json",
+      "type": "config",
+      "summary": "Drizzle Kit migration journal listing the ordered PostgreSQL migration tags and their sequence metadata."
+    },
+    "document:.agents/skills/better-auth-best-practices/SKILL.md": {
+      "name": "SKILL.md",
+      "type": "document",
+      "summary": "Better Auth integration guidance covering version-aware documentation lookup, installation, server/client configuration, database adapters, sessions, plugins, and environment variables."
+    },
+    "document:.agents/skills/better-auth-security-best-practices/SKILL.md": {
+      "name": "SKILL.md",
+      "type": "document",
+      "summary": "Security guidance for Better Auth covering secret management, rate limiting, CSRF and trusted origins, session cookies, OAuth token protection, IP tracking, and audit logging."
+    },
+    "document:.agents/skills/create-auth/SKILL.md": {
+      "name": "SKILL.md",
+      "type": "document",
+      "summary": "A staged implementation guide for adding Better Auth to JavaScript and TypeScript apps, from framework and database discovery through route handlers and authentication UI."
+    },
+    "document:.agents/skills/email-and-password-best-practices/SKILL.md": {
+      "name": "SKILL.md",
+      "type": "document",
+      "summary": "Guidance for email/password authentication, including verification and reset flows, password policy, and secure hashing configuration."
+    },
+    "document:.agents/skills/organization-best-practices/SKILL.md": {
+      "name": "SKILL.md",
+      "type": "document",
+      "summary": "Guidance for Better Auth organization features, including multi-tenant setup, memberships, invitations, teams, roles, and permission configuration."
+    },
+    "document:.agents/skills/two-factor-authentication-best-practices/SKILL.md": {
+      "name": "SKILL.md",
+      "type": "document",
+      "summary": "Guidance for implementing Better Auth multi-factor authentication with TOTP, email or SMS codes, backup codes, trusted devices, and sign-in flows."
+    },
+    "file:.cursorrules": {
+      "name": ".cursorrules",
+      "type": "file",
+      "summary": "Project-specific UI component guidance directing contributors to install shadcn components through the CLI."
+    },
+    "file:.ua/tmp/build-batch-1.cjs": {
+      "name": "build-batch-1.cjs",
+      "type": "file",
+      "summary": "A generated batch-processing helper that maps extracted structures into graph node and edge records."
+    },
+    "file:drizzle.config.ts": {
+      "name": "drizzle.config.ts",
+      "type": "file",
+      "summary": "Configures Drizzle Kit to load local environment variables, use the TypeScript database schema, and generate PostgreSQL migrations in the drizzle directory."
+    },
+    "file:scripts/test-email.ts": {
+      "name": "test-email.ts",
+      "type": "file",
+      "summary": "A manual Resend smoke-test script that loads local environment settings and sends a sample MarocShop contact email."
+    },
+    "file:src/components/ui/select.tsx": {
+      "name": "select.tsx",
+      "type": "file",
+      "summary": "Exports typed wrappers for Radix Select primitives, applying shared styling, accessibility behavior, and scroll controls for application forms."
+    },
+    "file:src/components/ui/slider.tsx": {
+      "name": "slider.tsx",
+      "type": "file",
+      "summary": "Provides a styled Radix Slider wrapper with shared focus, disabled, track, and thumb presentation."
+    },
+    "file:src/components/ui/switch.tsx": {
+      "name": "switch.tsx",
+      "type": "file",
+      "summary": "Provides a styled Radix Switch wrapper with checked-state visuals and accessible focus behavior."
+    },
+    "file:src/db-collections/index.ts": {
+      "name": "index.ts",
+      "type": "file",
+      "summary": "Defines the local TanStack DB messages collection and its Zod schema, keyed by numeric message ID."
+    },
+    "file:src/lib/utils.ts": {
+      "name": "utils.ts",
+      "type": "file",
+      "summary": "Combines clsx class values with tailwind-merge so conditional utility classes are normalized without conflicting styles."
+    },
+    "file:src/test/setup.ts": {
+      "name": "setup.ts",
+      "type": "file",
+      "summary": "Initializes jest-dom matchers for Vitest and automatically cleans up the React testing environment after each test."
+    },
+    "file:vite.config.ts": {
+      "name": "vite.config.ts",
+      "type": "file",
+      "summary": "Configures the TanStack Start application build with Vite, React Compiler, Tailwind CSS, devtools, and Nitro."
+    },
+    "file:vitest.config.ts": {
+      "name": "vitest.config.ts",
+      "type": "file",
+      "summary": "Configures Vitest with React, jsdom, the shared test setup file, test-file matching, and mock cleanup behavior."
+    },
+    "file:src/styles.css": {
+      "name": "styles.css",
+      "type": "file",
+      "summary": "Defines the application theme tokens, Tailwind CSS integrations, font imports, and global styling for MarocShop’s interface."
+    }
+  },
+  "totalNodes": 109,
+  "totalEdges": 250
+}

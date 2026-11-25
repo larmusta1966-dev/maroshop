@@ -1,0 +1,33 @@
+{
+  "nodes": [
+    {"id":"config:.cta.json","type":"config","name":".cta.json","filePath":".cta.json","summary":"Records the TanStack Start project generator choices used to scaffold MarocShop, including framework, TypeScript, styling, package manager, and selected add-ons.","tags":["configuration","project-scaffold","tanstack-start"],"complexity":"simple"},
+    {"id":"config:.env.example","type":"config","name":".env.example","filePath":".env.example","summary":"Template for local and production environment settings covering Postgres, Better Auth, Redis, the MCP endpoint, and Resend contact email delivery.","tags":["configuration","environment-variables","security"],"complexity":"simple"},
+    {"id":"document:README.md","type":"document","name":"README.md","filePath":"README.md","summary":"Project guide covering setup, authentication and administrator configuration, contact email, tests, styling, deployment with Nitro, routing, server functions, and data fetching.","tags":["documentation","entry-point","getting-started"],"complexity":"complex"},
+    {"id":"config:biome.json","type":"config","name":"biome.json","filePath":"biome.json","summary":"Configures Biome's source-file scope, tab indentation, double-quoted JavaScript strings, formatting, import organization, and recommended lint rules.","tags":["configuration","linting","formatting"],"complexity":"simple"},
+    {"id":"config:components.json","type":"config","name":"components.json","filePath":"components.json","summary":"Sets up shadcn component generation with the New York style, Tailwind CSS variables, Lucide icons, and aliases into the project's component and library directories.","tags":["configuration","ui-components","tailwind"],"complexity":"simple"},
+    {"id":"service:docker-compose.yml","type":"service","name":"docker-compose.yml","filePath":"docker-compose.yml","summary":"Defines local Postgres, Redis, and RustFS services with health checks, persistent Postgres and object-storage volumes, authentication settings, and resource limits.","tags":["infrastructure","orchestration","database","cache","object-storage"],"complexity":"complex","languageNotes":"Compose health checks gate service readiness; named volumes preserve Postgres and RustFS data, while Redis is configured as a non-persistent cache."},
+    {"id":"config:package.json","type":"config","name":"package.json","filePath":"package.json","summary":"Declares the maroshop package, Bun package-manager metadata, application and database scripts, and the TanStack Start, React, Vite, Drizzle, Better Auth, Redis, and Resend dependencies.","tags":["configuration","package-manifest","dependencies","build-system"],"complexity":"moderate"},
+    {"id":"config:pnpm-workspace.yaml","type":"config","name":"pnpm-workspace.yaml","filePath":"pnpm-workspace.yaml","summary":"Sets the workspace-level allowBuilds policy for esbuild, requiring an explicit true or false choice.","tags":["configuration","package-manager","workspace"],"complexity":"simple"},
+    {"id":"config:skills-lock.json","type":"config","name":"skills-lock.json","filePath":"skills-lock.json","summary":"Pins six Better Auth guidance skills to a source commit and records each skill path and content hash for reproducible local skill setup.","tags":["configuration","dependency-lock","developer-tools"],"complexity":"simple"},
+    {"id":"config:tsconfig.json","type":"config","name":"tsconfig.json","filePath":"tsconfig.json","summary":"Configures strict TypeScript checking for TS and TSX files with ES2022, bundler module resolution, React JSX, Vite types, and project path aliases.","tags":["configuration","typescript","type-checking","build-system"],"complexity":"simple"},
+    {"id":"config:tsr.config.json","type":"config","name":"tsr.config.json","filePath":"tsr.config.json","summary":"Selects React as the target for TanStack Router's route-generation tooling.","tags":["configuration","routing","code-generation"],"complexity":"simple"}
+  ],
+  "edges": [
+    {"source":"config:.env.example","target":"file:src/lib/auth.server.ts","type":"configures","direction":"forward","weight":0.6},
+    {"source":"config:.env.example","target":"file:src/lib/auth-rate-limit.ts","type":"configures","direction":"forward","weight":0.6},
+    {"source":"config:.env.example","target":"file:src/lib/email.ts","type":"configures","direction":"forward","weight":0.6},
+    {"source":"document:README.md","target":"file:src/lib/email.ts","type":"documents","direction":"forward","weight":0.5},
+    {"source":"document:README.md","target":"file:src/routes/contact.tsx","type":"documents","direction":"forward","weight":0.5},
+    {"source":"document:README.md","target":"file:src/lib/auth.ts","type":"documents","direction":"forward","weight":0.5},
+    {"source":"document:README.md","target":"file:src/routes/index.tsx","type":"documents","direction":"forward","weight":0.5},
+    {"source":"config:biome.json","target":"file:src/router.tsx","type":"configures","direction":"forward","weight":0.6},
+    {"source":"config:components.json","target":"file:src/components/ui/button.tsx","type":"configures","direction":"forward","weight":0.6},
+    {"source":"config:components.json","target":"file:src/styles.css","type":"configures","direction":"forward","weight":0.6},
+    {"source":"config:package.json","target":"file:vite.config.ts","type":"configures","direction":"forward","weight":0.6},
+    {"source":"config:package.json","target":"file:drizzle.config.ts","type":"configures","direction":"forward","weight":0.6},
+    {"source":"config:tsconfig.json","target":"file:src/router.tsx","type":"configures","direction":"forward","weight":0.6},
+    {"source":"config:tsr.config.json","target":"file:vite.config.ts","type":"configures","direction":"forward","weight":0.6},
+    {"source":"service:docker-compose.yml","target":"file:src/db/index.ts","type":"depends_on","direction":"forward","weight":0.6},
+    {"source":"service:docker-compose.yml","target":"file:src/lib/auth-rate-limit.ts","type":"depends_on","direction":"forward","weight":0.6}
+  ]
+}

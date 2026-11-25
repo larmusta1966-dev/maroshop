@@ -1,0 +1,56 @@
+{
+  "projectRoot": "/home/mtake/hafapro/maroshop",
+  "batchFiles": [
+    {
+      "path": ".ua/intermediate/batch-1.json",
+      "language": "json",
+      "sizeLines": 689,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".ua/intermediate/batch-2.json",
+      "language": "json",
+      "sizeLines": 945,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".ua/intermediate/batch-3.json",
+      "language": "json",
+      "sizeLines": 671,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".ua/intermediate/batch-4.json",
+      "language": "json",
+      "sizeLines": 750,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".ua/intermediate/batch-5.json",
+      "language": "json",
+      "sizeLines": 86,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".ua/intermediate/batches.json",
+      "language": "json",
+      "sizeLines": 1336,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".ua/intermediate/scan-result.json",
+      "language": "json",
+      "sizeLines": 693,
+      "fileCategory": "config"
+    }
+  ],
+  "batchImportData": {
+    ".ua/intermediate/batch-1.json": [],
+    ".ua/intermediate/batch-2.json": [],
+    ".ua/intermediate/batch-3.json": [],
+    ".ua/intermediate/batch-4.json": [],
+    ".ua/intermediate/batch-5.json": [],
+    ".ua/intermediate/batches.json": [],
+    ".ua/intermediate/scan-result.json": []
+  }
+}

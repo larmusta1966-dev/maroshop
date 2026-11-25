@@ -1,0 +1,586 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/components/ContactForm.test.tsx",
+      "type": "file",
+      "name": "ContactForm.test.tsx",
+      "filePath": "src/components/ContactForm.test.tsx",
+      "summary": "Tests the contact form submission flow, including successful feedback and the POST request payload sent to the contact API.",
+      "tags": [
+        "test",
+        "contact-form",
+        "form-submission"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/ContactForm.tsx",
+      "type": "file",
+      "name": "ContactForm.tsx",
+      "filePath": "src/components/ContactForm.tsx",
+      "summary": "Implements the client-side contact form with controlled fields, submission state, error feedback, and a honeypot field before posting to the contact API.",
+      "tags": [
+        "component",
+        "contact-form",
+        "form-validation",
+        "api-handler"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/ContactForm.tsx:ContactForm",
+      "type": "function",
+      "name": "ContactForm",
+      "filePath": "src/components/ContactForm.tsx",
+      "lineRange": [
+        10,
+        173
+      ],
+      "summary": "Renders and manages the contact form, validating submission state and displaying success or error feedback around the contact API request.",
+      "tags": [
+        "component",
+        "form-submission",
+        "contact-form"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/components/ui/button.tsx",
+      "type": "file",
+      "name": "button.tsx",
+      "filePath": "src/components/ui/button.tsx",
+      "summary": "Defines the shared button variants and sizes, then renders a button or Radix Slot with consistent styling and forwarded props.",
+      "tags": [
+        "configuration",
+        "component",
+        "design-system"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/components/ui/button.tsx:Button",
+      "type": "function",
+      "name": "Button",
+      "filePath": "src/components/ui/button.tsx",
+      "lineRange": [
+        40,
+        61
+      ],
+      "summary": "Renders a styled button and supports Slot-based composition through the asChild option.",
+      "tags": [
+        "component",
+        "design-system",
+        "reusable-ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/ui/input.tsx",
+      "type": "file",
+      "name": "input.tsx",
+      "filePath": "src/components/ui/input.tsx",
+      "summary": "Provides the shared styled input component, combining native input props with the project’s class-name utility.",
+      "tags": [
+        "component",
+        "form-control",
+        "design-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/ui/input.tsx:Input",
+      "type": "function",
+      "name": "Input",
+      "filePath": "src/components/ui/input.tsx",
+      "lineRange": [
+        4,
+        18
+      ],
+      "summary": "Renders a native input with shared styling while forwarding its type, value, and other input props.",
+      "tags": [
+        "component",
+        "form-control",
+        "reusable-ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/ui/label.tsx",
+      "type": "file",
+      "name": "label.tsx",
+      "filePath": "src/components/ui/label.tsx",
+      "summary": "Provides a shared, styled form label that forwards label props and supports consistent class-name composition.",
+      "tags": [
+        "component",
+        "form-control",
+        "design-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/ui/label.tsx:Label",
+      "type": "function",
+      "name": "Label",
+      "filePath": "src/components/ui/label.tsx",
+      "lineRange": [
+        7,
+        21
+      ],
+      "summary": "Renders a styled label element with forwarded props for accessible form labeling.",
+      "tags": [
+        "component",
+        "form-control",
+        "reusable-ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/components/ui/textarea.tsx",
+      "type": "file",
+      "name": "textarea.tsx",
+      "filePath": "src/components/ui/textarea.tsx",
+      "summary": "Provides the shared styled textarea component for multiline form input.",
+      "tags": [
+        "component",
+        "form-control",
+        "design-system"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/components/ui/textarea.tsx:Textarea",
+      "type": "function",
+      "name": "Textarea",
+      "filePath": "src/components/ui/textarea.tsx",
+      "lineRange": [
+        4,
+        15
+      ],
+      "summary": "Renders a native textarea with shared styling and forwards textarea props.",
+      "tags": [
+        "component",
+        "form-control",
+        "reusable-ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/lib/admin-users.functions.ts",
+      "type": "file",
+      "name": "admin-users.functions.ts",
+      "filePath": "src/lib/admin-users.functions.ts",
+      "summary": "Exposes validated TanStack Start server functions for listing, summarizing, retrieving, renaming, and activating or deactivating admin-managed users.",
+      "tags": [
+        "service",
+        "admin-users",
+        "server-functions",
+        "validation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/routes/admin.index.tsx",
+      "type": "file",
+      "name": "admin.index.tsx",
+      "filePath": "src/routes/admin.index.tsx",
+      "summary": "Defines the admin dashboard route and presents active and deactivated member totals with links to category and member management.",
+      "tags": [
+        "route",
+        "admin-dashboard",
+        "component"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/routes/admin.index.tsx:AdminDashboard",
+      "type": "function",
+      "name": "AdminDashboard",
+      "filePath": "src/routes/admin.index.tsx",
+      "lineRange": [
+        10,
+        72
+      ],
+      "summary": "Displays the member summary returned by the route loader and links to the admin category and user lists.",
+      "tags": [
+        "component",
+        "admin-dashboard",
+        "route-view"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/routes/admin.users.$userId.tsx",
+      "type": "file",
+      "name": "admin.users.$userId.tsx",
+      "filePath": "src/routes/admin.users.$userId.tsx",
+      "summary": "Implements the admin user detail route, including profile updates, activation controls, and a chronological audit-event view.",
+      "tags": [
+        "route",
+        "admin-users",
+        "audit-log",
+        "component"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/routes/admin.users.$userId.tsx:AdminUserDetailPage",
+      "type": "function",
+      "name": "AdminUserDetailPage",
+      "filePath": "src/routes/admin.users.$userId.tsx",
+      "lineRange": [
+        27,
+        344
+      ],
+      "summary": "Loads and displays a member’s profile and audit history, and coordinates name updates and account status changes with the server functions.",
+      "tags": [
+        "component",
+        "admin-users",
+        "account-management"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/routes/admin.users.$userId.tsx:StatusBadge",
+      "type": "function",
+      "name": "StatusBadge",
+      "filePath": "src/routes/admin.users.$userId.tsx",
+      "lineRange": [
+        353,
+        365
+      ],
+      "summary": "Renders a compact status indicator for the member state in the user detail view.",
+      "tags": [
+        "component",
+        "status-indicator",
+        "admin-users"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/routes/admin.users.index.tsx",
+      "type": "file",
+      "name": "admin.users.index.tsx",
+      "filePath": "src/routes/admin.users.index.tsx",
+      "summary": "Defines the admin user list route with search, status filtering, pagination, member summaries, and links to individual profiles.",
+      "tags": [
+        "route",
+        "admin-users",
+        "search",
+        "pagination"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/routes/admin.users.index.tsx:AdminUsersPage",
+      "type": "function",
+      "name": "AdminUsersPage",
+      "filePath": "src/routes/admin.users.index.tsx",
+      "lineRange": [
+        23,
+        213
+      ],
+      "summary": "Renders the searchable, filterable, paginated user table and synchronizes list controls with route search parameters.",
+      "tags": [
+        "component",
+        "admin-users",
+        "search",
+        "pagination"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/routes/admin.users.index.tsx:StatusBadge",
+      "type": "function",
+      "name": "StatusBadge",
+      "filePath": "src/routes/admin.users.index.tsx",
+      "lineRange": [
+        215,
+        236
+      ],
+      "summary": "Displays the status label associated with a user row in the admin list.",
+      "tags": [
+        "component",
+        "status-indicator",
+        "admin-users"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/routes/contact.tsx",
+      "type": "file",
+      "name": "contact.tsx",
+      "filePath": "src/routes/contact.tsx",
+      "summary": "Defines the contact page route and places the contact form within the page’s introductory content.",
+      "tags": [
+        "route",
+        "contact-page",
+        "component"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/routes/contact.tsx:ContactPage",
+      "type": "function",
+      "name": "ContactPage",
+      "filePath": "src/routes/contact.tsx",
+      "lineRange": [
+        9,
+        32
+      ],
+      "summary": "Renders the contact page introduction, embeds the contact form, and provides a direct email link.",
+      "tags": [
+        "component",
+        "contact-page",
+        "route-view"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/components/ContactForm.test.tsx",
+      "target": "file:src/components/ContactForm.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/ContactForm.tsx",
+      "target": "file:src/components/ui/button.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/ContactForm.tsx",
+      "target": "file:src/components/ui/input.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/ContactForm.tsx",
+      "target": "file:src/components/ui/label.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/ContactForm.tsx",
+      "target": "file:src/components/ui/textarea.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-users.functions.ts",
+      "target": "file:src/lib/admin-users.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-users.functions.ts",
+      "target": "file:src/lib/auth.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.index.tsx",
+      "target": "file:src/lib/admin-users.functions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.users.$userId.tsx",
+      "target": "file:src/components/ui/button.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.users.$userId.tsx",
+      "target": "file:src/components/ui/input.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.users.$userId.tsx",
+      "target": "file:src/components/ui/textarea.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.users.$userId.tsx",
+      "target": "file:src/lib/admin-users.functions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.users.$userId.tsx",
+      "target": "file:src/lib/admin-users.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.users.index.tsx",
+      "target": "file:src/components/ui/button.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.users.index.tsx",
+      "target": "file:src/components/ui/input.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.users.index.tsx",
+      "target": "file:src/lib/admin-users.functions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.users.index.tsx",
+      "target": "file:src/lib/admin-users.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/contact.tsx",
+      "target": "file:src/components/ContactForm.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/ContactForm.tsx",
+      "target": "function:src/components/ContactForm.tsx:ContactForm",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/ui/button.tsx",
+      "target": "function:src/components/ui/button.tsx:Button",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/ui/input.tsx",
+      "target": "function:src/components/ui/input.tsx:Input",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/ui/label.tsx",
+      "target": "function:src/components/ui/label.tsx:Label",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/ui/textarea.tsx",
+      "target": "function:src/components/ui/textarea.tsx:Textarea",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/routes/admin.index.tsx",
+      "target": "function:src/routes/admin.index.tsx:AdminDashboard",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/routes/admin.users.$userId.tsx",
+      "target": "function:src/routes/admin.users.$userId.tsx:AdminUserDetailPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/routes/admin.users.$userId.tsx",
+      "target": "function:src/routes/admin.users.$userId.tsx:StatusBadge",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/routes/admin.users.index.tsx",
+      "target": "function:src/routes/admin.users.index.tsx:AdminUsersPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/routes/admin.users.index.tsx",
+      "target": "function:src/routes/admin.users.index.tsx:StatusBadge",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/routes/contact.tsx",
+      "target": "function:src/routes/contact.tsx:ContactPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/components/ContactForm.tsx",
+      "target": "function:src/components/ContactForm.tsx:ContactForm",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ui/button.tsx",
+      "target": "function:src/components/ui/button.tsx:Button",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ui/input.tsx",
+      "target": "function:src/components/ui/input.tsx:Input",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ui/label.tsx",
+      "target": "function:src/components/ui/label.tsx:Label",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ui/textarea.tsx",
+      "target": "function:src/components/ui/textarea.tsx:Textarea",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/components/ContactForm.tsx",
+      "target": "file:src/components/ContactForm.test.tsx",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

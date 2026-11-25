@@ -1,0 +1,663 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/db/index.ts",
+      "type": "file",
+      "name": "index.ts",
+      "filePath": "src/db/index.ts",
+      "summary": "Creates the shared Drizzle database client from DATABASE_URL and supplies the PostgreSQL schema to the ORM.",
+      "tags": [
+        "database",
+        "entry-point",
+        "drizzle"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/db/schema.ts",
+      "type": "file",
+      "name": "schema.ts",
+      "filePath": "src/db/schema.ts",
+      "summary": "Defines the Better Auth tables, todo and category data, and audit records using Drizzle PostgreSQL table declarations.",
+      "tags": [
+        "data-model",
+        "database",
+        "schema-definition",
+        "drizzle"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/lib/admin-user-email.ts",
+      "type": "file",
+      "name": "admin-user-email.ts",
+      "filePath": "src/lib/admin-user-email.ts",
+      "summary": "Builds and sends French member status notifications through Resend, escaping the recipient name before embedding it in HTML.",
+      "tags": [
+        "email",
+        "service",
+        "security",
+        "admin"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/lib/admin-users.server.test.ts",
+      "type": "file",
+      "name": "admin-users.server.test.ts",
+      "filePath": "src/lib/admin-users.server.test.ts",
+      "summary": "Tests administrative member changes and member sign-in access with mocked database transactions and email delivery.",
+      "tags": [
+        "test",
+        "admin",
+        "authentication",
+        "database"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/lib/admin-users.server.ts",
+      "type": "file",
+      "name": "admin-users.server.ts",
+      "filePath": "src/lib/admin-users.server.ts",
+      "summary": "Implements admin member search, detail retrieval, name changes, and activation controls with transactional audit logging.",
+      "tags": [
+        "admin",
+        "service",
+        "database",
+        "authorization"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "file:src/lib/auth-email.ts",
+      "type": "file",
+      "name": "auth-email.ts",
+      "filePath": "src/lib/auth-email.ts",
+      "summary": "Sends localized one-time-password emails for sign-in and account verification through Resend, with escaped HTML output.",
+      "tags": [
+        "authentication",
+        "email",
+        "service",
+        "security"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/lib/auth.ts",
+      "type": "file",
+      "name": "auth.ts",
+      "filePath": "src/lib/auth.ts",
+      "summary": "Configures Better Auth with the Drizzle PostgreSQL adapter, email OTP, trusted origins, rate limiting, and active-member sign-in checks.",
+      "tags": [
+        "authentication",
+        "configuration",
+        "security",
+        "service"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/lib/member-access.server.ts",
+      "type": "file",
+      "name": "member-access.server.ts",
+      "filePath": "src/lib/member-access.server.ts",
+      "summary": "Checks whether a member account is active and rejects sign-in for deactivated accounts using a generic invalid-credentials response.",
+      "tags": [
+        "authentication",
+        "authorization",
+        "validation",
+        "service"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/mcp-todos.ts",
+      "type": "file",
+      "name": "mcp-todos.ts",
+      "filePath": "src/mcp-todos.ts",
+      "summary": "Provides typed database operations for listing and creating todo records, used by the MCP todo integration.",
+      "tags": [
+        "database",
+        "mcp",
+        "service",
+        "data-model"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "file:src/routes/api/auth/$.ts",
+      "type": "file",
+      "name": "$.ts",
+      "filePath": "src/routes/api/auth/$.ts",
+      "summary": "Defines the catch-all authentication API route and forwards GET and POST requests to Better Auth's handler.",
+      "tags": [
+        "api-handler",
+        "authentication",
+        "routing",
+        "endpoint"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/admin-user-email.ts:sendMemberStatusEmail",
+      "type": "function",
+      "name": "sendMemberStatusEmail",
+      "filePath": "src/lib/admin-user-email.ts",
+      "lineRange": [
+        21,
+        49
+      ],
+      "summary": "Sends an activation or deactivation notice to a member through Resend and reports delivery failures.",
+      "tags": [
+        "email",
+        "notification",
+        "admin",
+        "service"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/lib/admin-users.server.ts:AdminUserNotFoundError",
+      "type": "class",
+      "name": "AdminUserNotFoundError",
+      "filePath": "src/lib/admin-users.server.ts",
+      "lineRange": [
+        22,
+        27
+      ],
+      "summary": "Represents an administrative lookup that cannot find the requested member.",
+      "tags": [
+        "error",
+        "admin",
+        "domain",
+        "exception"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/admin-users.server.ts:getMemberConditions",
+      "type": "function",
+      "name": "getMemberConditions",
+      "filePath": "src/lib/admin-users.server.ts",
+      "lineRange": [
+        39,
+        58
+      ],
+      "summary": "Builds Drizzle filters for excluding the store owner and optionally selecting active status or matching a name or email query.",
+      "tags": [
+        "database",
+        "filtering",
+        "admin",
+        "utility"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/admin-users.server.ts:listAdminUsers",
+      "type": "function",
+      "name": "listAdminUsers",
+      "filePath": "src/lib/admin-users.server.ts",
+      "lineRange": [
+        81,
+        130
+      ],
+      "summary": "Returns a filtered, paginated member list and aggregate active versus deactivated counts while excluding the store owner.",
+      "tags": [
+        "admin",
+        "database",
+        "pagination",
+        "query"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/admin-users.server.ts:getAdminUserDetail",
+      "type": "function",
+      "name": "getAdminUserDetail",
+      "filePath": "src/lib/admin-users.server.ts",
+      "lineRange": [
+        132,
+        170
+      ],
+      "summary": "Loads a member's profile, membership status, and recent administrative audit history, enforcing the owner visibility rule.",
+      "tags": [
+        "admin",
+        "database",
+        "audit",
+        "query"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/admin-users.server.ts:updateAdminUserName",
+      "type": "function",
+      "name": "updateAdminUserName",
+      "filePath": "src/lib/admin-users.server.ts",
+      "lineRange": [
+        172,
+        209
+      ],
+      "summary": "Updates a member's name inside a transaction and records the prior and new values in the audit table.",
+      "tags": [
+        "admin",
+        "database",
+        "audit",
+        "transaction"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/admin-users.server.ts:setAdminUserActive",
+      "type": "function",
+      "name": "setAdminUserActive",
+      "filePath": "src/lib/admin-users.server.ts",
+      "lineRange": [
+        211,
+        279
+      ],
+      "summary": "Activates or deactivates a member transactionally, writes an audit record, revokes sessions on deactivation, and sends a status email.",
+      "tags": [
+        "admin",
+        "database",
+        "audit",
+        "security",
+        "transaction"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/auth-email.ts:sendAuthOtpEmail",
+      "type": "function",
+      "name": "sendAuthOtpEmail",
+      "filePath": "src/lib/auth-email.ts",
+      "lineRange": [
+        47,
+        82
+      ],
+      "summary": "Sends the appropriate localized one-time-password message for sign-in and account verification, failing clearly when Resend is unavailable.",
+      "tags": [
+        "authentication",
+        "email",
+        "notification",
+        "service"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/member-access.server.ts:isMemberActive",
+      "type": "function",
+      "name": "isMemberActive",
+      "filePath": "src/lib/member-access.server.ts",
+      "lineRange": [
+        7,
+        14
+      ],
+      "summary": "Queries the member record and returns whether the account exists and has no deactivation timestamp.",
+      "tags": [
+        "authentication",
+        "database",
+        "validation",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/member-access.server.ts:assertMemberCanSignIn",
+      "type": "function",
+      "name": "assertMemberCanSignIn",
+      "filePath": "src/lib/member-access.server.ts",
+      "lineRange": [
+        16,
+        23
+      ],
+      "summary": "Checks member activity and raises a generic Better Auth forbidden error when sign-in is not allowed.",
+      "tags": [
+        "authentication",
+        "authorization",
+        "validation",
+        "security"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/mcp-todos.ts:getTodos",
+      "type": "function",
+      "name": "getTodos",
+      "filePath": "src/mcp-todos.ts",
+      "lineRange": [
+        9,
+        11
+      ],
+      "summary": "Fetches todo IDs and titles from the database for the MCP todo integration.",
+      "tags": [
+        "mcp",
+        "database",
+        "query",
+        "todo"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/mcp-todos.ts:addTodo",
+      "type": "function",
+      "name": "addTodo",
+      "filePath": "src/mcp-todos.ts",
+      "lineRange": [
+        13,
+        24
+      ],
+      "summary": "Inserts a todo title and returns the saved record, throwing if the database returns no row.",
+      "tags": [
+        "mcp",
+        "database",
+        "mutation",
+        "todo"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/db/index.ts",
+      "target": "file:src/db/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-users.server.test.ts",
+      "target": "file:src/db/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-users.server.test.ts",
+      "target": "file:src/lib/admin-users.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-users.server.test.ts",
+      "target": "file:src/lib/member-access.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-users.server.ts",
+      "target": "file:src/db/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-users.server.ts",
+      "target": "file:src/db/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-users.server.ts",
+      "target": "file:src/lib/admin-user-email.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/auth.ts",
+      "target": "file:src/db/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/auth.ts",
+      "target": "file:src/db/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/auth.ts",
+      "target": "file:src/lib/auth-email.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/auth.ts",
+      "target": "file:src/lib/auth-rate-limit.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/auth.ts",
+      "target": "file:src/lib/member-access.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/member-access.server.ts",
+      "target": "file:src/db/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/member-access.server.ts",
+      "target": "file:src/db/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/mcp-todos.ts",
+      "target": "file:src/db/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/mcp-todos.ts",
+      "target": "file:src/db/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/api/auth/$.ts",
+      "target": "file:src/lib/auth.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-users.server.ts",
+      "target": "file:src/lib/admin-users.server.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "function:src/lib/admin-users.server.ts:setAdminUserActive",
+      "target": "function:src/lib/admin-user-email.ts:sendMemberStatusEmail",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/member-access.server.ts:assertMemberCanSignIn",
+      "target": "function:src/lib/member-access.server.ts:isMemberActive",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/admin-users.server.ts",
+      "target": "class:src/lib/admin-users.server.ts:AdminUserNotFoundError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/admin-users.server.ts",
+      "target": "class:src/lib/admin-users.server.ts:AdminUserNotFoundError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/admin-users.server.ts",
+      "target": "function:src/lib/admin-users.server.ts:getMemberConditions",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/admin-users.server.ts",
+      "target": "function:src/lib/admin-users.server.ts:listAdminUsers",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/admin-users.server.ts",
+      "target": "function:src/lib/admin-users.server.ts:listAdminUsers",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/admin-users.server.ts",
+      "target": "function:src/lib/admin-users.server.ts:getAdminUserDetail",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/admin-users.server.ts",
+      "target": "function:src/lib/admin-users.server.ts:getAdminUserDetail",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/admin-users.server.ts",
+      "target": "function:src/lib/admin-users.server.ts:updateAdminUserName",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/admin-users.server.ts",
+      "target": "function:src/lib/admin-users.server.ts:updateAdminUserName",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/admin-users.server.ts",
+      "target": "function:src/lib/admin-users.server.ts:setAdminUserActive",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/admin-users.server.ts",
+      "target": "function:src/lib/admin-users.server.ts:setAdminUserActive",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/admin-user-email.ts",
+      "target": "function:src/lib/admin-user-email.ts:sendMemberStatusEmail",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/admin-user-email.ts",
+      "target": "function:src/lib/admin-user-email.ts:sendMemberStatusEmail",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/auth-email.ts",
+      "target": "function:src/lib/auth-email.ts:sendAuthOtpEmail",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/auth-email.ts",
+      "target": "function:src/lib/auth-email.ts:sendAuthOtpEmail",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/member-access.server.ts",
+      "target": "function:src/lib/member-access.server.ts:isMemberActive",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/member-access.server.ts",
+      "target": "function:src/lib/member-access.server.ts:isMemberActive",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/member-access.server.ts",
+      "target": "function:src/lib/member-access.server.ts:assertMemberCanSignIn",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/member-access.server.ts",
+      "target": "function:src/lib/member-access.server.ts:assertMemberCanSignIn",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/mcp-todos.ts",
+      "target": "function:src/mcp-todos.ts:getTodos",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/mcp-todos.ts",
+      "target": "function:src/mcp-todos.ts:getTodos",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/mcp-todos.ts",
+      "target": "function:src/mcp-todos.ts:addTodo",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/mcp-todos.ts",
+      "target": "function:src/mcp-todos.ts:addTodo",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+{
+  "projectRoot": "/home/mtake/hafapro/maroshop",
+  "batchFiles": [
+    {
+      "path": "src/integrations/tanstack-query/devtools.tsx",
+      "language": "typescript",
+      "sizeLines": 6,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/integrations/tanstack-query/root-provider.tsx",
+      "language": "typescript",
+      "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/auth-client.ts",
+      "language": "typescript",
+      "sizeLines": 6,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/auth.functions.ts",
+      "language": "typescript",
+      "sizeLines": 21,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/routeTree.gen.ts",
+      "language": "typescript",
+      "sizeLines": 338,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/router.tsx",
+      "language": "typescript",
+      "sizeLines": 28,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/routes/__root.tsx",
+      "language": "typescript",
+      "sizeLines": 67,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/routes/account.tsx",
+      "language": "typescript",
+      "sizeLines": 52,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/routes/admin.tsx",
+      "language": "typescript",
+      "sizeLines": 79,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/routes/admin.users.tsx",
+      "language": "typescript",
+      "sizeLines": 26,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/routes/index.tsx",
+      "language": "typescript",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/routes/mcp.ts",
+      "language": "typescript",
+      "sizeLines": 65,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/routes/sign-in.tsx",
+      "language": "typescript",
+      "sizeLines": 221,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/utils/mcp-handler.ts",
+      "language": "typescript",
+      "sizeLines": 76,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    "src/integrations/tanstack-query/devtools.tsx": [],
+    "src/integrations/tanstack-query/root-provider.tsx": [],
+    "src/lib/auth-client.ts": [],
+    "src/lib/auth.functions.ts": [
+      "src/lib/auth.server.ts"
+    ],
+    "src/routeTree.gen.ts": [
+      "src/router.tsx",
+      "src/routes/__root.tsx",
+      "src/routes/account.tsx",
+      "src/routes/admin.categories.tsx",
+      "src/routes/admin.index.tsx",
+      "src/routes/admin.tsx",
+      "src/routes/admin.users.$userId.tsx",
+      "src/routes/admin.users.index.tsx",
+      "src/routes/admin.users.tsx",
+      "src/routes/api/auth/$.ts",
+      "src/routes/api/contact.ts",
+      "src/routes/contact.tsx",
+      "src/routes/index.tsx",
+      "src/routes/mcp.ts",
+      "src/routes/sign-in.tsx"
+    ],
+    "src/router.tsx": [
+      "src/integrations/tanstack-query/root-provider.tsx",
+      "src/routeTree.gen.ts"
+    ],
+    "src/routes/__root.tsx": [
+      "src/integrations/tanstack-query/devtools.tsx"
+    ],
+    "src/routes/account.tsx": [
+      "src/lib/auth-client.ts",
+      "src/lib/auth.functions.ts"
+    ],
+    "src/routes/admin.tsx": [
+      "src/lib/auth.functions.ts"
+    ],
+    "src/routes/admin.users.tsx": [],
+    "src/routes/index.tsx": [],
+    "src/routes/mcp.ts": [
+      "src/mcp-todos.ts",
+      "src/utils/mcp-handler.ts"
+    ],
+    "src/routes/sign-in.tsx": [
+      "src/lib/auth-client.ts"
+    ],
+    "src/utils/mcp-handler.ts": []
+  }
+}

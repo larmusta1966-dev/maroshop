@@ -1,0 +1,223 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 3,
+  "filesSkipped": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 3,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 3
+    }
+  },
+  "results": [
+    {
+      "path": "drizzle/0000_thankful_marrow.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 59,
+      "nonEmptyLines": 59,
+      "definitions": [
+        {
+          "name": "account",
+          "kind": "table",
+          "fields": [
+            "id",
+            "account_id",
+            "provider_id",
+            "user_id",
+            "access_token",
+            "refresh_token",
+            "id_token",
+            "access_token_expires_at",
+            "refresh_token_expires_at",
+            "scope",
+            "password",
+            "created_at",
+            "updated_at"
+          ],
+          "startLine": 1,
+          "endLine": 15
+        },
+        {
+          "name": "session",
+          "kind": "table",
+          "fields": [
+            "id",
+            "expires_at",
+            "token",
+            "created_at",
+            "updated_at",
+            "ip_address",
+            "user_agent",
+            "user_id"
+          ],
+          "startLine": 17,
+          "endLine": 27
+        },
+        {
+          "name": "todos",
+          "kind": "table",
+          "fields": [
+            "id",
+            "title",
+            "created_at"
+          ],
+          "startLine": 29,
+          "endLine": 33
+        },
+        {
+          "name": "user",
+          "kind": "table",
+          "fields": [
+            "id",
+            "name",
+            "email",
+            "email_verified",
+            "image",
+            "created_at",
+            "updated_at"
+          ],
+          "startLine": 35,
+          "endLine": 44
+        },
+        {
+          "name": "verification",
+          "kind": "table",
+          "fields": [
+            "id",
+            "identifier",
+            "value",
+            "expires_at",
+            "created_at",
+            "updated_at"
+          ],
+          "startLine": 46,
+          "endLine": 53
+        },
+        {
+          "name": "account_user_id_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 57,
+          "endLine": 57
+        },
+        {
+          "name": "session_user_id_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 58,
+          "endLine": 58
+        },
+        {
+          "name": "verification_identifier_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 59,
+          "endLine": 59
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 8
+      }
+    },
+    {
+      "path": "drizzle/0001_nostalgic_true_believers.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 16,
+      "nonEmptyLines": 16,
+      "definitions": [
+        {
+          "name": "admin_user_audit",
+          "kind": "table",
+          "fields": [
+            "id",
+            "target_user_id",
+            "actor_user_id",
+            "action",
+            "previous_name",
+            "next_name",
+            "reason",
+            "created_at"
+          ],
+          "startLine": 1,
+          "endLine": 10
+        },
+        {
+          "name": "admin_user_audit_target_created_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 15,
+          "endLine": 15
+        },
+        {
+          "name": "user_deactivated_at_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 16,
+          "endLine": 16
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 3
+      }
+    },
+    {
+      "path": "drizzle/0002_damp_sentinel.sql",
+      "language": "sql",
+      "fileCategory": "data",
+      "totalLines": 13,
+      "nonEmptyLines": 13,
+      "definitions": [
+        {
+          "name": "category",
+          "kind": "table",
+          "fields": [
+            "id",
+            "parent_id",
+            "name",
+            "slug",
+            "is_active",
+            "created_at",
+            "updated_at"
+          ],
+          "startLine": 1,
+          "endLine": 9
+        },
+        {
+          "name": "category_slug_unique",
+          "kind": "index",
+          "fields": [],
+          "startLine": 12,
+          "endLine": 12
+        },
+        {
+          "name": "category_parent_id_idx",
+          "kind": "index",
+          "fields": [],
+          "startLine": 13,
+          "endLine": 13
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 3
+      }
+    }
+  ]
+}

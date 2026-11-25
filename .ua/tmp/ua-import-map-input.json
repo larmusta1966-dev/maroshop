@@ -1,0 +1,530 @@
+{
+  "projectRoot": "/home/mtake/hafapro/maroshop",
+  "files": [
+    {
+      "path": ".agents/skills/better-auth-best-practices/SKILL.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".agents/skills/better-auth-security-best-practices/SKILL.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".agents/skills/create-auth/SKILL.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".agents/skills/email-and-password-best-practices/SKILL.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".agents/skills/organization-best-practices/SKILL.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".agents/skills/two-factor-authentication-best-practices/SKILL.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".cta.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": ".cursorrules",
+      "language": "unknown",
+      "fileCategory": "code"
+    },
+    {
+      "path": ".env.example",
+      "language": "config",
+      "fileCategory": "config"
+    },
+    {
+      "path": ".ua/intermediate/batch-1.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": ".ua/intermediate/batch-2.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": ".ua/intermediate/batch-3.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": ".ua/intermediate/batch-4.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": ".ua/intermediate/batch-5.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": ".ua/intermediate/batches.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": ".ua/intermediate/scan-result.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": ".ua/tmp/build-batch-1.cjs",
+      "language": "javascript",
+      "fileCategory": "code"
+    },
+    {
+      "path": ".ua/tmp/ua-file-analyzer-input-1.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": ".ua/tmp/ua-file-analyzer-input-2.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": ".ua/tmp/ua-file-analyzer-input-3.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": ".ua/tmp/ua-file-analyzer-input-4.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": ".ua/tmp/ua-file-analyzer-input-5.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": ".ua/tmp/ua-file-analyzer-input-6.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": ".ua/tmp/ua-file-analyzer-input-7.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": ".ua/tmp/ua-file-extract-results-1.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": ".ua/tmp/ua-file-extract-results-2.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": ".ua/tmp/ua-file-extract-results-3.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": ".ua/tmp/ua-file-extract-results-4.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": ".ua/tmp/ua-file-extract-results-5.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": ".ua/tmp/ua-file-extract-results-6.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": ".ua/tmp/ua-file-extract-results-7.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": ".ua/tmp/ua-import-map-input.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": ".ua/tmp/ua-import-map-output.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": ".ua/tmp/ua-scan-files.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "README.md",
+      "language": "markdown",
+      "fileCategory": "docs"
+    },
+    {
+      "path": "biome.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "components.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "docker-compose.yml",
+      "language": "yaml",
+      "fileCategory": "infra"
+    },
+    {
+      "path": "drizzle.config.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "drizzle/0000_thankful_marrow.sql",
+      "language": "sql",
+      "fileCategory": "data"
+    },
+    {
+      "path": "drizzle/0001_nostalgic_true_believers.sql",
+      "language": "sql",
+      "fileCategory": "data"
+    },
+    {
+      "path": "drizzle/0002_damp_sentinel.sql",
+      "language": "sql",
+      "fileCategory": "data"
+    },
+    {
+      "path": "drizzle/meta/0000_snapshot.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "drizzle/meta/0001_snapshot.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "drizzle/meta/0002_snapshot.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "drizzle/meta/_journal.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "package.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "language": "yaml",
+      "fileCategory": "config"
+    },
+    {
+      "path": "scripts/test-email.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "skills-lock.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "src/components/ContactForm.test.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/ContactForm.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/ui/button.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/ui/input.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/ui/label.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/ui/select.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/ui/slider.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/ui/switch.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/ui/textarea.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/db-collections/index.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/db/index.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/db/schema.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/integrations/tanstack-query/devtools.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/integrations/tanstack-query/root-provider.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/admin-categories.functions.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/admin-categories.server.test.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/admin-categories.server.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/admin-user-email.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/admin-users.functions.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/admin-users.server.test.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/admin-users.server.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/auth-client.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/auth-email.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/auth-rate-limit.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/auth.functions.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/auth.server.test.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/auth.server.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/auth.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/email.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/member-access.server.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/mcp-todos.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/routeTree.gen.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/router.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/routes/__root.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/routes/account.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/routes/admin.categories.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/routes/admin.index.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/routes/admin.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/routes/admin.users.$userId.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/routes/admin.users.index.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/routes/admin.users.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/routes/api/auth/$.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/routes/api/contact.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/routes/contact.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/routes/index.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/routes/mcp.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/routes/sign-in.tsx",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/styles.css",
+      "language": "css",
+      "fileCategory": "markup"
+    },
+    {
+      "path": "src/test/setup.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/utils/mcp-handler.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "tsconfig.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "tsr.config.json",
+      "language": "json",
+      "fileCategory": "config"
+    },
+    {
+      "path": "vite.config.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    },
+    {
+      "path": "vitest.config.ts",
+      "language": "typescript",
+      "fileCategory": "code"
+    }
+  ]
+}

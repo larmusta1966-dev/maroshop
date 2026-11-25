@@ -1,0 +1,945 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/lib/admin-categories.functions.ts",
+      "type": "file",
+      "name": "admin-categories.functions.ts",
+      "filePath": "src/lib/admin-categories.functions.ts",
+      "summary": "Defines authenticated TanStack server functions for listing, creating, updating, and deleting product categories. Each handler validates input and requires store-owner authorization before calling the category service.",
+      "tags": [
+        "api-handler",
+        "authorization",
+        "validation",
+        "category-management"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/lib/admin-categories.server.test.ts",
+      "type": "file",
+      "name": "admin-categories.server.test.ts",
+      "filePath": "src/lib/admin-categories.server.test.ts",
+      "summary": "Unit tests for category listing, slug generation, updates, and deletion behavior using mocked Drizzle queries. The cases cover accent-safe slugs, parent-child rules, and filtering.",
+      "tags": [
+        "test",
+        "database",
+        "category-management",
+        "business-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/lib/admin-categories.server.ts",
+      "type": "file",
+      "name": "admin-categories.server.ts",
+      "filePath": "src/lib/admin-categories.server.ts",
+      "summary": "Implements category persistence and business rules, including French-aware slug generation, hierarchical listing, uniqueness, updates, and guarded deletion.",
+      "tags": [
+        "service",
+        "database",
+        "category-management",
+        "business-logic"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/lib/auth.server.test.ts",
+      "type": "file",
+      "name": "auth.server.test.ts",
+      "filePath": "src/lib/auth.server.test.ts",
+      "summary": "Tests store-owner authorization through mocked sessions and membership checks, covering allowed owners and 401/403 rejection paths.",
+      "tags": [
+        "test",
+        "authentication",
+        "authorization",
+        "server-side"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/lib/auth.server.ts",
+      "type": "file",
+      "name": "auth.server.ts",
+      "filePath": "src/lib/auth.server.ts",
+      "summary": "Provides server-side session, active-member, and store-owner checks from request headers. It converts failed authentication or authorization into HTTP responses.",
+      "tags": [
+        "authentication",
+        "authorization",
+        "middleware",
+        "server-side"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/routes/admin.categories.tsx",
+      "type": "file",
+      "name": "admin.categories.tsx",
+      "filePath": "src/routes/admin.categories.tsx",
+      "summary": "Renders the store-owner category management route with search and status filters, nested category listings, create/edit forms, activation controls, and deletion confirmation.",
+      "tags": [
+        "route",
+        "react-component",
+        "category-management",
+        "admin-ui"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/lib/admin-categories.functions.ts:listAdminCategoriesFn",
+      "type": "function",
+      "name": "listAdminCategoriesFn",
+      "filePath": "src/lib/admin-categories.functions.ts",
+      "lineRange": [
+        16,
+        26
+      ],
+      "summary": "Authenticated GET handler that validates category filters and returns the owner-authorized category tree.",
+      "tags": [
+        "api-handler",
+        "authorization",
+        "category-management"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/admin-categories.functions.ts:createAdminCategoryFn",
+      "type": "function",
+      "name": "createAdminCategoryFn",
+      "filePath": "src/lib/admin-categories.functions.ts",
+      "lineRange": [
+        28,
+        38
+      ],
+      "summary": "Authenticated POST handler that validates a category name and optional parent before creating it.",
+      "tags": [
+        "api-handler",
+        "authorization",
+        "validation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/admin-categories.functions.ts:updateAdminCategoryFn",
+      "type": "function",
+      "name": "updateAdminCategoryFn",
+      "filePath": "src/lib/admin-categories.functions.ts",
+      "lineRange": [
+        40,
+        52
+      ],
+      "summary": "Authenticated POST handler that validates category updates and delegates them to the category service.",
+      "tags": [
+        "api-handler",
+        "authorization",
+        "validation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/admin-categories.functions.ts:deleteAdminCategoryFn",
+      "type": "function",
+      "name": "deleteAdminCategoryFn",
+      "filePath": "src/lib/admin-categories.functions.ts",
+      "lineRange": [
+        54,
+        59
+      ],
+      "summary": "Authenticated POST handler that validates a category ID and delegates guarded deletion.",
+      "tags": [
+        "api-handler",
+        "authorization",
+        "validation"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "class:src/lib/admin-categories.server.ts:CategoryNotFoundError",
+      "type": "class",
+      "name": "CategoryNotFoundError",
+      "filePath": "src/lib/admin-categories.server.ts",
+      "lineRange": [
+        13,
+        18
+      ],
+      "summary": "Signals that a requested category or valid top-level parent does not exist.",
+      "tags": [
+        "error-handling",
+        "domain-model"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "class:src/lib/admin-categories.server.ts:CategoryHasChildrenError",
+      "type": "class",
+      "name": "CategoryHasChildrenError",
+      "filePath": "src/lib/admin-categories.server.ts",
+      "lineRange": [
+        20,
+        25
+      ],
+      "summary": "Signals that a category cannot be deleted while it still has subcategories.",
+      "tags": [
+        "error-handling",
+        "domain-model"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/admin-categories.server.ts:slugifyCategoryName",
+      "type": "function",
+      "name": "slugifyCategoryName",
+      "filePath": "src/lib/admin-categories.server.ts",
+      "lineRange": [
+        27,
+        36
+      ],
+      "summary": "Normalizes category names into lowercase URL slugs, removes accents and punctuation, and falls back to a French category label when empty.",
+      "tags": [
+        "utility",
+        "slug-generation",
+        "normalization"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/admin-categories.server.ts:getUniqueSlug",
+      "type": "function",
+      "name": "getUniqueSlug",
+      "filePath": "src/lib/admin-categories.server.ts",
+      "lineRange": [
+        38,
+        47
+      ],
+      "summary": "Finds an unused category slug by checking existing rows and appending a numeric suffix when needed.",
+      "tags": [
+        "database",
+        "slug-generation",
+        "utility"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/admin-categories.server.ts:listAdminCategories",
+      "type": "function",
+      "name": "listAdminCategories",
+      "filePath": "src/lib/admin-categories.server.ts",
+      "lineRange": [
+        57,
+        98
+      ],
+      "summary": "Loads categories, separates roots from children, applies status and French-locale text filters, and returns matching roots with their children and counts.",
+      "tags": [
+        "database",
+        "query",
+        "category-management"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/admin-categories.server.ts:createAdminCategory",
+      "type": "function",
+      "name": "createAdminCategory",
+      "filePath": "src/lib/admin-categories.server.ts",
+      "lineRange": [
+        109,
+        123
+      ],
+      "summary": "Validates an optional parent, allocates a unique slug, and inserts a new category record.",
+      "tags": [
+        "database",
+        "mutation",
+        "category-management"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/admin-categories.server.ts:updateAdminCategory",
+      "type": "function",
+      "name": "updateAdminCategory",
+      "filePath": "src/lib/admin-categories.server.ts",
+      "lineRange": [
+        125,
+        159
+      ],
+      "summary": "Loads and updates a category while preserving subcategory slug stability and enforcing valid parent relationships.",
+      "tags": [
+        "database",
+        "mutation",
+        "category-management"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/admin-categories.server.ts:deleteAdminCategory",
+      "type": "function",
+      "name": "deleteAdminCategory",
+      "filePath": "src/lib/admin-categories.server.ts",
+      "lineRange": [
+        161,
+        176
+      ],
+      "summary": "Deletes a category only after confirming it exists and has no children.",
+      "tags": [
+        "database",
+        "mutation",
+        "category-management"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/auth.server.ts:isStoreOwner",
+      "type": "function",
+      "name": "isStoreOwner",
+      "filePath": "src/lib/auth.server.ts",
+      "lineRange": [
+        10,
+        13
+      ],
+      "summary": "Compares a user ID with the configured store-owner ID.",
+      "tags": [
+        "authorization",
+        "identity",
+        "server-side"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/auth.server.ts:getSessionFromHeaders",
+      "type": "function",
+      "name": "getSessionFromHeaders",
+      "filePath": "src/lib/auth.server.ts",
+      "lineRange": [
+        15,
+        19
+      ],
+      "summary": "Retrieves the Better Auth session from request headers and returns it only when the member is active.",
+      "tags": [
+        "authentication",
+        "session",
+        "server-side"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/auth.server.ts:requireMemberFromHeaders",
+      "type": "function",
+      "name": "requireMemberFromHeaders",
+      "filePath": "src/lib/auth.server.ts",
+      "lineRange": [
+        21,
+        32
+      ],
+      "summary": "Requires an active authenticated session and returns the normalized user identity, otherwise raising a 401 response.",
+      "tags": [
+        "authentication",
+        "authorization",
+        "server-side"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/auth.server.ts:requireStoreOwnerFromHeaders",
+      "type": "function",
+      "name": "requireStoreOwnerFromHeaders",
+      "filePath": "src/lib/auth.server.ts",
+      "lineRange": [
+        34,
+        40
+      ],
+      "summary": "Requires an active member who also matches the configured store owner, otherwise raising a 401 or 403 response.",
+      "tags": [
+        "authorization",
+        "authentication",
+        "server-side"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/routes/admin.categories.tsx:AdminCategoriesPage",
+      "type": "function",
+      "name": "AdminCategoriesPage",
+      "filePath": "src/routes/admin.categories.tsx",
+      "lineRange": [
+        50,
+        299
+      ],
+      "summary": "Loads category data and manages search state, category mutations, status changes, and deletion confirmation for the administration screen.",
+      "tags": [
+        "react-component",
+        "admin-ui",
+        "category-management"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "function:src/routes/admin.categories.tsx:CategoryCard",
+      "type": "function",
+      "name": "CategoryCard",
+      "filePath": "src/routes/admin.categories.tsx",
+      "lineRange": [
+        301,
+        392
+      ],
+      "summary": "Displays a root category and its matching subcategories with nested actions for editing, toggling, or adding children.",
+      "tags": [
+        "react-component",
+        "category-list",
+        "admin-ui"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/routes/admin.categories.tsx:ActionButtons",
+      "type": "function",
+      "name": "ActionButtons",
+      "filePath": "src/routes/admin.categories.tsx",
+      "lineRange": [
+        394,
+        437
+      ],
+      "summary": "Renders the edit, activation, and deletion controls for a category record.",
+      "tags": [
+        "react-component",
+        "admin-ui",
+        "actions"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/routes/admin.categories.tsx:CategoryEditor",
+      "type": "function",
+      "name": "CategoryEditor",
+      "filePath": "src/routes/admin.categories.tsx",
+      "lineRange": [
+        439,
+        542
+      ],
+      "summary": "Renders the create or edit form, including parent selection and category status controls.",
+      "tags": [
+        "react-component",
+        "form",
+        "admin-ui"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/routes/admin.categories.tsx:Dialog",
+      "type": "function",
+      "name": "Dialog",
+      "filePath": "src/routes/admin.categories.tsx",
+      "lineRange": [
+        544,
+        578
+      ],
+      "summary": "Presents modal content with a title and close action for destructive confirmation.",
+      "tags": [
+        "react-component",
+        "dialog",
+        "admin-ui"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/routes/admin.categories.tsx:StatusBadge",
+      "type": "function",
+      "name": "StatusBadge",
+      "filePath": "src/routes/admin.categories.tsx",
+      "lineRange": [
+        580,
+        592
+      ],
+      "summary": "Shows whether a category is active using a compact status label.",
+      "tags": [
+        "react-component",
+        "status-indicator",
+        "admin-ui"
+      ],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/lib/admin-categories.functions.ts",
+      "target": "file:src/lib/admin-categories.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-categories.functions.ts",
+      "target": "file:src/lib/auth.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-categories.server.test.ts",
+      "target": "file:src/db/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-categories.server.test.ts",
+      "target": "file:src/lib/admin-categories.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-categories.server.ts",
+      "target": "file:src/db/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-categories.server.ts",
+      "target": "file:src/db/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/auth.server.test.ts",
+      "target": "file:src/lib/auth.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/auth.server.ts",
+      "target": "file:src/lib/auth.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/auth.server.ts",
+      "target": "file:src/lib/member-access.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.categories.tsx",
+      "target": "file:src/components/ui/button.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.categories.tsx",
+      "target": "file:src/components/ui/input.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.categories.tsx",
+      "target": "file:src/lib/admin-categories.functions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.categories.tsx",
+      "target": "file:src/lib/admin-categories.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-categories.functions.ts",
+      "target": "function:src/lib/admin-categories.functions.ts:listAdminCategoriesFn",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/admin-categories.functions.ts",
+      "target": "function:src/lib/admin-categories.functions.ts:createAdminCategoryFn",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/admin-categories.functions.ts",
+      "target": "function:src/lib/admin-categories.functions.ts:updateAdminCategoryFn",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/admin-categories.functions.ts",
+      "target": "function:src/lib/admin-categories.functions.ts:deleteAdminCategoryFn",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/admin-categories.server.ts",
+      "target": "class:src/lib/admin-categories.server.ts:CategoryNotFoundError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/admin-categories.server.ts",
+      "target": "class:src/lib/admin-categories.server.ts:CategoryHasChildrenError",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/admin-categories.server.ts",
+      "target": "function:src/lib/admin-categories.server.ts:slugifyCategoryName",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/admin-categories.server.ts",
+      "target": "function:src/lib/admin-categories.server.ts:getUniqueSlug",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/admin-categories.server.ts",
+      "target": "function:src/lib/admin-categories.server.ts:listAdminCategories",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/admin-categories.server.ts",
+      "target": "function:src/lib/admin-categories.server.ts:createAdminCategory",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/admin-categories.server.ts",
+      "target": "function:src/lib/admin-categories.server.ts:updateAdminCategory",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/admin-categories.server.ts",
+      "target": "function:src/lib/admin-categories.server.ts:deleteAdminCategory",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/auth.server.ts",
+      "target": "function:src/lib/auth.server.ts:isStoreOwner",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/auth.server.ts",
+      "target": "function:src/lib/auth.server.ts:getSessionFromHeaders",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/auth.server.ts",
+      "target": "function:src/lib/auth.server.ts:requireMemberFromHeaders",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/auth.server.ts",
+      "target": "function:src/lib/auth.server.ts:requireStoreOwnerFromHeaders",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/routes/admin.categories.tsx",
+      "target": "function:src/routes/admin.categories.tsx:AdminCategoriesPage",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/routes/admin.categories.tsx",
+      "target": "function:src/routes/admin.categories.tsx:CategoryCard",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/routes/admin.categories.tsx",
+      "target": "function:src/routes/admin.categories.tsx:ActionButtons",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/routes/admin.categories.tsx",
+      "target": "function:src/routes/admin.categories.tsx:CategoryEditor",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/routes/admin.categories.tsx",
+      "target": "function:src/routes/admin.categories.tsx:Dialog",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/routes/admin.categories.tsx",
+      "target": "function:src/routes/admin.categories.tsx:StatusBadge",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1
+    },
+    {
+      "source": "file:src/lib/admin-categories.functions.ts",
+      "target": "function:src/lib/admin-categories.functions.ts:listAdminCategoriesFn",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/admin-categories.functions.ts",
+      "target": "function:src/lib/admin-categories.functions.ts:createAdminCategoryFn",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/admin-categories.functions.ts",
+      "target": "function:src/lib/admin-categories.functions.ts:updateAdminCategoryFn",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/admin-categories.functions.ts",
+      "target": "function:src/lib/admin-categories.functions.ts:deleteAdminCategoryFn",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/admin-categories.server.ts",
+      "target": "class:src/lib/admin-categories.server.ts:CategoryNotFoundError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/admin-categories.server.ts",
+      "target": "class:src/lib/admin-categories.server.ts:CategoryHasChildrenError",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/admin-categories.server.ts",
+      "target": "function:src/lib/admin-categories.server.ts:slugifyCategoryName",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/admin-categories.server.ts",
+      "target": "function:src/lib/admin-categories.server.ts:listAdminCategories",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/admin-categories.server.ts",
+      "target": "function:src/lib/admin-categories.server.ts:createAdminCategory",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/admin-categories.server.ts",
+      "target": "function:src/lib/admin-categories.server.ts:updateAdminCategory",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/admin-categories.server.ts",
+      "target": "function:src/lib/admin-categories.server.ts:deleteAdminCategory",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/auth.server.ts",
+      "target": "function:src/lib/auth.server.ts:isStoreOwner",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/auth.server.ts",
+      "target": "function:src/lib/auth.server.ts:getSessionFromHeaders",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/auth.server.ts",
+      "target": "function:src/lib/auth.server.ts:requireMemberFromHeaders",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/auth.server.ts",
+      "target": "function:src/lib/auth.server.ts:requireStoreOwnerFromHeaders",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/admin-categories.functions.ts:listAdminCategoriesFn",
+      "target": "function:src/lib/auth.server.ts:requireStoreOwnerFromHeaders",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/admin-categories.functions.ts:listAdminCategoriesFn",
+      "target": "function:src/lib/admin-categories.server.ts:listAdminCategories",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/admin-categories.functions.ts:createAdminCategoryFn",
+      "target": "function:src/lib/auth.server.ts:requireStoreOwnerFromHeaders",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/admin-categories.functions.ts:createAdminCategoryFn",
+      "target": "function:src/lib/admin-categories.server.ts:createAdminCategory",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/admin-categories.functions.ts:updateAdminCategoryFn",
+      "target": "function:src/lib/auth.server.ts:requireStoreOwnerFromHeaders",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/admin-categories.functions.ts:updateAdminCategoryFn",
+      "target": "function:src/lib/admin-categories.server.ts:updateAdminCategory",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/admin-categories.functions.ts:deleteAdminCategoryFn",
+      "target": "function:src/lib/auth.server.ts:requireStoreOwnerFromHeaders",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/admin-categories.functions.ts:deleteAdminCategoryFn",
+      "target": "function:src/lib/admin-categories.server.ts:deleteAdminCategory",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/admin-categories.server.ts:getUniqueSlug",
+      "target": "function:src/lib/admin-categories.server.ts:slugifyCategoryName",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/admin-categories.server.ts:createAdminCategory",
+      "target": "function:src/lib/admin-categories.server.ts:getUniqueSlug",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/auth.server.ts:requireMemberFromHeaders",
+      "target": "function:src/lib/auth.server.ts:getSessionFromHeaders",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/auth.server.ts:requireStoreOwnerFromHeaders",
+      "target": "function:src/lib/auth.server.ts:requireMemberFromHeaders",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/auth.server.ts:requireStoreOwnerFromHeaders",
+      "target": "function:src/lib/auth.server.ts:isStoreOwner",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/routes/admin.categories.tsx:AdminCategoriesPage",
+      "target": "function:src/lib/admin-categories.functions.ts:createAdminCategoryFn",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/routes/admin.categories.tsx:AdminCategoriesPage",
+      "target": "function:src/lib/admin-categories.functions.ts:updateAdminCategoryFn",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/routes/admin.categories.tsx:AdminCategoriesPage",
+      "target": "function:src/lib/admin-categories.functions.ts:deleteAdminCategoryFn",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/admin-categories.server.ts",
+      "target": "file:src/lib/admin-categories.server.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/lib/auth.server.ts",
+      "target": "file:src/lib/auth.server.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "function:src/lib/auth.server.ts:getSessionFromHeaders",
+      "target": "function:src/lib/member-access.server.ts:isMemberActive",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    }
+  ]
+}

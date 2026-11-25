@@ -1,0 +1,1268 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 17,
+  "filesSkipped": [
+    ".cursorrules",
+    "src/styles.css"
+  ],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 17,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 11,
+      "failed": 0,
+      "skipped": 6
+    }
+  },
+  "results": [
+    {
+      "path": ".agents/skills/better-auth-best-practices/SKILL.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 192,
+      "nonEmptyLines": 127,
+      "sections": [
+        {
+          "heading": "Better Auth Integration Guide",
+          "level": 1,
+          "line": 6
+        },
+        {
+          "heading": "Documentation Version",
+          "level": 2,
+          "line": 8
+        },
+        {
+          "heading": "Setup Workflow",
+          "level": 2,
+          "line": 22
+        },
+        {
+          "heading": "Quick Reference",
+          "level": 2,
+          "line": 36
+        },
+        {
+          "heading": "Environment Variables",
+          "level": 3,
+          "line": 38
+        },
+        {
+          "heading": "File Location",
+          "level": 3,
+          "line": 44
+        },
+        {
+          "heading": "CLI Commands",
+          "level": 3,
+          "line": 47
+        },
+        {
+          "heading": "Core Config Options",
+          "level": 2,
+          "line": 56
+        },
+        {
+          "heading": "Database",
+          "level": 2,
+          "line": 73
+        },
+        {
+          "heading": "Session Management",
+          "level": 2,
+          "line": 85
+        },
+        {
+          "heading": "User & Account Config",
+          "level": 2,
+          "line": 101
+        },
+        {
+          "heading": "Email Flows",
+          "level": 2,
+          "line": 111
+        },
+        {
+          "heading": "Security",
+          "level": 2,
+          "line": 119
+        },
+        {
+          "heading": "Hooks",
+          "level": 2,
+          "line": 133
+        },
+        {
+          "heading": "Plugins",
+          "level": 2,
+          "line": 143
+        },
+        {
+          "heading": "Client",
+          "level": 2,
+          "line": 157
+        },
+        {
+          "heading": "Type Safety",
+          "level": 2,
+          "line": 165
+        },
+        {
+          "heading": "Common Gotchas",
+          "level": 2,
+          "line": 173
+        },
+        {
+          "heading": "Resources",
+          "level": 2,
+          "line": 186
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 19
+      }
+    },
+    {
+      "path": ".agents/skills/better-auth-security-best-practices/SKILL.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 432,
+      "nonEmptyLines": 343,
+      "sections": [
+        {
+          "heading": "Secret Management",
+          "level": 2,
+          "line": 6
+        },
+        {
+          "heading": "Configuring the Secret",
+          "level": 3,
+          "line": 8
+        },
+        {
+          "heading": "Secret Requirements",
+          "level": 3,
+          "line": 23
+        },
+        {
+          "heading": "Rate Limiting",
+          "level": 2,
+          "line": 30
+        },
+        {
+          "heading": "Default Configuration",
+          "level": 3,
+          "line": 34
+        },
+        {
+          "heading": "Storage Options",
+          "level": 3,
+          "line": 48
+        },
+        {
+          "heading": "Custom Storage",
+          "level": 3,
+          "line": 58
+        },
+        {
+          "heading": "Per-Endpoint Rules",
+          "level": 3,
+          "line": 75
+        },
+        {
+          "heading": "CSRF Protection",
+          "level": 2,
+          "line": 91
+        },
+        {
+          "heading": "Configuration",
+          "level": 3,
+          "line": 95
+        },
+        {
+          "heading": "Trusted Origins",
+          "level": 2,
+          "line": 109
+        },
+        {
+          "heading": "Configuring Trusted Origins",
+          "level": 3,
+          "line": 111
+        },
+        {
+          "heading": "Wildcard Patterns",
+          "level": 3,
+          "line": 127
+        },
+        {
+          "heading": "Dynamic Trusted Origins",
+          "level": 3,
+          "line": 137
+        },
+        {
+          "heading": "Session Security",
+          "level": 2,
+          "line": 151
+        },
+        {
+          "heading": "Session Expiration",
+          "level": 3,
+          "line": 153
+        },
+        {
+          "heading": "Session Caching Strategies",
+          "level": 3,
+          "line": 166
+        },
+        {
+          "heading": "Cookie Security",
+          "level": 2,
+          "line": 182
+        },
+        {
+          "heading": "Custom Cookie Configuration",
+          "level": 3,
+          "line": 186
+        },
+        {
+          "heading": "Cross-Subdomain Cookies",
+          "level": 3,
+          "line": 203
+        },
+        {
+          "heading": "OAuth / Social Provider Security",
+          "level": 2,
+          "line": 217
+        },
+        {
+          "heading": "State Parameter Storage",
+          "level": 3,
+          "line": 221
+        },
+        {
+          "heading": "Encrypting OAuth Tokens",
+          "level": 3,
+          "line": 233
+        },
+        {
+          "heading": "IP-Based Security",
+          "level": 2,
+          "line": 243
+        },
+        {
+          "heading": "IP Address Configuration",
+          "level": 3,
+          "line": 245
+        },
+        {
+          "heading": "Database Hooks for Security Auditing",
+          "level": 2,
+          "line": 262
+        },
+        {
+          "heading": "Background Tasks",
+          "level": 2,
+          "line": 314
+        },
+        {
+          "heading": "Account Enumeration Prevention",
+          "level": 2,
+          "line": 335
+        },
+        {
+          "heading": "Complete Security Configuration Example",
+          "level": 2,
+          "line": 339
+        },
+        {
+          "heading": "Security Checklist",
+          "level": 2,
+          "line": 419
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 30
+      }
+    },
+    {
+      "path": ".agents/skills/create-auth/SKILL.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 390,
+      "nonEmptyLines": 290,
+      "sections": [
+        {
+          "heading": "Create Auth Skill",
+          "level": 1,
+          "line": 6
+        },
+        {
+          "heading": "Phase 1: Planning (REQUIRED before implementation)",
+          "level": 2,
+          "line": 14
+        },
+        {
+          "heading": "Step 1: Scan the project",
+          "level": 3,
+          "line": 18
+        },
+        {
+          "heading": "Step 2: Ask planning questions",
+          "level": 3,
+          "line": 28
+        },
+        {
+          "heading": "Step 3: Summarize the plan",
+          "level": 3,
+          "line": 81
+        },
+        {
+          "heading": "Phase 2: Implementation",
+          "level": 2,
+          "line": 111
+        },
+        {
+          "heading": "Installation",
+          "level": 2,
+          "line": 151
+        },
+        {
+          "heading": "Environment Variables",
+          "level": 2,
+          "line": 166
+        },
+        {
+          "heading": "Server Config (auth.ts)",
+          "level": 2,
+          "line": 178
+        },
+        {
+          "heading": "Client Config (auth-client.ts)",
+          "level": 2,
+          "line": 201
+        },
+        {
+          "heading": "Route Handler Setup",
+          "level": 2,
+          "line": 218
+        },
+        {
+          "heading": "Database Migrations",
+          "level": 2,
+          "line": 233
+        },
+        {
+          "heading": "Database Adapters",
+          "level": 2,
+          "line": 248
+        },
+        {
+          "heading": "Drizzle + PostgreSQL Setup",
+          "level": 3,
+          "line": 261
+        },
+        {
+          "heading": "Drizzle Config (`drizzle.config.ts`)",
+          "level": 3,
+          "line": 308
+        },
+        {
+          "heading": "Common Plugins",
+          "level": 2,
+          "line": 327
+        },
+        {
+          "heading": "Auth UI Implementation",
+          "level": 2,
+          "line": 343
+        },
+        {
+          "heading": "Security Checklist",
+          "level": 2,
+          "line": 358
+        },
+        {
+          "heading": "Troubleshooting",
+          "level": 2,
+          "line": 372
+        },
+        {
+          "heading": "Resources",
+          "level": 2,
+          "line": 384
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 20
+      }
+    },
+    {
+      "path": ".agents/skills/email-and-password-best-practices/SKILL.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 212,
+      "nonEmptyLines": 163,
+      "sections": [
+        {
+          "heading": "Quick Start",
+          "level": 2,
+          "line": 6
+        },
+        {
+          "heading": "Email Verification Setup",
+          "level": 2,
+          "line": 16
+        },
+        {
+          "heading": "Requiring Email Verification",
+          "level": 3,
+          "line": 39
+        },
+        {
+          "heading": "Client Side Validation",
+          "level": 2,
+          "line": 53
+        },
+        {
+          "heading": "Callback URLs",
+          "level": 2,
+          "line": 57
+        },
+        {
+          "heading": "Password Reset Flows",
+          "level": 2,
+          "line": 67
+        },
+        {
+          "heading": "Security Considerations",
+          "level": 3,
+          "line": 95
+        },
+        {
+          "heading": "Token Security",
+          "level": 4,
+          "line": 114
+        },
+        {
+          "heading": "Session Revocation",
+          "level": 4,
+          "line": 129
+        },
+        {
+          "heading": "Password Requirements",
+          "level": 4,
+          "line": 142
+        },
+        {
+          "heading": "Sending the Password Reset",
+          "level": 3,
+          "line": 156
+        },
+        {
+          "heading": "Password Hashing",
+          "level": 2,
+          "line": 180
+        },
+        {
+          "heading": "Custom Hashing Algorithm",
+          "level": 3,
+          "line": 184
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 13
+      }
+    },
+    {
+      "path": ".agents/skills/organization-best-practices/SKILL.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 479,
+      "nonEmptyLines": 382,
+      "sections": [
+        {
+          "heading": "Setup",
+          "level": 2,
+          "line": 6
+        },
+        {
+          "heading": "Client-Side Setup",
+          "level": 3,
+          "line": 28
+        },
+        {
+          "heading": "Creating Organizations",
+          "level": 2,
+          "line": 39
+        },
+        {
+          "heading": "Controlling Organization Creation",
+          "level": 3,
+          "line": 54
+        },
+        {
+          "heading": "Creating Organizations on Behalf of Users",
+          "level": 3,
+          "line": 70
+        },
+        {
+          "heading": "Active Organizations",
+          "level": 2,
+          "line": 87
+        },
+        {
+          "heading": "Members",
+          "level": 2,
+          "line": 103
+        },
+        {
+          "heading": "Adding Members (Server-Side)",
+          "level": 3,
+          "line": 105
+        },
+        {
+          "heading": "Assigning Multiple Roles",
+          "level": 3,
+          "line": 119
+        },
+        {
+          "heading": "Removing Members",
+          "level": 3,
+          "line": 131
+        },
+        {
+          "heading": "Updating Member Roles",
+          "level": 3,
+          "line": 135
+        },
+        {
+          "heading": "Membership Limits",
+          "level": 3,
+          "line": 139
+        },
+        {
+          "heading": "Invitations",
+          "level": 2,
+          "line": 152
+        },
+        {
+          "heading": "Setting Up Invitation Emails",
+          "level": 3,
+          "line": 154
+        },
+        {
+          "heading": "Sending Invitations",
+          "level": 3,
+          "line": 183
+        },
+        {
+          "heading": "Shareable Invitation URLs",
+          "level": 3,
+          "line": 192
+        },
+        {
+          "heading": "Invitation Configuration",
+          "level": 3,
+          "line": 206
+        },
+        {
+          "heading": "Roles & Permissions",
+          "level": 2,
+          "line": 216
+        },
+        {
+          "heading": "Checking Permissions",
+          "level": 3,
+          "line": 220
+        },
+        {
+          "heading": "Teams",
+          "level": 2,
+          "line": 234
+        },
+        {
+          "heading": "Enabling Teams",
+          "level": 3,
+          "line": 236
+        },
+        {
+          "heading": "Creating Teams",
+          "level": 3,
+          "line": 252
+        },
+        {
+          "heading": "Managing Team Members",
+          "level": 3,
+          "line": 260
+        },
+        {
+          "heading": "Team Limits",
+          "level": 3,
+          "line": 266
+        },
+        {
+          "heading": "Dynamic Access Control",
+          "level": 2,
+          "line": 278
+        },
+        {
+          "heading": "Enabling Dynamic Access Control",
+          "level": 3,
+          "line": 280
+        },
+        {
+          "heading": "Creating Custom Roles",
+          "level": 3,
+          "line": 297
+        },
+        {
+          "heading": "Lifecycle Hooks",
+          "level": 2,
+          "line": 311
+        },
+        {
+          "heading": "Schema Customization",
+          "level": 2,
+          "line": 351
+        },
+        {
+          "heading": "Security Considerations",
+          "level": 2,
+          "line": 386
+        },
+        {
+          "heading": "Owner Protection",
+          "level": 3,
+          "line": 388
+        },
+        {
+          "heading": "Organization Deletion",
+          "level": 3,
+          "line": 406
+        },
+        {
+          "heading": "Invitation Security",
+          "level": 3,
+          "line": 432
+        },
+        {
+          "heading": "Complete Configuration Example",
+          "level": 2,
+          "line": 438
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 34
+      }
+    },
+    {
+      "path": ".agents/skills/two-factor-authentication-best-practices/SKILL.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 331,
+      "nonEmptyLines": 264,
+      "sections": [
+        {
+          "heading": "Setup",
+          "level": 2,
+          "line": 6
+        },
+        {
+          "heading": "Client-Side Setup",
+          "level": 3,
+          "line": 27
+        },
+        {
+          "heading": "Enabling 2FA for Users",
+          "level": 2,
+          "line": 44
+        },
+        {
+          "heading": "TOTP (Authenticator App)",
+          "level": 2,
+          "line": 63
+        },
+        {
+          "heading": "Displaying the QR Code",
+          "level": 3,
+          "line": 65
+        },
+        {
+          "heading": "Verifying TOTP Codes",
+          "level": 3,
+          "line": 75
+        },
+        {
+          "heading": "TOTP Configuration Options",
+          "level": 3,
+          "line": 88
+        },
+        {
+          "heading": "OTP (Email/SMS)",
+          "level": 2,
+          "line": 99
+        },
+        {
+          "heading": "Configuring OTP Delivery",
+          "level": 3,
+          "line": 101
+        },
+        {
+          "heading": "Sending and Verifying OTP",
+          "level": 3,
+          "line": 128
+        },
+        {
+          "heading": "OTP Storage Security",
+          "level": 3,
+          "line": 132
+        },
+        {
+          "heading": "Backup Codes",
+          "level": 2,
+          "line": 157
+        },
+        {
+          "heading": "Displaying Backup Codes",
+          "level": 3,
+          "line": 161
+        },
+        {
+          "heading": "Regenerating Backup Codes",
+          "level": 3,
+          "line": 178
+        },
+        {
+          "heading": "Using Backup Codes for Recovery",
+          "level": 3,
+          "line": 191
+        },
+        {
+          "heading": "Backup Code Configuration",
+          "level": 3,
+          "line": 202
+        },
+        {
+          "heading": "Handling 2FA During Sign-In",
+          "level": 2,
+          "line": 214
+        },
+        {
+          "heading": "Sign-In Flow",
+          "level": 3,
+          "line": 218
+        },
+        {
+          "heading": "Trusted Devices",
+          "level": 2,
+          "line": 243
+        },
+        {
+          "heading": "Security Considerations",
+          "level": 2,
+          "line": 247
+        },
+        {
+          "heading": "Session Management",
+          "level": 3,
+          "line": 249
+        },
+        {
+          "heading": "Rate Limiting",
+          "level": 3,
+          "line": 259
+        },
+        {
+          "heading": "Encryption at Rest",
+          "level": 3,
+          "line": 271
+        },
+        {
+          "heading": "Disabling 2FA",
+          "level": 2,
+          "line": 277
+        },
+        {
+          "heading": "Complete Configuration Example",
+          "level": 2,
+          "line": 289
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 25
+      }
+    },
+    {
+      "path": ".ua/tmp/build-batch-1.cjs",
+      "language": "javascript",
+      "fileCategory": "code",
+      "totalLines": 60,
+      "nonEmptyLines": 60,
+      "functions": [
+        {
+          "name": "typeFor",
+          "startLine": 5,
+          "endLine": 5,
+          "params": []
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "drizzle.config.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 13,
+      "nonEmptyLines": 11,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "scripts/test-email.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 23,
+      "nonEmptyLines": 19,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/ui/select.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 187,
+      "nonEmptyLines": 176,
+      "functions": [
+        {
+          "name": "Select",
+          "startLine": 6,
+          "endLine": 10,
+          "params": [
+            "{\n  ...props\n}"
+          ]
+        },
+        {
+          "name": "SelectGroup",
+          "startLine": 12,
+          "endLine": 16,
+          "params": [
+            "{\n  ...props\n}"
+          ]
+        },
+        {
+          "name": "SelectValue",
+          "startLine": 18,
+          "endLine": 22,
+          "params": [
+            "{\n  ...props\n}"
+          ]
+        },
+        {
+          "name": "SelectTrigger",
+          "startLine": 24,
+          "endLine": 48,
+          "params": [
+            "{\n  className,\n  size = \"default\",\n  children,\n  ...props\n}"
+          ]
+        },
+        {
+          "name": "SelectContent",
+          "startLine": 50,
+          "endLine": 85,
+          "params": [
+            "{\n  className,\n  children,\n  position = \"item-aligned\",\n  align = \"center\",\n  ...props\n}"
+          ]
+        },
+        {
+          "name": "SelectLabel",
+          "startLine": 87,
+          "endLine": 98,
+          "params": [
+            "{\n  className,\n  ...props\n}"
+          ]
+        },
+        {
+          "name": "SelectItem",
+          "startLine": 100,
+          "endLine": 125,
+          "params": [
+            "{\n  className,\n  children,\n  ...props\n}"
+          ]
+        },
+        {
+          "name": "SelectSeparator",
+          "startLine": 127,
+          "endLine": 138,
+          "params": [
+            "{\n  className,\n  ...props\n}"
+          ]
+        },
+        {
+          "name": "SelectScrollUpButton",
+          "startLine": 140,
+          "endLine": 156,
+          "params": [
+            "{\n  className,\n  ...props\n}"
+          ]
+        },
+        {
+          "name": "SelectScrollDownButton",
+          "startLine": 158,
+          "endLine": 174,
+          "params": [
+            "{\n  className,\n  ...props\n}"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Select",
+          "line": 176,
+          "isDefault": false
+        },
+        {
+          "name": "SelectContent",
+          "line": 176,
+          "isDefault": false
+        },
+        {
+          "name": "SelectGroup",
+          "line": 176,
+          "isDefault": false
+        },
+        {
+          "name": "SelectItem",
+          "line": 176,
+          "isDefault": false
+        },
+        {
+          "name": "SelectLabel",
+          "line": 176,
+          "isDefault": false
+        },
+        {
+          "name": "SelectScrollDownButton",
+          "line": 176,
+          "isDefault": false
+        },
+        {
+          "name": "SelectScrollUpButton",
+          "line": 176,
+          "isDefault": false
+        },
+        {
+          "name": "SelectSeparator",
+          "line": 176,
+          "isDefault": false
+        },
+        {
+          "name": "SelectTrigger",
+          "line": 176,
+          "isDefault": false
+        },
+        {
+          "name": "SelectValue",
+          "line": 176,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "SelectTrigger",
+          "callee": "cn",
+          "lineNumber": 36
+        },
+        {
+          "caller": "SelectContent",
+          "callee": "cn",
+          "lineNumber": 61
+        },
+        {
+          "caller": "SelectContent",
+          "callee": "cn",
+          "lineNumber": 73
+        },
+        {
+          "caller": "SelectLabel",
+          "callee": "cn",
+          "lineNumber": 94
+        },
+        {
+          "caller": "SelectItem",
+          "callee": "cn",
+          "lineNumber": 108
+        },
+        {
+          "caller": "SelectSeparator",
+          "callee": "cn",
+          "lineNumber": 134
+        },
+        {
+          "caller": "SelectScrollUpButton",
+          "callee": "cn",
+          "lineNumber": 147
+        },
+        {
+          "caller": "SelectScrollDownButton",
+          "callee": "cn",
+          "lineNumber": 165
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 10,
+        "functionCount": 10,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/ui/slider.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 62,
+      "nonEmptyLines": 58,
+      "functions": [
+        {
+          "name": "Slider",
+          "startLine": 7,
+          "endLine": 60,
+          "params": [
+            "{\n  className,\n  defaultValue,\n  value,\n  min = 0,\n  max = 100,\n  ...props\n}"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Slider",
+          "line": 62,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "Slider",
+          "callee": "React.useMemo",
+          "lineNumber": 15
+        },
+        {
+          "caller": "Slider",
+          "callee": "Array.isArray",
+          "lineNumber": 17
+        },
+        {
+          "caller": "Slider",
+          "callee": "Array.isArray",
+          "lineNumber": 19
+        },
+        {
+          "caller": "Slider",
+          "callee": "cn",
+          "lineNumber": 32
+        },
+        {
+          "caller": "Slider",
+          "callee": "cn",
+          "lineNumber": 40
+        },
+        {
+          "caller": "Slider",
+          "callee": "cn",
+          "lineNumber": 46
+        },
+        {
+          "caller": "Slider",
+          "callee": "Array.from",
+          "lineNumber": 51
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/components/ui/switch.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 32,
+      "nonEmptyLines": 30,
+      "functions": [
+        {
+          "name": "Switch",
+          "startLine": 5,
+          "endLine": 30,
+          "params": [
+            "{\n  className,\n  size = \"default\",\n  ...props\n}"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Switch",
+          "line": 32,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "Switch",
+          "callee": "cn",
+          "lineNumber": 16
+        },
+        {
+          "caller": "Switch",
+          "callee": "cn",
+          "lineNumber": 24
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/db-collections/index.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 20,
+      "nonEmptyLines": 17,
+      "exports": [
+        {
+          "name": "messagesCollection",
+          "line": 15,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 7,
+      "nonEmptyLines": 6,
+      "functions": [
+        {
+          "name": "cn",
+          "startLine": 5,
+          "endLine": 7,
+          "params": [
+            "...inputs"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "cn",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "cn",
+          "callee": "twMerge",
+          "lineNumber": 6
+        },
+        {
+          "caller": "cn",
+          "callee": "clsx",
+          "lineNumber": 6
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/test/setup.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 8,
+      "nonEmptyLines": 6,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "vite.config.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 23,
+      "nonEmptyLines": 19,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "vitest.config.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 14,
+      "nonEmptyLines": 13,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "nodes": [
+    {
+      "id": "table:drizzle/0000_thankful_marrow.sql:account",
+      "type": "table",
+      "name": "account",
+      "filePath": "drizzle/0000_thankful_marrow.sql",
+      "lineRange": [1, 15],
+      "summary": "Stores external authentication provider accounts and optional OAuth tokens, linked to a user by user_id.",
+      "tags": ["database", "authentication", "account", "migration"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "table:drizzle/0000_thankful_marrow.sql:session",
+      "type": "table",
+      "name": "session",
+      "filePath": "drizzle/0000_thankful_marrow.sql",
+      "lineRange": [17, 27],
+      "summary": "Stores authenticated sessions with expiry, token, request metadata, and a user foreign key.",
+      "tags": ["database", "authentication", "session", "migration"],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:drizzle/0000_thankful_marrow.sql:todos",
+      "type": "table",
+      "name": "todos",
+      "filePath": "drizzle/0000_thankful_marrow.sql",
+      "lineRange": [29, 33],
+      "summary": "Stores todo items with an auto-incrementing identifier, title, and creation timestamp.",
+      "tags": ["database", "todo", "migration"],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:drizzle/0000_thankful_marrow.sql:user",
+      "type": "table",
+      "name": "user",
+      "filePath": "drizzle/0000_thankful_marrow.sql",
+      "lineRange": [35, 44],
+      "summary": "Stores user identity and profile fields, enforcing unique email addresses and verification state.",
+      "tags": ["database", "user", "identity", "migration"],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:drizzle/0000_thankful_marrow.sql:verification",
+      "type": "table",
+      "name": "verification",
+      "filePath": "drizzle/0000_thankful_marrow.sql",
+      "lineRange": [46, 53],
+      "summary": "Stores expiring verification values keyed by identifier for account verification flows.",
+      "tags": ["database", "authentication", "verification", "migration"],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:drizzle/0001_nostalgic_true_believers.sql:admin_user_audit",
+      "type": "table",
+      "name": "admin_user_audit",
+      "filePath": "drizzle/0001_nostalgic_true_believers.sql",
+      "lineRange": [1, 10],
+      "summary": "Records administrator changes to user accounts, including the actor, target, action, reason, and before/after names.",
+      "tags": ["database", "audit", "administration", "migration"],
+      "complexity": "simple"
+    },
+    {
+      "id": "table:drizzle/0002_damp_sentinel.sql:category",
+      "type": "table",
+      "name": "category",
+      "filePath": "drizzle/0002_damp_sentinel.sql",
+      "lineRange": [1, 9],
+      "summary": "Stores hierarchical product categories with parent references, unique slugs, activation state, and timestamps.",
+      "tags": ["database", "catalog", "hierarchy", "migration"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "table:drizzle/0000_thankful_marrow.sql:account",
+      "target": "table:drizzle/0000_thankful_marrow.sql:user",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "table:drizzle/0000_thankful_marrow.sql:session",
+      "target": "table:drizzle/0000_thankful_marrow.sql:user",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "table:drizzle/0001_nostalgic_true_believers.sql:admin_user_audit",
+      "target": "table:drizzle/0000_thankful_marrow.sql:user",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

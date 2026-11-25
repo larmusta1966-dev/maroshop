@@ -1,0 +1,611 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 11,
+  "filesSkipped": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 11,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 11
+    }
+  },
+  "results": [
+    {
+      "path": ".cta.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 34,
+      "nonEmptyLines": 34,
+      "sections": [
+        {
+          "heading": "bundler",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "projectName",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "mode",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "typescript",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "packageManager",
+          "level": 1,
+          "line": 6
+        },
+        {
+          "heading": "includeExamples",
+          "level": 1,
+          "line": 7
+        },
+        {
+          "heading": "tailwind",
+          "level": 1,
+          "line": 8
+        },
+        {
+          "heading": "projectPreset",
+          "level": 1,
+          "line": 9
+        },
+        {
+          "heading": "routerOnly",
+          "level": 1,
+          "line": 10
+        },
+        {
+          "heading": "addOnOptions",
+          "level": 1,
+          "line": 11
+        },
+        {
+          "heading": "git",
+          "level": 1,
+          "line": 16
+        },
+        {
+          "heading": "install",
+          "level": 1,
+          "line": 17
+        },
+        {
+          "heading": "intent",
+          "level": 1,
+          "line": 18
+        },
+        {
+          "heading": "version",
+          "level": 1,
+          "line": 19
+        },
+        {
+          "heading": "framework",
+          "level": 1,
+          "line": 20
+        },
+        {
+          "heading": "chosenAddOns",
+          "level": 1,
+          "line": 21
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 16
+      }
+    },
+    {
+      "path": ".env.example",
+      "language": "config",
+      "fileCategory": "config",
+      "totalLines": 33,
+      "nonEmptyLines": 25,
+      "definitions": [
+        {
+          "name": "POSTGRES_PASSWORD",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 4,
+          "endLine": 4
+        },
+        {
+          "name": "DATABASE_URL",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 5,
+          "endLine": 5
+        },
+        {
+          "name": "BETTER_AUTH_SECRET",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 9,
+          "endLine": 9
+        },
+        {
+          "name": "BETTER_AUTH_URL",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 10,
+          "endLine": 10
+        },
+        {
+          "name": "BETTER_AUTH_TRUSTED_ORIGINS",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 11,
+          "endLine": 11
+        },
+        {
+          "name": "STORE_ADMIN_USER_ID",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 15,
+          "endLine": 15
+        },
+        {
+          "name": "REDIS_URL",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 19,
+          "endLine": 19
+        },
+        {
+          "name": "MCP_API_TOKEN",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 22,
+          "endLine": 22
+        },
+        {
+          "name": "RESEND_API_KEY",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 26,
+          "endLine": 26
+        },
+        {
+          "name": "RESEND_FROM_EMAIL",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 30,
+          "endLine": 30
+        },
+        {
+          "name": "RESEND_TO_EMAIL",
+          "kind": "variable",
+          "fields": [],
+          "startLine": 33,
+          "endLine": 33
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "definitionCount": 11
+      }
+    },
+    {
+      "path": "README.md",
+      "language": "markdown",
+      "fileCategory": "docs",
+      "totalLines": 315,
+      "nonEmptyLines": 213,
+      "sections": [
+        {
+          "heading": "Getting Started",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "Building For Production",
+          "level": 1,
+          "line": 12
+        },
+        {
+          "heading": "Email (Resend)",
+          "level": 2,
+          "line": 20
+        },
+        {
+          "heading": "Environment variables",
+          "level": 3,
+          "line": 24
+        },
+        {
+          "heading": "Member authentication",
+          "level": 2,
+          "line": 52
+        },
+        {
+          "heading": "Configure the single administrator",
+          "level": 3,
+          "line": 65
+        },
+        {
+          "heading": "Verify the domain (one-time, in the Resend dashboard)",
+          "level": 3,
+          "line": 85
+        },
+        {
+          "heading": "Testing the setup",
+          "level": 3,
+          "line": 101
+        },
+        {
+          "heading": "Tests",
+          "level": 2,
+          "line": 109
+        },
+        {
+          "heading": "Styling",
+          "level": 2,
+          "line": 118
+        },
+        {
+          "heading": "Removing Tailwind CSS",
+          "level": 3,
+          "line": 122
+        },
+        {
+          "heading": "Linting & Formatting",
+          "level": 2,
+          "line": 131
+        },
+        {
+          "heading": "Deploy with Nitro",
+          "level": 2,
+          "line": 143
+        },
+        {
+          "heading": "Shadcn",
+          "level": 2,
+          "line": 157
+        },
+        {
+          "heading": "Routing",
+          "level": 2,
+          "line": 167
+        },
+        {
+          "heading": "Adding A Route",
+          "level": 3,
+          "line": 171
+        },
+        {
+          "heading": "Adding Links",
+          "level": 3,
+          "line": 179
+        },
+        {
+          "heading": "Using A Layout",
+          "level": 3,
+          "line": 197
+        },
+        {
+          "heading": "Server Functions",
+          "level": 2,
+          "line": 236
+        },
+        {
+          "heading": "API Routes",
+          "level": 2,
+          "line": 261
+        },
+        {
+          "heading": "Data Fetching",
+          "level": 2,
+          "line": 278
+        },
+        {
+          "heading": "Learn More",
+          "level": 1,
+          "line": 311
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 22
+      }
+    },
+    {
+      "path": "biome.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 37,
+      "nonEmptyLines": 36,
+      "sections": [
+        {
+          "heading": "$schema",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "vcs",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "files",
+          "level": 1,
+          "line": 8
+        },
+        {
+          "heading": "formatter",
+          "level": 1,
+          "line": 20
+        },
+        {
+          "heading": "assist",
+          "level": 1,
+          "line": 24
+        },
+        {
+          "heading": "linter",
+          "level": 1,
+          "line": 25
+        },
+        {
+          "heading": "javascript",
+          "level": 1,
+          "line": 31
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 7
+      }
+    },
+    {
+      "path": "components.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 21,
+      "nonEmptyLines": 21,
+      "sections": [
+        {
+          "heading": "$schema",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "style",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "rsc",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "tsx",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "tailwind",
+          "level": 1,
+          "line": 6
+        },
+        {
+          "heading": "aliases",
+          "level": 1,
+          "line": 13
+        },
+        {
+          "heading": "iconLibrary",
+          "level": 1,
+          "line": 20
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 7
+      }
+    },
+    {
+      "path": "docker-compose.yml",
+      "language": "yaml",
+      "fileCategory": "infra",
+      "totalLines": 196,
+      "nonEmptyLines": 193,
+      "sections": [
+        {
+          "heading": "services",
+          "level": 1,
+          "line": 1
+        },
+        {
+          "heading": "volumes",
+          "level": 1,
+          "line": 192
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 2
+      }
+    },
+    {
+      "path": "package.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 86,
+      "nonEmptyLines": 86,
+      "sections": [
+        {
+          "heading": "name",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "private",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "type",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "packageManager",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "imports",
+          "level": 1,
+          "line": 6
+        },
+        {
+          "heading": "scripts",
+          "level": 1,
+          "line": 9
+        },
+        {
+          "heading": "dependencies",
+          "level": 1,
+          "line": 26
+        },
+        {
+          "heading": "devDependencies",
+          "level": 1,
+          "line": 63
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 8
+      }
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "language": "yaml",
+      "fileCategory": "config",
+      "totalLines": 2,
+      "nonEmptyLines": 2,
+      "sections": [
+        {
+          "heading": "allowBuilds",
+          "level": 1,
+          "line": 1
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    },
+    {
+      "path": "skills-lock.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 47,
+      "nonEmptyLines": 47,
+      "sections": [
+        {
+          "heading": "version",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "skills",
+          "level": 1,
+          "line": 3
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 2
+      }
+    },
+    {
+      "path": "tsconfig.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 28,
+      "nonEmptyLines": 26,
+      "sections": [
+        {
+          "heading": "include",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "compilerOptions",
+          "level": 1,
+          "line": 3
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 2
+      }
+    },
+    {
+      "path": "tsr.config.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 3,
+      "nonEmptyLines": 3,
+      "sections": [
+        {
+          "heading": "target",
+          "level": 1,
+          "line": 2
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 1
+      }
+    }
+  ]
+}

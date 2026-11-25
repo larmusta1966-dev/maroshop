@@ -1,0 +1,374 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 3,
+  "filesSkipped": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 3,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 3,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "src/lib/auth-rate-limit.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 104,
+      "nonEmptyLines": 87,
+      "functions": [
+        {
+          "name": "validateRule",
+          "startLine": 46,
+          "endLine": 57,
+          "params": [
+            "rule"
+          ]
+        },
+        {
+          "name": "getConnectedRedis",
+          "startLine": 59,
+          "endLine": 76,
+          "params": []
+        },
+        {
+          "name": "consumeRateLimit",
+          "startLine": 78,
+          "endLine": 98,
+          "params": [
+            "key",
+            "rule"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "consumeRateLimit",
+          "line": 78,
+          "isDefault": false
+        },
+        {
+          "name": "redisRateLimitStorage",
+          "line": 100,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "validateRule",
+          "callee": "Number.isFinite",
+          "lineNumber": 48
+        },
+        {
+          "caller": "validateRule",
+          "callee": "Number.isInteger",
+          "lineNumber": 50
+        },
+        {
+          "caller": "getConnectedRedis",
+          "callee": "redisClient.connect().then",
+          "lineNumber": 67
+        },
+        {
+          "caller": "getConnectedRedis",
+          "callee": "redisClient.connect",
+          "lineNumber": 67
+        },
+        {
+          "caller": "consumeRateLimit",
+          "callee": "validateRule",
+          "lineNumber": 82
+        },
+        {
+          "caller": "consumeRateLimit",
+          "callee": "getConnectedRedis",
+          "lineNumber": 83
+        },
+        {
+          "caller": "consumeRateLimit",
+          "callee": "client.eval",
+          "lineNumber": 84
+        },
+        {
+          "caller": "consumeRateLimit",
+          "callee": "String",
+          "lineNumber": 86
+        },
+        {
+          "caller": "consumeRateLimit",
+          "callee": "Date.now",
+          "lineNumber": 86
+        },
+        {
+          "caller": "consumeRateLimit",
+          "callee": "String",
+          "lineNumber": 86
+        },
+        {
+          "caller": "consumeRateLimit",
+          "callee": "String",
+          "lineNumber": 86
+        },
+        {
+          "caller": "consumeRateLimit",
+          "callee": "Array.isArray",
+          "lineNumber": 89
+        },
+        {
+          "caller": "consumeRateLimit",
+          "callee": "result.map",
+          "lineNumber": 93
+        },
+        {
+          "caller": "consume",
+          "callee": "consumeRateLimit",
+          "lineNumber": 102
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/email.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 96,
+      "nonEmptyLines": 83,
+      "functions": [
+        {
+          "name": "getResend",
+          "startLine": 9,
+          "endLine": 16,
+          "params": []
+        },
+        {
+          "name": "formatFrom",
+          "startLine": 19,
+          "endLine": 21,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "sendContactEmail",
+          "startLine": 29,
+          "endLine": 87,
+          "params": [
+            "{ name, email, message }"
+          ]
+        },
+        {
+          "name": "escapeHtml",
+          "startLine": 89,
+          "endLine": 96,
+          "params": [
+            "str"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "sendContactEmail",
+          "line": 29,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "formatFrom",
+          "callee": "value.includes",
+          "lineNumber": 20
+        },
+        {
+          "caller": "sendContactEmail",
+          "callee": "process.env.RESEND_FROM_EMAIL?.trim",
+          "lineNumber": 30
+        },
+        {
+          "caller": "sendContactEmail",
+          "callee": "process.env.RESEND_TO_EMAIL?.trim",
+          "lineNumber": 32
+        },
+        {
+          "caller": "sendContactEmail",
+          "callee": "fromAddress.replace",
+          "lineNumber": 32
+        },
+        {
+          "caller": "sendContactEmail",
+          "callee": "getResend().emails.send",
+          "lineNumber": 34
+        },
+        {
+          "caller": "sendContactEmail",
+          "callee": "getResend",
+          "lineNumber": 34
+        },
+        {
+          "caller": "sendContactEmail",
+          "callee": "formatFrom",
+          "lineNumber": 35
+        },
+        {
+          "caller": "sendContactEmail",
+          "callee": "escapeHtml",
+          "lineNumber": 46
+        },
+        {
+          "caller": "sendContactEmail",
+          "callee": "escapeHtml",
+          "lineNumber": 51
+        },
+        {
+          "caller": "sendContactEmail",
+          "callee": "escapeHtml",
+          "lineNumber": 52
+        },
+        {
+          "caller": "sendContactEmail",
+          "callee": "escapeHtml",
+          "lineNumber": 58
+        },
+        {
+          "caller": "sendContactEmail",
+          "callee": "`\nNouveau message de contact — MarocShop\n\nNom: ${name}\nEmail: ${email}\n\nMessage:\n${message}\n\n---\nCe message a été envoyé depuis le site MarocShop.\n    `.trim",
+          "lineNumber": 67
+        },
+        {
+          "caller": "escapeHtml",
+          "callee": "str\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace(/>/g, '&gt;')\n    .replace(/\"/g, '&quot;')\n    .replace",
+          "lineNumber": 90
+        },
+        {
+          "caller": "escapeHtml",
+          "callee": "str\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace(/>/g, '&gt;')\n    .replace",
+          "lineNumber": 90
+        },
+        {
+          "caller": "escapeHtml",
+          "callee": "str\n    .replace(/&/g, '&amp;')\n    .replace(/</g, '&lt;')\n    .replace",
+          "lineNumber": 90
+        },
+        {
+          "caller": "escapeHtml",
+          "callee": "str\n    .replace(/&/g, '&amp;')\n    .replace",
+          "lineNumber": 90
+        },
+        {
+          "caller": "escapeHtml",
+          "callee": "str\n    .replace",
+          "lineNumber": 90
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/routes/api/contact.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 87,
+      "nonEmptyLines": 76,
+      "functions": [
+        {
+          "name": "getClientAddress",
+          "startLine": 16,
+          "endLine": 22,
+          "params": [
+            "request"
+          ]
+        },
+        {
+          "name": "getRateLimitKey",
+          "startLine": 24,
+          "endLine": 27,
+          "params": [
+            "address"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Route",
+          "line": 29,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "getClientAddress",
+          "callee": "request.headers.get",
+          "lineNumber": 17
+        },
+        {
+          "caller": "getClientAddress",
+          "callee": "request.headers.get",
+          "lineNumber": 18
+        },
+        {
+          "caller": "getClientAddress",
+          "callee": "request.headers.get('x-forwarded-for')?.split(',').at(-1)?.trim",
+          "lineNumber": 19
+        },
+        {
+          "caller": "getClientAddress",
+          "callee": "request.headers.get('x-forwarded-for')?.split(',').at",
+          "lineNumber": 19
+        },
+        {
+          "caller": "getClientAddress",
+          "callee": "request.headers.get('x-forwarded-for')?.split",
+          "lineNumber": 19
+        },
+        {
+          "caller": "getClientAddress",
+          "callee": "request.headers.get",
+          "lineNumber": 19
+        },
+        {
+          "caller": "getClientAddress",
+          "callee": "forwardedAddress?.trim",
+          "lineNumber": 20
+        },
+        {
+          "caller": "getClientAddress",
+          "callee": "isIP",
+          "lineNumber": 21
+        },
+        {
+          "caller": "getRateLimitKey",
+          "callee": "createHash('sha256').update(address).digest",
+          "lineNumber": 25
+        },
+        {
+          "caller": "getRateLimitKey",
+          "callee": "createHash('sha256').update",
+          "lineNumber": 25
+        },
+        {
+          "caller": "getRateLimitKey",
+          "callee": "createHash",
+          "lineNumber": 25
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    }
+  ]
+}

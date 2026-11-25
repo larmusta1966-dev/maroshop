@@ -1,0 +1,2623 @@
+{
+  "fileNodes": [
+    {
+      "id": "file:src/integrations/tanstack-query/devtools.tsx",
+      "type": "file",
+      "name": "devtools.tsx",
+      "filePath": "src/integrations/tanstack-query/devtools.tsx",
+      "summary": "Exports the TanStack Query Devtools panel as a plugin descriptor for the root developer-tools UI.",
+      "tags": [
+        "component",
+        "devtools",
+        "tanstack-query"
+      ]
+    },
+    {
+      "id": "file:src/integrations/tanstack-query/root-provider.tsx",
+      "type": "file",
+      "name": "root-provider.tsx",
+      "filePath": "src/integrations/tanstack-query/root-provider.tsx",
+      "summary": "Creates the QueryClient context for the router and exports the TanStack Query provider placeholder component.",
+      "tags": [
+        "provider",
+        "context",
+        "tanstack-query"
+      ]
+    },
+    {
+      "id": "file:src/lib/auth-client.ts",
+      "type": "file",
+      "name": "auth-client.ts",
+      "filePath": "src/lib/auth-client.ts",
+      "summary": "Configures the browser-side Better Auth client with email OTP support for sign-in flows.",
+      "tags": [
+        "authentication",
+        "client",
+        "email-otp"
+      ]
+    },
+    {
+      "id": "file:src/lib/auth.functions.ts",
+      "type": "file",
+      "name": "auth.functions.ts",
+      "filePath": "src/lib/auth.functions.ts",
+      "summary": "Defines a GET server function that reads the current session and returns the signed-in user context and store-owner status.",
+      "tags": [
+        "authentication",
+        "server-function",
+        "session"
+      ]
+    },
+    {
+      "id": "file:src/routeTree.gen.ts",
+      "type": "file",
+      "name": "routeTree.gen.ts",
+      "filePath": "src/routeTree.gen.ts",
+      "summary": "Generated TanStack Router route tree that assembles the application's file-based routes into the runtime route hierarchy.",
+      "tags": [
+        "routing",
+        "generated",
+        "route-tree"
+      ]
+    },
+    {
+      "id": "file:src/router.tsx",
+      "type": "file",
+      "name": "router.tsx",
+      "filePath": "src/router.tsx",
+      "summary": "Builds the TanStack Router with the generated route tree, query context, scroll restoration, and server-side query integration.",
+      "tags": [
+        "entry-point",
+        "routing",
+        "router"
+      ]
+    },
+    {
+      "id": "file:src/routes/__root.tsx",
+      "type": "file",
+      "name": "__root.tsx",
+      "filePath": "src/routes/__root.tsx",
+      "summary": "Defines the root route metadata and HTML shell, loading global styles and mounting Router and Query developer tools.",
+      "tags": [
+        "root-route",
+        "document-shell",
+        "devtools"
+      ]
+    },
+    {
+      "id": "file:src/routes/account.tsx",
+      "type": "file",
+      "name": "account.tsx",
+      "filePath": "src/routes/account.tsx",
+      "summary": "Implements the authenticated account page, redirects signed-out visitors, displays profile details, and offers sign-out and owner navigation.",
+      "tags": [
+        "route",
+        "account",
+        "authentication"
+      ]
+    },
+    {
+      "id": "file:src/routes/admin.tsx",
+      "type": "file",
+      "name": "admin.tsx",
+      "filePath": "src/routes/admin.tsx",
+      "summary": "Guards the administration route to store owners and renders the shared admin header and nested route outlet.",
+      "tags": [
+        "route",
+        "admin",
+        "authorization"
+      ]
+    },
+    {
+      "id": "file:src/routes/admin.users.tsx",
+      "type": "file",
+      "name": "admin.users.tsx",
+      "filePath": "src/routes/admin.users.tsx",
+      "summary": "Defines the admin-users parent route, validates pagination, query, and status search parameters, and hosts nested user pages.",
+      "tags": [
+        "route",
+        "admin-users",
+        "validation"
+      ]
+    },
+    {
+      "id": "file:src/routes/index.tsx",
+      "type": "file",
+      "name": "index.tsx",
+      "filePath": "src/routes/index.tsx",
+      "summary": "Renders the home page welcome screen and links visitors to the sign-in flow.",
+      "tags": [
+        "route",
+        "home-page",
+        "navigation"
+      ]
+    },
+    {
+      "id": "file:src/routes/mcp.ts",
+      "type": "file",
+      "name": "mcp.ts",
+      "filePath": "src/routes/mcp.ts",
+      "summary": "Provides the authenticated POST endpoint for the Model Context Protocol server and registers the add-todo tool.",
+      "tags": [
+        "api-handler",
+        "mcp",
+        "authentication"
+      ]
+    },
+    {
+      "id": "file:src/routes/sign-in.tsx",
+      "type": "file",
+      "name": "sign-in.tsx",
+      "filePath": "src/routes/sign-in.tsx",
+      "summary": "Implements email one-time-code sign-in, including requesting, verifying, and resending codes with status and error feedback.",
+      "tags": [
+        "route",
+        "authentication",
+        "email-otp"
+      ]
+    },
+    {
+      "id": "file:src/utils/mcp-handler.ts",
+      "type": "file",
+      "name": "mcp-handler.ts",
+      "filePath": "src/utils/mcp-handler.ts",
+      "summary": "Bridges an HTTP JSON-RPC request to an MCP server through paired in-memory transports and returns or times out the response.",
+      "tags": [
+        "utility",
+        "mcp",
+        "http-handler"
+      ]
+    },
+    {
+      "id": "file:src/components/ContactForm.test.tsx",
+      "type": "file",
+      "name": "ContactForm.test.tsx",
+      "filePath": "src/components/ContactForm.test.tsx",
+      "summary": "Tests the contact form submission flow, including successful feedback and the POST request payload sent to the contact API.",
+      "tags": [
+        "test",
+        "contact-form",
+        "form-submission"
+      ]
+    },
+    {
+      "id": "file:src/components/ContactForm.tsx",
+      "type": "file",
+      "name": "ContactForm.tsx",
+      "filePath": "src/components/ContactForm.tsx",
+      "summary": "Implements the client-side contact form with controlled fields, submission state, error feedback, and a honeypot field before posting to the contact API.",
+      "tags": [
+        "component",
+        "contact-form",
+        "form-validation",
+        "api-handler",
+        "tested"
+      ]
+    },
+    {
+      "id": "file:src/components/ui/button.tsx",
+      "type": "file",
+      "name": "button.tsx",
+      "filePath": "src/components/ui/button.tsx",
+      "summary": "Defines the shared button variants and sizes, then renders a button or Radix Slot with consistent styling and forwarded props.",
+      "tags": [
+        "configuration",
+        "component",
+        "design-system"
+      ]
+    },
+    {
+      "id": "file:src/components/ui/input.tsx",
+      "type": "file",
+      "name": "input.tsx",
+      "filePath": "src/components/ui/input.tsx",
+      "summary": "Provides the shared styled input component, combining native input props with the project’s class-name utility.",
+      "tags": [
+        "component",
+        "form-control",
+        "design-system"
+      ]
+    },
+    {
+      "id": "file:src/components/ui/label.tsx",
+      "type": "file",
+      "name": "label.tsx",
+      "filePath": "src/components/ui/label.tsx",
+      "summary": "Provides a shared, styled form label that forwards label props and supports consistent class-name composition.",
+      "tags": [
+        "component",
+        "form-control",
+        "design-system"
+      ]
+    },
+    {
+      "id": "file:src/components/ui/textarea.tsx",
+      "type": "file",
+      "name": "textarea.tsx",
+      "filePath": "src/components/ui/textarea.tsx",
+      "summary": "Provides the shared styled textarea component for multiline form input.",
+      "tags": [
+        "component",
+        "form-control",
+        "design-system"
+      ]
+    },
+    {
+      "id": "file:src/lib/admin-users.functions.ts",
+      "type": "file",
+      "name": "admin-users.functions.ts",
+      "filePath": "src/lib/admin-users.functions.ts",
+      "summary": "Exposes validated TanStack Start server functions for listing, summarizing, retrieving, renaming, and activating or deactivating admin-managed users.",
+      "tags": [
+        "service",
+        "admin-users",
+        "server-functions",
+        "validation"
+      ]
+    },
+    {
+      "id": "file:src/routes/admin.index.tsx",
+      "type": "file",
+      "name": "admin.index.tsx",
+      "filePath": "src/routes/admin.index.tsx",
+      "summary": "Defines the admin dashboard route and presents active and deactivated member totals with links to category and member management.",
+      "tags": [
+        "route",
+        "admin-dashboard",
+        "component"
+      ]
+    },
+    {
+      "id": "file:src/routes/admin.users.$userId.tsx",
+      "type": "file",
+      "name": "admin.users.$userId.tsx",
+      "filePath": "src/routes/admin.users.$userId.tsx",
+      "summary": "Implements the admin user detail route, including profile updates, activation controls, and a chronological audit-event view.",
+      "tags": [
+        "route",
+        "admin-users",
+        "audit-log",
+        "component"
+      ]
+    },
+    {
+      "id": "file:src/routes/admin.users.index.tsx",
+      "type": "file",
+      "name": "admin.users.index.tsx",
+      "filePath": "src/routes/admin.users.index.tsx",
+      "summary": "Defines the admin user list route with search, status filtering, pagination, member summaries, and links to individual profiles.",
+      "tags": [
+        "route",
+        "admin-users",
+        "search",
+        "pagination"
+      ]
+    },
+    {
+      "id": "file:src/routes/contact.tsx",
+      "type": "file",
+      "name": "contact.tsx",
+      "filePath": "src/routes/contact.tsx",
+      "summary": "Defines the contact page route and places the contact form within the page’s introductory content.",
+      "tags": [
+        "route",
+        "contact-page",
+        "component"
+      ]
+    },
+    {
+      "id": "file:src/db/index.ts",
+      "type": "file",
+      "name": "index.ts",
+      "filePath": "src/db/index.ts",
+      "summary": "Creates the shared Drizzle database client from DATABASE_URL and supplies the PostgreSQL schema to the ORM.",
+      "tags": [
+        "database",
+        "entry-point",
+        "drizzle"
+      ]
+    },
+    {
+      "id": "file:src/db/schema.ts",
+      "type": "file",
+      "name": "schema.ts",
+      "filePath": "src/db/schema.ts",
+      "summary": "Defines the Better Auth tables, todo and category data, and audit records using Drizzle PostgreSQL table declarations.",
+      "tags": [
+        "data-model",
+        "database",
+        "schema-definition",
+        "drizzle"
+      ]
+    },
+    {
+      "id": "file:src/lib/admin-user-email.ts",
+      "type": "file",
+      "name": "admin-user-email.ts",
+      "filePath": "src/lib/admin-user-email.ts",
+      "summary": "Builds and sends French member status notifications through Resend, escaping the recipient name before embedding it in HTML.",
+      "tags": [
+        "email",
+        "service",
+        "security",
+        "admin"
+      ]
+    },
+    {
+      "id": "file:src/lib/admin-users.server.test.ts",
+      "type": "file",
+      "name": "admin-users.server.test.ts",
+      "filePath": "src/lib/admin-users.server.test.ts",
+      "summary": "Tests administrative member changes and member sign-in access with mocked database transactions and email delivery.",
+      "tags": [
+        "test",
+        "admin",
+        "authentication",
+        "database"
+      ]
+    },
+    {
+      "id": "file:src/lib/admin-users.server.ts",
+      "type": "file",
+      "name": "admin-users.server.ts",
+      "filePath": "src/lib/admin-users.server.ts",
+      "summary": "Implements admin member search, detail retrieval, name changes, and activation controls with transactional audit logging.",
+      "tags": [
+        "admin",
+        "service",
+        "database",
+        "authorization",
+        "tested"
+      ]
+    },
+    {
+      "id": "file:src/lib/auth-email.ts",
+      "type": "file",
+      "name": "auth-email.ts",
+      "filePath": "src/lib/auth-email.ts",
+      "summary": "Sends localized one-time-password emails for sign-in and account verification through Resend, with escaped HTML output.",
+      "tags": [
+        "authentication",
+        "email",
+        "service",
+        "security"
+      ]
+    },
+    {
+      "id": "file:src/lib/auth.ts",
+      "type": "file",
+      "name": "auth.ts",
+      "filePath": "src/lib/auth.ts",
+      "summary": "Configures Better Auth with the Drizzle PostgreSQL adapter, email OTP, trusted origins, rate limiting, and active-member sign-in checks.",
+      "tags": [
+        "authentication",
+        "configuration",
+        "security",
+        "service"
+      ]
+    },
+    {
+      "id": "file:src/lib/member-access.server.ts",
+      "type": "file",
+      "name": "member-access.server.ts",
+      "filePath": "src/lib/member-access.server.ts",
+      "summary": "Checks whether a member account is active and rejects sign-in for deactivated accounts using a generic invalid-credentials response.",
+      "tags": [
+        "authentication",
+        "authorization",
+        "validation",
+        "service"
+      ]
+    },
+    {
+      "id": "file:src/mcp-todos.ts",
+      "type": "file",
+      "name": "mcp-todos.ts",
+      "filePath": "src/mcp-todos.ts",
+      "summary": "Provides typed database operations for listing and creating todo records, used by the MCP todo integration.",
+      "tags": [
+        "database",
+        "mcp",
+        "service",
+        "data-model"
+      ]
+    },
+    {
+      "id": "file:src/routes/api/auth/$.ts",
+      "type": "file",
+      "name": "$.ts",
+      "filePath": "src/routes/api/auth/$.ts",
+      "summary": "Defines the catch-all authentication API route and forwards GET and POST requests to Better Auth's handler.",
+      "tags": [
+        "api-handler",
+        "authentication",
+        "routing",
+        "endpoint"
+      ]
+    },
+    {
+      "id": "file:src/lib/admin-categories.functions.ts",
+      "type": "file",
+      "name": "admin-categories.functions.ts",
+      "filePath": "src/lib/admin-categories.functions.ts",
+      "summary": "Defines authenticated TanStack server functions for listing, creating, updating, and deleting product categories. Each handler validates input and requires store-owner authorization before calling the category service.",
+      "tags": [
+        "api-handler",
+        "authorization",
+        "validation",
+        "category-management"
+      ]
+    },
+    {
+      "id": "file:src/lib/admin-categories.server.test.ts",
+      "type": "file",
+      "name": "admin-categories.server.test.ts",
+      "filePath": "src/lib/admin-categories.server.test.ts",
+      "summary": "Unit tests for category listing, slug generation, updates, and deletion behavior using mocked Drizzle queries. The cases cover accent-safe slugs, parent-child rules, and filtering.",
+      "tags": [
+        "test",
+        "database",
+        "category-management",
+        "business-logic"
+      ]
+    },
+    {
+      "id": "file:src/lib/admin-categories.server.ts",
+      "type": "file",
+      "name": "admin-categories.server.ts",
+      "filePath": "src/lib/admin-categories.server.ts",
+      "summary": "Implements category persistence and business rules, including French-aware slug generation, hierarchical listing, uniqueness, updates, and guarded deletion.",
+      "tags": [
+        "service",
+        "database",
+        "category-management",
+        "business-logic",
+        "tested"
+      ]
+    },
+    {
+      "id": "file:src/lib/auth.server.test.ts",
+      "type": "file",
+      "name": "auth.server.test.ts",
+      "filePath": "src/lib/auth.server.test.ts",
+      "summary": "Tests store-owner authorization through mocked sessions and membership checks, covering allowed owners and 401/403 rejection paths.",
+      "tags": [
+        "test",
+        "authentication",
+        "authorization",
+        "server-side"
+      ]
+    },
+    {
+      "id": "file:src/lib/auth.server.ts",
+      "type": "file",
+      "name": "auth.server.ts",
+      "filePath": "src/lib/auth.server.ts",
+      "summary": "Provides server-side session, active-member, and store-owner checks from request headers. It converts failed authentication or authorization into HTTP responses.",
+      "tags": [
+        "authentication",
+        "authorization",
+        "middleware",
+        "server-side",
+        "tested"
+      ]
+    },
+    {
+      "id": "file:src/routes/admin.categories.tsx",
+      "type": "file",
+      "name": "admin.categories.tsx",
+      "filePath": "src/routes/admin.categories.tsx",
+      "summary": "Renders the store-owner category management route with search and status filters, nested category listings, create/edit forms, activation controls, and deletion confirmation.",
+      "tags": [
+        "route",
+        "react-component",
+        "category-management",
+        "admin-ui"
+      ]
+    },
+    {
+      "id": "file:src/lib/auth-rate-limit.ts",
+      "type": "file",
+      "name": "auth-rate-limit.ts",
+      "filePath": "src/lib/auth-rate-limit.ts",
+      "summary": "Implements Better Auth rate limiting with validated rules and a Redis-backed fixed-window counter. It lazily connects to Redis and returns retry timing when a key exceeds its limit.",
+      "tags": [
+        "security",
+        "rate-limiting",
+        "redis",
+        "service"
+      ]
+    },
+    {
+      "id": "file:src/lib/email.ts",
+      "type": "file",
+      "name": "email.ts",
+      "filePath": "src/lib/email.ts",
+      "summary": "Sends contact form messages through Resend using configured sender and recipient addresses. It escapes submitted content before composing the HTML email and includes a plain-text alternative.",
+      "tags": [
+        "email",
+        "service",
+        "validation",
+        "api-handler"
+      ]
+    },
+    {
+      "id": "file:src/routes/api/contact.ts",
+      "type": "file",
+      "name": "contact.ts",
+      "filePath": "src/routes/api/contact.ts",
+      "summary": "Defines the POST handler for contact form submissions, validating payloads, applying hashed-IP rate limits, and returning appropriate error responses. Valid submissions are forwarded to the email service, while the honeypot field silently accepts bots.",
+      "tags": [
+        "api-handler",
+        "validation",
+        "rate-limiting",
+        "security"
+      ]
+    },
+    {
+      "id": "config:.cta.json",
+      "type": "config",
+      "name": ".cta.json",
+      "filePath": ".cta.json",
+      "summary": "Records the TanStack Start project generator choices used to scaffold MarocShop, including framework, TypeScript, styling, package manager, and selected add-ons.",
+      "tags": [
+        "configuration",
+        "project-scaffold",
+        "tanstack-start"
+      ]
+    },
+    {
+      "id": "config:.env.example",
+      "type": "config",
+      "name": ".env.example",
+      "filePath": ".env.example",
+      "summary": "Template for local and production environment settings covering Postgres, Better Auth, Redis, the MCP endpoint, and Resend contact email delivery.",
+      "tags": [
+        "configuration",
+        "environment-variables",
+        "security"
+      ]
+    },
+    {
+      "id": "document:README.md",
+      "type": "document",
+      "name": "README.md",
+      "filePath": "README.md",
+      "summary": "Project guide covering setup, authentication and administrator configuration, contact email, tests, styling, deployment with Nitro, routing, server functions, and data fetching.",
+      "tags": [
+        "documentation",
+        "entry-point",
+        "getting-started"
+      ]
+    },
+    {
+      "id": "config:biome.json",
+      "type": "config",
+      "name": "biome.json",
+      "filePath": "biome.json",
+      "summary": "Configures Biome's source-file scope, tab indentation, double-quoted JavaScript strings, formatting, import organization, and recommended lint rules.",
+      "tags": [
+        "configuration",
+        "linting",
+        "formatting"
+      ]
+    },
+    {
+      "id": "config:components.json",
+      "type": "config",
+      "name": "components.json",
+      "filePath": "components.json",
+      "summary": "Sets up shadcn component generation with the New York style, Tailwind CSS variables, Lucide icons, and aliases into the project's component and library directories.",
+      "tags": [
+        "configuration",
+        "ui-components",
+        "tailwind"
+      ]
+    },
+    {
+      "id": "service:docker-compose.yml",
+      "type": "service",
+      "name": "docker-compose.yml",
+      "filePath": "docker-compose.yml",
+      "summary": "Defines local Postgres, Redis, and RustFS services with health checks, persistent Postgres and object-storage volumes, authentication settings, and resource limits.",
+      "tags": [
+        "infrastructure",
+        "orchestration",
+        "database",
+        "cache",
+        "object-storage"
+      ]
+    },
+    {
+      "id": "config:package.json",
+      "type": "config",
+      "name": "package.json",
+      "filePath": "package.json",
+      "summary": "Declares the maroshop package, Bun package-manager metadata, application and database scripts, and the TanStack Start, React, Vite, Drizzle, Better Auth, Redis, and Resend dependencies.",
+      "tags": [
+        "configuration",
+        "package-manifest",
+        "dependencies",
+        "build-system"
+      ]
+    },
+    {
+      "id": "config:pnpm-workspace.yaml",
+      "type": "config",
+      "name": "pnpm-workspace.yaml",
+      "filePath": "pnpm-workspace.yaml",
+      "summary": "Sets the workspace-level allowBuilds policy for esbuild, requiring an explicit true or false choice.",
+      "tags": [
+        "configuration",
+        "package-manager",
+        "workspace"
+      ]
+    },
+    {
+      "id": "config:skills-lock.json",
+      "type": "config",
+      "name": "skills-lock.json",
+      "filePath": "skills-lock.json",
+      "summary": "Pins six Better Auth guidance skills to a source commit and records each skill path and content hash for reproducible local skill setup.",
+      "tags": [
+        "configuration",
+        "dependency-lock",
+        "developer-tools"
+      ]
+    },
+    {
+      "id": "config:tsconfig.json",
+      "type": "config",
+      "name": "tsconfig.json",
+      "filePath": "tsconfig.json",
+      "summary": "Configures strict TypeScript checking for TS and TSX files with ES2022, bundler module resolution, React JSX, Vite types, and project path aliases.",
+      "tags": [
+        "configuration",
+        "typescript",
+        "type-checking",
+        "build-system"
+      ]
+    },
+    {
+      "id": "config:tsr.config.json",
+      "type": "config",
+      "name": "tsr.config.json",
+      "filePath": "tsr.config.json",
+      "summary": "Selects React as the target for TanStack Router's route-generation tooling.",
+      "tags": [
+        "configuration",
+        "routing",
+        "code-generation"
+      ]
+    },
+    {
+      "id": "config:.ua/intermediate/batch-1.json",
+      "type": "config",
+      "name": "batch-1.json",
+      "filePath": ".ua/intermediate/batch-1.json",
+      "summary": "Intermediate graph fragment containing analyzed node and edge records from an earlier Understand run.",
+      "tags": [
+        "configuration",
+        "knowledge-graph",
+        "intermediate-data"
+      ]
+    },
+    {
+      "id": "config:.ua/intermediate/batch-2.json",
+      "type": "config",
+      "name": "batch-2.json",
+      "filePath": ".ua/intermediate/batch-2.json",
+      "summary": "Intermediate graph fragment containing analyzed node and edge records from an earlier Understand run.",
+      "tags": [
+        "configuration",
+        "knowledge-graph",
+        "intermediate-data"
+      ]
+    },
+    {
+      "id": "config:.ua/intermediate/batch-3.json",
+      "type": "config",
+      "name": "batch-3.json",
+      "filePath": ".ua/intermediate/batch-3.json",
+      "summary": "Intermediate graph fragment containing analyzed node and edge records from an earlier Understand run.",
+      "tags": [
+        "configuration",
+        "knowledge-graph",
+        "intermediate-data"
+      ]
+    },
+    {
+      "id": "config:.ua/intermediate/batch-4.json",
+      "type": "config",
+      "name": "batch-4.json",
+      "filePath": ".ua/intermediate/batch-4.json",
+      "summary": "Intermediate graph fragment containing analyzed node and edge records from an earlier Understand run.",
+      "tags": [
+        "configuration",
+        "knowledge-graph",
+        "intermediate-data"
+      ]
+    },
+    {
+      "id": "config:.ua/intermediate/batch-5.json",
+      "type": "config",
+      "name": "batch-5.json",
+      "filePath": ".ua/intermediate/batch-5.json",
+      "summary": "Intermediate graph fragment containing analyzed node and edge records from an earlier Understand run.",
+      "tags": [
+        "configuration",
+        "knowledge-graph",
+        "intermediate-data"
+      ]
+    },
+    {
+      "id": "config:.ua/intermediate/batches.json",
+      "type": "config",
+      "name": "batches.json",
+      "filePath": ".ua/intermediate/batches.json",
+      "summary": "Understand analysis plan mapping the scanned repository files into semantic analyzer batches.",
+      "tags": [
+        "configuration",
+        "analysis-plan",
+        "batch-metadata"
+      ]
+    },
+    {
+      "id": "config:.ua/intermediate/scan-result.json",
+      "type": "config",
+      "name": "scan-result.json",
+      "filePath": ".ua/intermediate/scan-result.json",
+      "summary": "Understand scan inventory recording project files, language and category metadata, and resolved internal imports.",
+      "tags": [
+        "configuration",
+        "file-inventory",
+        "analysis-data"
+      ]
+    },
+    {
+      "id": "config:.ua/tmp/ua-file-analyzer-input-1.json",
+      "type": "config",
+      "name": "ua-file-analyzer-input-1.json",
+      "filePath": ".ua/tmp/ua-file-analyzer-input-1.json",
+      "summary": "Stores the file list and resolved internal imports supplied to an earlier file analysis batch.",
+      "tags": [
+        "analysis-artifact",
+        "batch-input",
+        "configuration"
+      ]
+    },
+    {
+      "id": "config:.ua/tmp/ua-file-analyzer-input-2.json",
+      "type": "config",
+      "name": "ua-file-analyzer-input-2.json",
+      "filePath": ".ua/tmp/ua-file-analyzer-input-2.json",
+      "summary": "Stores the file list and resolved internal imports supplied to an earlier file analysis batch.",
+      "tags": [
+        "analysis-artifact",
+        "batch-input",
+        "configuration"
+      ]
+    },
+    {
+      "id": "config:.ua/tmp/ua-file-analyzer-input-3.json",
+      "type": "config",
+      "name": "ua-file-analyzer-input-3.json",
+      "filePath": ".ua/tmp/ua-file-analyzer-input-3.json",
+      "summary": "Stores the file list and resolved internal imports supplied to an earlier file analysis batch.",
+      "tags": [
+        "analysis-artifact",
+        "batch-input",
+        "configuration"
+      ]
+    },
+    {
+      "id": "config:.ua/tmp/ua-file-analyzer-input-4.json",
+      "type": "config",
+      "name": "ua-file-analyzer-input-4.json",
+      "filePath": ".ua/tmp/ua-file-analyzer-input-4.json",
+      "summary": "Stores the file list and resolved internal imports supplied to an earlier file analysis batch.",
+      "tags": [
+        "analysis-artifact",
+        "batch-input",
+        "configuration"
+      ]
+    },
+    {
+      "id": "config:.ua/tmp/ua-file-analyzer-input-5.json",
+      "type": "config",
+      "name": "ua-file-analyzer-input-5.json",
+      "filePath": ".ua/tmp/ua-file-analyzer-input-5.json",
+      "summary": "Stores the file list and resolved internal imports supplied to an earlier file analysis batch.",
+      "tags": [
+        "analysis-artifact",
+        "batch-input",
+        "configuration"
+      ]
+    },
+    {
+      "id": "config:.ua/tmp/ua-file-analyzer-input-6.json",
+      "type": "config",
+      "name": "ua-file-analyzer-input-6.json",
+      "filePath": ".ua/tmp/ua-file-analyzer-input-6.json",
+      "summary": "Stores the file list and resolved internal imports supplied to an earlier file analysis batch.",
+      "tags": [
+        "analysis-artifact",
+        "batch-input",
+        "configuration"
+      ]
+    },
+    {
+      "id": "config:.ua/tmp/ua-file-analyzer-input-7.json",
+      "type": "config",
+      "name": "ua-file-analyzer-input-7.json",
+      "filePath": ".ua/tmp/ua-file-analyzer-input-7.json",
+      "summary": "Stores the file list and resolved internal imports supplied to an earlier file analysis batch.",
+      "tags": [
+        "analysis-artifact",
+        "batch-input",
+        "configuration"
+      ]
+    },
+    {
+      "id": "config:.ua/tmp/ua-file-extract-results-1.json",
+      "type": "config",
+      "name": "ua-file-extract-results-1.json",
+      "filePath": ".ua/tmp/ua-file-extract-results-1.json",
+      "summary": "Stores structural extraction results from an earlier analysis batch, including file metrics and parsed sections.",
+      "tags": [
+        "analysis-artifact",
+        "extraction-results",
+        "intermediate-data"
+      ]
+    },
+    {
+      "id": "config:.ua/tmp/ua-file-extract-results-2.json",
+      "type": "config",
+      "name": "ua-file-extract-results-2.json",
+      "filePath": ".ua/tmp/ua-file-extract-results-2.json",
+      "summary": "Stores structural extraction results from an earlier analysis batch, including file metrics and parsed sections.",
+      "tags": [
+        "analysis-artifact",
+        "extraction-results",
+        "intermediate-data"
+      ]
+    },
+    {
+      "id": "config:.ua/tmp/ua-file-extract-results-3.json",
+      "type": "config",
+      "name": "ua-file-extract-results-3.json",
+      "filePath": ".ua/tmp/ua-file-extract-results-3.json",
+      "summary": "Stores structural extraction results from an earlier analysis batch, including file metrics and parsed sections.",
+      "tags": [
+        "analysis-artifact",
+        "extraction-results",
+        "intermediate-data"
+      ]
+    },
+    {
+      "id": "config:.ua/tmp/ua-file-extract-results-4.json",
+      "type": "config",
+      "name": "ua-file-extract-results-4.json",
+      "filePath": ".ua/tmp/ua-file-extract-results-4.json",
+      "summary": "Stores structural extraction results from an earlier analysis batch, including file metrics and parsed sections.",
+      "tags": [
+        "analysis-artifact",
+        "extraction-results",
+        "intermediate-data"
+      ]
+    },
+    {
+      "id": "config:.ua/tmp/ua-file-extract-results-5.json",
+      "type": "config",
+      "name": "ua-file-extract-results-5.json",
+      "filePath": ".ua/tmp/ua-file-extract-results-5.json",
+      "summary": "Stores structural extraction results from an earlier analysis batch, including file metrics and parsed sections.",
+      "tags": [
+        "analysis-artifact",
+        "extraction-results",
+        "intermediate-data"
+      ]
+    },
+    {
+      "id": "config:.ua/tmp/ua-file-extract-results-6.json",
+      "type": "config",
+      "name": "ua-file-extract-results-6.json",
+      "filePath": ".ua/tmp/ua-file-extract-results-6.json",
+      "summary": "Stores structural extraction results from an earlier analysis batch, including file metrics and parsed sections.",
+      "tags": [
+        "analysis-artifact",
+        "extraction-results",
+        "intermediate-data"
+      ]
+    },
+    {
+      "id": "config:.ua/tmp/ua-file-extract-results-7.json",
+      "type": "config",
+      "name": "ua-file-extract-results-7.json",
+      "filePath": ".ua/tmp/ua-file-extract-results-7.json",
+      "summary": "Stores structural extraction results from an earlier analysis batch, including file metrics and parsed sections.",
+      "tags": [
+        "analysis-artifact",
+        "extraction-results",
+        "intermediate-data"
+      ]
+    },
+    {
+      "id": "config:.ua/tmp/ua-import-map-input.json",
+      "type": "config",
+      "name": "ua-import-map-input.json",
+      "filePath": ".ua/tmp/ua-import-map-input.json",
+      "summary": "Provides the project file inventory used as input to the deterministic import-map extractor.",
+      "tags": [
+        "analysis-artifact",
+        "import-resolution",
+        "configuration"
+      ]
+    },
+    {
+      "id": "config:.ua/tmp/ua-import-map-output.json",
+      "type": "config",
+      "name": "ua-import-map-output.json",
+      "filePath": ".ua/tmp/ua-import-map-output.json",
+      "summary": "Stores resolved project-internal import relationships produced by the import-map extractor.",
+      "tags": [
+        "analysis-artifact",
+        "import-resolution",
+        "intermediate-data"
+      ]
+    },
+    {
+      "id": "config:.ua/tmp/ua-scan-files.json",
+      "type": "config",
+      "name": "ua-scan-files.json",
+      "filePath": ".ua/tmp/ua-scan-files.json",
+      "summary": "Stores the deterministic project scan inventory, including file paths, languages, and categories.",
+      "tags": [
+        "analysis-artifact",
+        "project-inventory",
+        "intermediate-data"
+      ]
+    },
+    {
+      "id": "table:drizzle/0000_thankful_marrow.sql:account",
+      "type": "table",
+      "name": "account",
+      "filePath": "drizzle/0000_thankful_marrow.sql",
+      "summary": "Stores external authentication provider accounts and optional OAuth tokens, linked to a user by user_id.",
+      "tags": [
+        "database",
+        "authentication",
+        "account",
+        "migration"
+      ]
+    },
+    {
+      "id": "table:drizzle/0000_thankful_marrow.sql:session",
+      "type": "table",
+      "name": "session",
+      "filePath": "drizzle/0000_thankful_marrow.sql",
+      "summary": "Stores authenticated sessions with expiry, token, request metadata, and a user foreign key.",
+      "tags": [
+        "database",
+        "authentication",
+        "session",
+        "migration"
+      ]
+    },
+    {
+      "id": "table:drizzle/0000_thankful_marrow.sql:todos",
+      "type": "table",
+      "name": "todos",
+      "filePath": "drizzle/0000_thankful_marrow.sql",
+      "summary": "Stores todo items with an auto-incrementing identifier, title, and creation timestamp.",
+      "tags": [
+        "database",
+        "todo",
+        "migration"
+      ]
+    },
+    {
+      "id": "table:drizzle/0000_thankful_marrow.sql:user",
+      "type": "table",
+      "name": "user",
+      "filePath": "drizzle/0000_thankful_marrow.sql",
+      "summary": "Stores user identity and profile fields, enforcing unique email addresses and verification state.",
+      "tags": [
+        "database",
+        "user",
+        "identity",
+        "migration"
+      ]
+    },
+    {
+      "id": "table:drizzle/0000_thankful_marrow.sql:verification",
+      "type": "table",
+      "name": "verification",
+      "filePath": "drizzle/0000_thankful_marrow.sql",
+      "summary": "Stores expiring verification values keyed by identifier for account verification flows.",
+      "tags": [
+        "database",
+        "authentication",
+        "verification",
+        "migration"
+      ]
+    },
+    {
+      "id": "table:drizzle/0001_nostalgic_true_believers.sql:admin_user_audit",
+      "type": "table",
+      "name": "admin_user_audit",
+      "filePath": "drizzle/0001_nostalgic_true_believers.sql",
+      "summary": "Records administrator changes to user accounts, including the actor, target, action, reason, and before/after names.",
+      "tags": [
+        "database",
+        "audit",
+        "administration",
+        "migration"
+      ]
+    },
+    {
+      "id": "table:drizzle/0002_damp_sentinel.sql:category",
+      "type": "table",
+      "name": "category",
+      "filePath": "drizzle/0002_damp_sentinel.sql",
+      "summary": "Stores hierarchical product categories with parent references, unique slugs, activation state, and timestamps.",
+      "tags": [
+        "database",
+        "catalog",
+        "hierarchy",
+        "migration"
+      ]
+    },
+    {
+      "id": "config:drizzle/meta/0000_snapshot.json",
+      "type": "config",
+      "name": "0000_snapshot.json",
+      "filePath": "drizzle/meta/0000_snapshot.json",
+      "summary": "Drizzle Kit's initial PostgreSQL schema snapshot, recording the account, session, todos, user, and verification tables as the baseline for migration history.",
+      "tags": [
+        "configuration",
+        "database",
+        "schema-history",
+        "migration",
+        "drizzle"
+      ]
+    },
+    {
+      "id": "config:drizzle/meta/0001_snapshot.json",
+      "type": "config",
+      "name": "0001_snapshot.json",
+      "filePath": "drizzle/meta/0001_snapshot.json",
+      "summary": "Drizzle Kit schema snapshot after the next migration, preserving the base PostgreSQL tables and adding the admin_user_audit table.",
+      "tags": [
+        "configuration",
+        "database",
+        "schema-history",
+        "migration",
+        "drizzle"
+      ]
+    },
+    {
+      "id": "config:drizzle/meta/0002_snapshot.json",
+      "type": "config",
+      "name": "0002_snapshot.json",
+      "filePath": "drizzle/meta/0002_snapshot.json",
+      "summary": "Latest Drizzle Kit schema snapshot in this sequence, retaining prior tables and adding the category table to the PostgreSQL schema state.",
+      "tags": [
+        "configuration",
+        "database",
+        "schema-history",
+        "migration",
+        "drizzle"
+      ]
+    },
+    {
+      "id": "config:drizzle/meta/_journal.json",
+      "type": "config",
+      "name": "_journal.json",
+      "filePath": "drizzle/meta/_journal.json",
+      "summary": "Drizzle Kit migration journal listing the ordered PostgreSQL migration tags and their sequence metadata.",
+      "tags": [
+        "configuration",
+        "database",
+        "migration",
+        "drizzle",
+        "build-system"
+      ]
+    },
+    {
+      "id": "document:.agents/skills/better-auth-best-practices/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": ".agents/skills/better-auth-best-practices/SKILL.md",
+      "summary": "Better Auth integration guidance covering version-aware documentation lookup, installation, server/client configuration, database adapters, sessions, plugins, and environment variables.",
+      "tags": [
+        "documentation",
+        "better-auth",
+        "authentication",
+        "integration-guide"
+      ]
+    },
+    {
+      "id": "document:.agents/skills/better-auth-security-best-practices/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": ".agents/skills/better-auth-security-best-practices/SKILL.md",
+      "summary": "Security guidance for Better Auth covering secret management, rate limiting, CSRF and trusted origins, session cookies, OAuth token protection, IP tracking, and audit logging.",
+      "tags": [
+        "documentation",
+        "better-auth",
+        "authentication",
+        "security"
+      ]
+    },
+    {
+      "id": "document:.agents/skills/create-auth/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": ".agents/skills/create-auth/SKILL.md",
+      "summary": "A staged implementation guide for adding Better Auth to JavaScript and TypeScript apps, from framework and database discovery through route handlers and authentication UI.",
+      "tags": [
+        "documentation",
+        "better-auth",
+        "authentication",
+        "implementation-guide"
+      ]
+    },
+    {
+      "id": "document:.agents/skills/email-and-password-best-practices/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": ".agents/skills/email-and-password-best-practices/SKILL.md",
+      "summary": "Guidance for email/password authentication, including verification and reset flows, password policy, and secure hashing configuration.",
+      "tags": [
+        "documentation",
+        "better-auth",
+        "authentication",
+        "email-password"
+      ]
+    },
+    {
+      "id": "document:.agents/skills/organization-best-practices/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": ".agents/skills/organization-best-practices/SKILL.md",
+      "summary": "Guidance for Better Auth organization features, including multi-tenant setup, memberships, invitations, teams, roles, and permission configuration.",
+      "tags": [
+        "documentation",
+        "better-auth",
+        "authentication",
+        "authorization"
+      ]
+    },
+    {
+      "id": "document:.agents/skills/two-factor-authentication-best-practices/SKILL.md",
+      "type": "document",
+      "name": "SKILL.md",
+      "filePath": ".agents/skills/two-factor-authentication-best-practices/SKILL.md",
+      "summary": "Guidance for implementing Better Auth multi-factor authentication with TOTP, email or SMS codes, backup codes, trusted devices, and sign-in flows.",
+      "tags": [
+        "documentation",
+        "better-auth",
+        "authentication",
+        "multi-factor-auth"
+      ]
+    },
+    {
+      "id": "file:.cursorrules",
+      "type": "file",
+      "name": ".cursorrules",
+      "filePath": ".cursorrules",
+      "summary": "Project-specific UI component guidance directing contributors to install shadcn components through the CLI.",
+      "tags": [
+        "project-guidance",
+        "shadcn",
+        "component-library"
+      ]
+    },
+    {
+      "id": "file:.ua/tmp/build-batch-1.cjs",
+      "type": "file",
+      "name": "build-batch-1.cjs",
+      "filePath": ".ua/tmp/build-batch-1.cjs",
+      "summary": "A generated batch-processing helper that maps extracted structures into graph node and edge records.",
+      "tags": [
+        "generated-artifact",
+        "graph-analysis",
+        "build-script"
+      ]
+    },
+    {
+      "id": "file:drizzle.config.ts",
+      "type": "file",
+      "name": "drizzle.config.ts",
+      "filePath": "drizzle.config.ts",
+      "summary": "Configures Drizzle Kit to load local environment variables, use the TypeScript database schema, and generate PostgreSQL migrations in the drizzle directory.",
+      "tags": [
+        "database",
+        "drizzle",
+        "configuration",
+        "postgresql"
+      ]
+    },
+    {
+      "id": "file:scripts/test-email.ts",
+      "type": "file",
+      "name": "test-email.ts",
+      "filePath": "scripts/test-email.ts",
+      "summary": "A manual Resend smoke-test script that loads local environment settings and sends a sample MarocShop contact email.",
+      "tags": [
+        "script",
+        "email",
+        "resend",
+        "smoke-test"
+      ]
+    },
+    {
+      "id": "file:src/components/ui/select.tsx",
+      "type": "file",
+      "name": "select.tsx",
+      "filePath": "src/components/ui/select.tsx",
+      "summary": "Exports typed wrappers for Radix Select primitives, applying shared styling, accessibility behavior, and scroll controls for application forms.",
+      "tags": [
+        "component",
+        "select",
+        "radix-ui",
+        "form-control"
+      ]
+    },
+    {
+      "id": "file:src/components/ui/slider.tsx",
+      "type": "file",
+      "name": "slider.tsx",
+      "filePath": "src/components/ui/slider.tsx",
+      "summary": "Provides a styled Radix Slider wrapper with shared focus, disabled, track, and thumb presentation.",
+      "tags": [
+        "component",
+        "slider",
+        "radix-ui",
+        "form-control"
+      ]
+    },
+    {
+      "id": "file:src/components/ui/switch.tsx",
+      "type": "file",
+      "name": "switch.tsx",
+      "filePath": "src/components/ui/switch.tsx",
+      "summary": "Provides a styled Radix Switch wrapper with checked-state visuals and accessible focus behavior.",
+      "tags": [
+        "component",
+        "switch",
+        "radix-ui",
+        "form-control"
+      ]
+    },
+    {
+      "id": "file:src/db-collections/index.ts",
+      "type": "file",
+      "name": "index.ts",
+      "filePath": "src/db-collections/index.ts",
+      "summary": "Defines the local TanStack DB messages collection and its Zod schema, keyed by numeric message ID.",
+      "tags": [
+        "database",
+        "collection",
+        "schema",
+        "tanstack-db"
+      ]
+    },
+    {
+      "id": "file:src/lib/utils.ts",
+      "type": "file",
+      "name": "utils.ts",
+      "filePath": "src/lib/utils.ts",
+      "summary": "Combines clsx class values with tailwind-merge so conditional utility classes are normalized without conflicting styles.",
+      "tags": [
+        "utility",
+        "styling",
+        "tailwind",
+        "class-names"
+      ]
+    },
+    {
+      "id": "file:src/test/setup.ts",
+      "type": "file",
+      "name": "setup.ts",
+      "filePath": "src/test/setup.ts",
+      "summary": "Initializes jest-dom matchers for Vitest and automatically cleans up the React testing environment after each test.",
+      "tags": [
+        "test",
+        "setup",
+        "react-testing",
+        "vitest"
+      ]
+    },
+    {
+      "id": "file:vite.config.ts",
+      "type": "file",
+      "name": "vite.config.ts",
+      "filePath": "vite.config.ts",
+      "summary": "Configures the TanStack Start application build with Vite, React Compiler, Tailwind CSS, devtools, and Nitro.",
+      "tags": [
+        "build-system",
+        "vite",
+        "tanstack-start",
+        "configuration"
+      ]
+    },
+    {
+      "id": "file:vitest.config.ts",
+      "type": "file",
+      "name": "vitest.config.ts",
+      "filePath": "vitest.config.ts",
+      "summary": "Configures Vitest with React, jsdom, the shared test setup file, test-file matching, and mock cleanup behavior.",
+      "tags": [
+        "test",
+        "configuration",
+        "vitest",
+        "jsdom"
+      ]
+    },
+    {
+      "id": "file:src/styles.css",
+      "type": "file",
+      "name": "styles.css",
+      "filePath": "src/styles.css",
+      "summary": "Defines the application theme tokens, Tailwind CSS integrations, font imports, and global styling for MarocShop’s interface.",
+      "tags": [
+        "styles",
+        "tailwind",
+        "theme",
+        "design-tokens"
+      ]
+    }
+  ],
+  "importEdges": [
+    {
+      "source": "file:src/lib/auth.functions.ts",
+      "target": "file:src/lib/auth.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routeTree.gen.ts",
+      "target": "file:src/router.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routeTree.gen.ts",
+      "target": "file:src/routes/__root.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routeTree.gen.ts",
+      "target": "file:src/routes/account.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routeTree.gen.ts",
+      "target": "file:src/routes/admin.categories.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routeTree.gen.ts",
+      "target": "file:src/routes/admin.index.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routeTree.gen.ts",
+      "target": "file:src/routes/admin.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routeTree.gen.ts",
+      "target": "file:src/routes/admin.users.$userId.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routeTree.gen.ts",
+      "target": "file:src/routes/admin.users.index.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routeTree.gen.ts",
+      "target": "file:src/routes/admin.users.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routeTree.gen.ts",
+      "target": "file:src/routes/api/auth/$.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routeTree.gen.ts",
+      "target": "file:src/routes/api/contact.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routeTree.gen.ts",
+      "target": "file:src/routes/contact.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routeTree.gen.ts",
+      "target": "file:src/routes/index.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routeTree.gen.ts",
+      "target": "file:src/routes/mcp.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routeTree.gen.ts",
+      "target": "file:src/routes/sign-in.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/router.tsx",
+      "target": "file:src/integrations/tanstack-query/root-provider.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/router.tsx",
+      "target": "file:src/routeTree.gen.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/__root.tsx",
+      "target": "file:src/integrations/tanstack-query/devtools.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/account.tsx",
+      "target": "file:src/lib/auth-client.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/account.tsx",
+      "target": "file:src/lib/auth.functions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.tsx",
+      "target": "file:src/lib/auth.functions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/mcp.ts",
+      "target": "file:src/mcp-todos.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/mcp.ts",
+      "target": "file:src/utils/mcp-handler.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/sign-in.tsx",
+      "target": "file:src/lib/auth-client.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/ContactForm.test.tsx",
+      "target": "file:src/components/ContactForm.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/ContactForm.tsx",
+      "target": "file:src/components/ui/button.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/ContactForm.tsx",
+      "target": "file:src/components/ui/input.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/ContactForm.tsx",
+      "target": "file:src/components/ui/label.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/ContactForm.tsx",
+      "target": "file:src/components/ui/textarea.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-users.functions.ts",
+      "target": "file:src/lib/admin-users.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-users.functions.ts",
+      "target": "file:src/lib/auth.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.index.tsx",
+      "target": "file:src/lib/admin-users.functions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.users.$userId.tsx",
+      "target": "file:src/components/ui/button.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.users.$userId.tsx",
+      "target": "file:src/components/ui/input.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.users.$userId.tsx",
+      "target": "file:src/components/ui/textarea.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.users.$userId.tsx",
+      "target": "file:src/lib/admin-users.functions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.users.$userId.tsx",
+      "target": "file:src/lib/admin-users.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.users.index.tsx",
+      "target": "file:src/components/ui/button.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.users.index.tsx",
+      "target": "file:src/components/ui/input.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.users.index.tsx",
+      "target": "file:src/lib/admin-users.functions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.users.index.tsx",
+      "target": "file:src/lib/admin-users.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/contact.tsx",
+      "target": "file:src/components/ContactForm.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/db/index.ts",
+      "target": "file:src/db/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-users.server.test.ts",
+      "target": "file:src/db/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-users.server.test.ts",
+      "target": "file:src/lib/admin-users.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-users.server.test.ts",
+      "target": "file:src/lib/member-access.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-users.server.ts",
+      "target": "file:src/db/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-users.server.ts",
+      "target": "file:src/db/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-users.server.ts",
+      "target": "file:src/lib/admin-user-email.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/auth.ts",
+      "target": "file:src/db/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/auth.ts",
+      "target": "file:src/db/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/auth.ts",
+      "target": "file:src/lib/auth-email.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/auth.ts",
+      "target": "file:src/lib/auth-rate-limit.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/auth.ts",
+      "target": "file:src/lib/member-access.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/member-access.server.ts",
+      "target": "file:src/db/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/member-access.server.ts",
+      "target": "file:src/db/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/mcp-todos.ts",
+      "target": "file:src/db/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/mcp-todos.ts",
+      "target": "file:src/db/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/api/auth/$.ts",
+      "target": "file:src/lib/auth.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-categories.functions.ts",
+      "target": "file:src/lib/admin-categories.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-categories.functions.ts",
+      "target": "file:src/lib/auth.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-categories.server.test.ts",
+      "target": "file:src/db/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-categories.server.test.ts",
+      "target": "file:src/lib/admin-categories.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-categories.server.ts",
+      "target": "file:src/db/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-categories.server.ts",
+      "target": "file:src/db/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/auth.server.test.ts",
+      "target": "file:src/lib/auth.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/auth.server.ts",
+      "target": "file:src/lib/auth.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/auth.server.ts",
+      "target": "file:src/lib/member-access.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.categories.tsx",
+      "target": "file:src/components/ui/button.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.categories.tsx",
+      "target": "file:src/components/ui/input.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.categories.tsx",
+      "target": "file:src/lib/admin-categories.functions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.categories.tsx",
+      "target": "file:src/lib/admin-categories.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/api/contact.ts",
+      "target": "file:src/lib/auth-rate-limit.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/api/contact.ts",
+      "target": "file:src/lib/email.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    }
+  ],
+  "allEdges": [
+    {
+      "source": "file:src/lib/auth.functions.ts",
+      "target": "file:src/lib/auth.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routeTree.gen.ts",
+      "target": "file:src/router.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routeTree.gen.ts",
+      "target": "file:src/routes/__root.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routeTree.gen.ts",
+      "target": "file:src/routes/account.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routeTree.gen.ts",
+      "target": "file:src/routes/admin.categories.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routeTree.gen.ts",
+      "target": "file:src/routes/admin.index.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routeTree.gen.ts",
+      "target": "file:src/routes/admin.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routeTree.gen.ts",
+      "target": "file:src/routes/admin.users.$userId.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routeTree.gen.ts",
+      "target": "file:src/routes/admin.users.index.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routeTree.gen.ts",
+      "target": "file:src/routes/admin.users.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routeTree.gen.ts",
+      "target": "file:src/routes/api/auth/$.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routeTree.gen.ts",
+      "target": "file:src/routes/api/contact.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routeTree.gen.ts",
+      "target": "file:src/routes/contact.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routeTree.gen.ts",
+      "target": "file:src/routes/index.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routeTree.gen.ts",
+      "target": "file:src/routes/mcp.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routeTree.gen.ts",
+      "target": "file:src/routes/sign-in.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/router.tsx",
+      "target": "file:src/integrations/tanstack-query/root-provider.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/router.tsx",
+      "target": "file:src/routeTree.gen.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/__root.tsx",
+      "target": "file:src/integrations/tanstack-query/devtools.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/account.tsx",
+      "target": "file:src/lib/auth-client.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/account.tsx",
+      "target": "file:src/lib/auth.functions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.tsx",
+      "target": "file:src/lib/auth.functions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/mcp.ts",
+      "target": "file:src/mcp-todos.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/mcp.ts",
+      "target": "file:src/utils/mcp-handler.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/sign-in.tsx",
+      "target": "file:src/lib/auth-client.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/ContactForm.test.tsx",
+      "target": "file:src/components/ContactForm.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/ContactForm.tsx",
+      "target": "file:src/components/ui/button.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/ContactForm.tsx",
+      "target": "file:src/components/ui/input.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/ContactForm.tsx",
+      "target": "file:src/components/ui/label.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/ContactForm.tsx",
+      "target": "file:src/components/ui/textarea.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-users.functions.ts",
+      "target": "file:src/lib/admin-users.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-users.functions.ts",
+      "target": "file:src/lib/auth.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.index.tsx",
+      "target": "file:src/lib/admin-users.functions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.users.$userId.tsx",
+      "target": "file:src/components/ui/button.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.users.$userId.tsx",
+      "target": "file:src/components/ui/input.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.users.$userId.tsx",
+      "target": "file:src/components/ui/textarea.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.users.$userId.tsx",
+      "target": "file:src/lib/admin-users.functions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.users.$userId.tsx",
+      "target": "file:src/lib/admin-users.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.users.index.tsx",
+      "target": "file:src/components/ui/button.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.users.index.tsx",
+      "target": "file:src/components/ui/input.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.users.index.tsx",
+      "target": "file:src/lib/admin-users.functions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.users.index.tsx",
+      "target": "file:src/lib/admin-users.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/contact.tsx",
+      "target": "file:src/components/ContactForm.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/components/ContactForm.tsx",
+      "target": "file:src/components/ContactForm.test.tsx",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/db/index.ts",
+      "target": "file:src/db/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-users.server.test.ts",
+      "target": "file:src/db/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-users.server.test.ts",
+      "target": "file:src/lib/admin-users.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-users.server.test.ts",
+      "target": "file:src/lib/member-access.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-users.server.ts",
+      "target": "file:src/db/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-users.server.ts",
+      "target": "file:src/db/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-users.server.ts",
+      "target": "file:src/lib/admin-user-email.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/auth.ts",
+      "target": "file:src/db/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/auth.ts",
+      "target": "file:src/db/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/auth.ts",
+      "target": "file:src/lib/auth-email.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/auth.ts",
+      "target": "file:src/lib/auth-rate-limit.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/auth.ts",
+      "target": "file:src/lib/member-access.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/member-access.server.ts",
+      "target": "file:src/db/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/member-access.server.ts",
+      "target": "file:src/db/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/mcp-todos.ts",
+      "target": "file:src/db/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/mcp-todos.ts",
+      "target": "file:src/db/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/api/auth/$.ts",
+      "target": "file:src/lib/auth.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-users.server.ts",
+      "target": "file:src/lib/admin-users.server.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/lib/admin-categories.functions.ts",
+      "target": "file:src/lib/admin-categories.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-categories.functions.ts",
+      "target": "file:src/lib/auth.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-categories.server.test.ts",
+      "target": "file:src/db/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-categories.server.test.ts",
+      "target": "file:src/lib/admin-categories.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-categories.server.ts",
+      "target": "file:src/db/index.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-categories.server.ts",
+      "target": "file:src/db/schema.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/auth.server.test.ts",
+      "target": "file:src/lib/auth.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/auth.server.ts",
+      "target": "file:src/lib/auth.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/auth.server.ts",
+      "target": "file:src/lib/member-access.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.categories.tsx",
+      "target": "file:src/components/ui/button.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.categories.tsx",
+      "target": "file:src/components/ui/input.tsx",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.categories.tsx",
+      "target": "file:src/lib/admin-categories.functions.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/admin.categories.tsx",
+      "target": "file:src/lib/admin-categories.server.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/lib/admin-categories.server.ts",
+      "target": "file:src/lib/admin-categories.server.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/lib/auth.server.ts",
+      "target": "file:src/lib/auth.server.test.ts",
+      "type": "tested_by",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/routes/api/contact.ts",
+      "target": "file:src/lib/auth-rate-limit.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/api/contact.ts",
+      "target": "file:src/lib/email.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "config:.env.example",
+      "target": "file:src/lib/auth.server.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:.env.example",
+      "target": "file:src/lib/auth-rate-limit.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:.env.example",
+      "target": "file:src/lib/email.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/lib/email.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/routes/contact.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/lib/auth.ts",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "document:README.md",
+      "target": "file:src/routes/index.tsx",
+      "type": "documents",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:biome.json",
+      "target": "file:src/router.tsx",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:components.json",
+      "target": "file:src/components/ui/button.tsx",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:components.json",
+      "target": "file:src/styles.css",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:package.json",
+      "target": "file:vite.config.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:package.json",
+      "target": "file:drizzle.config.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:tsconfig.json",
+      "target": "file:src/router.tsx",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:tsr.config.json",
+      "target": "file:vite.config.ts",
+      "type": "configures",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "service:docker-compose.yml",
+      "target": "file:src/db/index.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "service:docker-compose.yml",
+      "target": "file:src/lib/auth-rate-limit.ts",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "table:drizzle/0000_thankful_marrow.sql:account",
+      "target": "table:drizzle/0000_thankful_marrow.sql:user",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "table:drizzle/0000_thankful_marrow.sql:session",
+      "target": "table:drizzle/0000_thankful_marrow.sql:user",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "table:drizzle/0001_nostalgic_true_believers.sql:admin_user_audit",
+      "target": "table:drizzle/0000_thankful_marrow.sql:user",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:drizzle/meta/0001_snapshot.json",
+      "target": "config:drizzle/meta/0000_snapshot.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:drizzle/meta/0002_snapshot.json",
+      "target": "config:drizzle/meta/0001_snapshot.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:drizzle/meta/_journal.json",
+      "target": "config:drizzle/meta/0000_snapshot.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:drizzle/meta/_journal.json",
+      "target": "config:drizzle/meta/0001_snapshot.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:drizzle/meta/_journal.json",
+      "target": "config:drizzle/meta/0002_snapshot.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

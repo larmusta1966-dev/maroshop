@@ -1,0 +1,84 @@
+{
+  "projectRoot": "/home/mtake/hafapro/maroshop",
+  "batchFiles": [
+    {
+      "path": ".cta.json",
+      "language": "json",
+      "sizeLines": 33,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".env.example",
+      "language": "config",
+      "sizeLines": 33,
+      "fileCategory": "config"
+    },
+    {
+      "path": "README.md",
+      "language": "markdown",
+      "sizeLines": 315,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "biome.json",
+      "language": "json",
+      "sizeLines": 37,
+      "fileCategory": "config"
+    },
+    {
+      "path": "components.json",
+      "language": "json",
+      "sizeLines": 20,
+      "fileCategory": "config"
+    },
+    {
+      "path": "docker-compose.yml",
+      "language": "yaml",
+      "sizeLines": 196,
+      "fileCategory": "infra"
+    },
+    {
+      "path": "package.json",
+      "language": "json",
+      "sizeLines": 86,
+      "fileCategory": "config"
+    },
+    {
+      "path": "pnpm-workspace.yaml",
+      "language": "yaml",
+      "sizeLines": 2,
+      "fileCategory": "config"
+    },
+    {
+      "path": "skills-lock.json",
+      "language": "json",
+      "sizeLines": 47,
+      "fileCategory": "config"
+    },
+    {
+      "path": "tsconfig.json",
+      "language": "json",
+      "sizeLines": 28,
+      "fileCategory": "config"
+    },
+    {
+      "path": "tsr.config.json",
+      "language": "json",
+      "sizeLines": 3,
+      "fileCategory": "config"
+    }
+  ],
+  "batchImportData": {
+    ".cta.json": [],
+    ".env.example": [],
+    "README.md": [],
+    "biome.json": [],
+    "components.json": [],
+    "docker-compose.yml": [],
+    "package.json": [],
+    "pnpm-workspace.yaml": [],
+    "skills-lock.json": [],
+    "tsconfig.json": [],
+    "tsr.config.json": []
+  }
+}

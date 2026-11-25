@@ -1,0 +1,96 @@
+{
+  "nodes": [
+    {
+      "id": "config:.ua/intermediate/batch-1.json",
+      "type": "config",
+      "name": "batch-1.json",
+      "filePath": ".ua/intermediate/batch-1.json",
+      "summary": "Intermediate graph fragment containing analyzed node and edge records from an earlier Understand run.",
+      "tags": [
+        "configuration",
+        "knowledge-graph",
+        "intermediate-data"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:.ua/intermediate/batch-2.json",
+      "type": "config",
+      "name": "batch-2.json",
+      "filePath": ".ua/intermediate/batch-2.json",
+      "summary": "Intermediate graph fragment containing analyzed node and edge records from an earlier Understand run.",
+      "tags": [
+        "configuration",
+        "knowledge-graph",
+        "intermediate-data"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:.ua/intermediate/batch-3.json",
+      "type": "config",
+      "name": "batch-3.json",
+      "filePath": ".ua/intermediate/batch-3.json",
+      "summary": "Intermediate graph fragment containing analyzed node and edge records from an earlier Understand run.",
+      "tags": [
+        "configuration",
+        "knowledge-graph",
+        "intermediate-data"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:.ua/intermediate/batch-4.json",
+      "type": "config",
+      "name": "batch-4.json",
+      "filePath": ".ua/intermediate/batch-4.json",
+      "summary": "Intermediate graph fragment containing analyzed node and edge records from an earlier Understand run.",
+      "tags": [
+        "configuration",
+        "knowledge-graph",
+        "intermediate-data"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:.ua/intermediate/batch-5.json",
+      "type": "config",
+      "name": "batch-5.json",
+      "filePath": ".ua/intermediate/batch-5.json",
+      "summary": "Intermediate graph fragment containing analyzed node and edge records from an earlier Understand run.",
+      "tags": [
+        "configuration",
+        "knowledge-graph",
+        "intermediate-data"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:.ua/intermediate/batches.json",
+      "type": "config",
+      "name": "batches.json",
+      "filePath": ".ua/intermediate/batches.json",
+      "summary": "Understand analysis plan mapping the scanned repository files into semantic analyzer batches.",
+      "tags": [
+        "configuration",
+        "analysis-plan",
+        "batch-metadata"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:.ua/intermediate/scan-result.json",
+      "type": "config",
+      "name": "scan-result.json",
+      "filePath": ".ua/intermediate/scan-result.json",
+      "summary": "Understand scan inventory recording project files, language and category metadata, and resolved internal imports.",
+      "tags": [
+        "configuration",
+        "file-inventory",
+        "analysis-data"
+      ],
+      "complexity": "complex"
+    }
+  ],
+  "edges": []
+}

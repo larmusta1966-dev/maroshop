@@ -1,0 +1,277 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 4,
+  "filesSkipped": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 4,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 0,
+      "failed": 0,
+      "skipped": 4
+    }
+  },
+  "results": [
+    {
+      "path": "drizzle/meta/0000_snapshot.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 400,
+      "nonEmptyLines": 400,
+      "sections": [
+        {
+          "heading": "id",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "prevId",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "version",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "dialect",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "tables",
+          "level": 1,
+          "line": 6
+        },
+        {
+          "heading": "enums",
+          "level": 1,
+          "line": 389
+        },
+        {
+          "heading": "schemas",
+          "level": 1,
+          "line": 390
+        },
+        {
+          "heading": "sequences",
+          "level": 1,
+          "line": 391
+        },
+        {
+          "heading": "roles",
+          "level": 1,
+          "line": 392
+        },
+        {
+          "heading": "policies",
+          "level": 1,
+          "line": 124
+        },
+        {
+          "heading": "views",
+          "level": 1,
+          "line": 394
+        },
+        {
+          "heading": "_meta",
+          "level": 1,
+          "line": 395
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 12
+      }
+    },
+    {
+      "path": "drizzle/meta/0001_snapshot.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 533,
+      "nonEmptyLines": 533,
+      "sections": [
+        {
+          "heading": "id",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "prevId",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "version",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "dialect",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "tables",
+          "level": 1,
+          "line": 6
+        },
+        {
+          "heading": "enums",
+          "level": 1,
+          "line": 522
+        },
+        {
+          "heading": "schemas",
+          "level": 1,
+          "line": 523
+        },
+        {
+          "heading": "sequences",
+          "level": 1,
+          "line": 524
+        },
+        {
+          "heading": "roles",
+          "level": 1,
+          "line": 525
+        },
+        {
+          "heading": "policies",
+          "level": 1,
+          "line": 124
+        },
+        {
+          "heading": "views",
+          "level": 1,
+          "line": 527
+        },
+        {
+          "heading": "_meta",
+          "level": 1,
+          "line": 528
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 12
+      }
+    },
+    {
+      "path": "drizzle/meta/0002_snapshot.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 636,
+      "nonEmptyLines": 636,
+      "sections": [
+        {
+          "heading": "id",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "prevId",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "version",
+          "level": 1,
+          "line": 4
+        },
+        {
+          "heading": "dialect",
+          "level": 1,
+          "line": 5
+        },
+        {
+          "heading": "tables",
+          "level": 1,
+          "line": 6
+        },
+        {
+          "heading": "enums",
+          "level": 1,
+          "line": 625
+        },
+        {
+          "heading": "schemas",
+          "level": 1,
+          "line": 626
+        },
+        {
+          "heading": "sequences",
+          "level": 1,
+          "line": 627
+        },
+        {
+          "heading": "roles",
+          "level": 1,
+          "line": 628
+        },
+        {
+          "heading": "policies",
+          "level": 1,
+          "line": 124
+        },
+        {
+          "heading": "views",
+          "level": 1,
+          "line": 630
+        },
+        {
+          "heading": "_meta",
+          "level": 1,
+          "line": 631
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 12
+      }
+    },
+    {
+      "path": "drizzle/meta/_journal.json",
+      "language": "json",
+      "fileCategory": "config",
+      "totalLines": 27,
+      "nonEmptyLines": 27,
+      "sections": [
+        {
+          "heading": "version",
+          "level": 1,
+          "line": 2
+        },
+        {
+          "heading": "dialect",
+          "level": 1,
+          "line": 3
+        },
+        {
+          "heading": "entries",
+          "level": 1,
+          "line": 4
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0,
+        "sectionCount": 3
+      }
+    }
+  ]
+}

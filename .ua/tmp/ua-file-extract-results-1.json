@@ -1,0 +1,876 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 14,
+  "filesSkipped": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 14,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 14,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "src/integrations/tanstack-query/devtools.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 6,
+      "nonEmptyLines": 5,
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/integrations/tanstack-query/root-provider.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 10,
+      "nonEmptyLines": 8,
+      "functions": [
+        {
+          "name": "getContext",
+          "startLine": 3,
+          "endLine": 9,
+          "params": []
+        },
+        {
+          "name": "TanstackQueryProvider",
+          "startLine": 10,
+          "endLine": 10,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "getContext",
+          "line": 3,
+          "isDefault": false
+        },
+        {
+          "name": "TanstackQueryProvider",
+          "line": 10,
+          "isDefault": true
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/auth-client.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 6,
+      "nonEmptyLines": 5,
+      "exports": [
+        {
+          "name": "authClient",
+          "line": 4,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/auth.functions.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 21,
+      "nonEmptyLines": 18,
+      "exports": [
+        {
+          "name": "getAuthContext",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/routeTree.gen.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 338,
+      "nonEmptyLines": 323,
+      "exports": [
+        {
+          "name": "routeTree",
+          "line": 327,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 15,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/router.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 28,
+      "nonEmptyLines": 21,
+      "functions": [
+        {
+          "name": "getRouter",
+          "startLine": 8,
+          "endLine": 22,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "getRouter",
+          "line": 8,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "getRouter",
+          "callee": "getContext",
+          "lineNumber": 9
+        },
+        {
+          "caller": "getRouter",
+          "callee": "createTanStackRouter",
+          "lineNumber": 11
+        },
+        {
+          "caller": "getRouter",
+          "callee": "setupRouterSsrQueryIntegration",
+          "lineNumber": 19
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/routes/__root.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 67,
+      "nonEmptyLines": 61,
+      "functions": [
+        {
+          "name": "RootDocument",
+          "startLine": 43,
+          "endLine": 67,
+          "params": [
+            "{ children }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Route",
+          "line": 19,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/routes/account.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 52,
+      "nonEmptyLines": 48,
+      "functions": [
+        {
+          "name": "AccountPage",
+          "startLine": 16,
+          "endLine": 52,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Route",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "AccountPage",
+          "callee": "Route.useRouteContext",
+          "lineNumber": 17
+        },
+        {
+          "caller": "signOut",
+          "callee": "authClient.signOut",
+          "lineNumber": 20
+        },
+        {
+          "caller": "signOut",
+          "callee": "window.location.assign",
+          "lineNumber": 21
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/routes/admin.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 79,
+      "nonEmptyLines": 75,
+      "functions": [
+        {
+          "name": "AdminLayout",
+          "startLine": 22,
+          "endLine": 79,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Route",
+          "line": 10,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "AdminLayout",
+          "callee": "Route.useRouteContext",
+          "lineNumber": 23
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/routes/admin.users.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 26,
+      "nonEmptyLines": 22,
+      "functions": [
+        {
+          "name": "validateAdminUsersSearch",
+          "startLine": 5,
+          "endLine": 17,
+          "params": [
+            "search"
+          ]
+        },
+        {
+          "name": "AdminUsersLayout",
+          "startLine": 24,
+          "endLine": 26,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "validateAdminUsersSearch",
+          "line": 5,
+          "isDefault": false
+        },
+        {
+          "name": "Route",
+          "line": 19,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "validateAdminUsersSearch",
+          "callee": "Number",
+          "lineNumber": 6
+        },
+        {
+          "caller": "validateAdminUsersSearch",
+          "callee": "search.query.slice",
+          "lineNumber": 8
+        },
+        {
+          "caller": "validateAdminUsersSearch",
+          "callee": "statuses.includes",
+          "lineNumber": 9
+        },
+        {
+          "caller": "validateAdminUsersSearch",
+          "callee": "Number.isInteger",
+          "lineNumber": 13
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/routes/index.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 20,
+      "nonEmptyLines": 18,
+      "functions": [
+        {
+          "name": "Home",
+          "startLine": 5,
+          "endLine": 20,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Route",
+          "line": 3,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/routes/mcp.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 65,
+      "nonEmptyLines": 56,
+      "functions": [
+        {
+          "name": "createMcpServer",
+          "startLine": 10,
+          "endLine": 34,
+          "params": []
+        },
+        {
+          "name": "isAuthorized",
+          "startLine": 36,
+          "endLine": 43,
+          "params": [
+            "request",
+            "expectedToken"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Route",
+          "line": 45,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "createMcpServer",
+          "callee": "server.registerTool",
+          "lineNumber": 16
+        },
+        {
+          "caller": "createMcpServer",
+          "callee": "z.string().trim().min(1).max(500).describe",
+          "lineNumber": 22
+        },
+        {
+          "caller": "createMcpServer",
+          "callee": "z.string().trim().min(1).max",
+          "lineNumber": 22
+        },
+        {
+          "caller": "createMcpServer",
+          "callee": "z.string().trim().min",
+          "lineNumber": 22
+        },
+        {
+          "caller": "createMcpServer",
+          "callee": "z.string().trim",
+          "lineNumber": 22
+        },
+        {
+          "caller": "createMcpServer",
+          "callee": "z.string",
+          "lineNumber": 22
+        },
+        {
+          "caller": "createMcpServer",
+          "callee": "addTodo",
+          "lineNumber": 26
+        },
+        {
+          "caller": "isAuthorized",
+          "callee": "request.headers.get",
+          "lineNumber": 37
+        },
+        {
+          "caller": "isAuthorized",
+          "callee": "authorization?.startsWith",
+          "lineNumber": 38
+        },
+        {
+          "caller": "isAuthorized",
+          "callee": "Buffer.from",
+          "lineNumber": 40
+        },
+        {
+          "caller": "isAuthorized",
+          "callee": "authorization.slice",
+          "lineNumber": 40
+        },
+        {
+          "caller": "isAuthorized",
+          "callee": "Buffer.from",
+          "lineNumber": 41
+        },
+        {
+          "caller": "isAuthorized",
+          "callee": "timingSafeEqual",
+          "lineNumber": 42
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/routes/sign-in.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 221,
+      "nonEmptyLines": 202,
+      "functions": [
+        {
+          "name": "safeReturnPath",
+          "startLine": 9,
+          "endLine": 13,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "SignInPage",
+          "startLine": 20,
+          "endLine": 221,
+          "params": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "Route",
+          "line": 15,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "safeReturnPath",
+          "callee": "value.startsWith",
+          "lineNumber": 10
+        },
+        {
+          "caller": "safeReturnPath",
+          "callee": "value.startsWith",
+          "lineNumber": 10
+        },
+        {
+          "caller": "SignInPage",
+          "callee": "Route.useSearch",
+          "lineNumber": 21
+        },
+        {
+          "caller": "SignInPage",
+          "callee": "safeReturnPath",
+          "lineNumber": 22
+        },
+        {
+          "caller": "SignInPage",
+          "callee": "useState",
+          "lineNumber": 23
+        },
+        {
+          "caller": "SignInPage",
+          "callee": "useState",
+          "lineNumber": 24
+        },
+        {
+          "caller": "SignInPage",
+          "callee": "useState",
+          "lineNumber": 25
+        },
+        {
+          "caller": "SignInPage",
+          "callee": "useState",
+          "lineNumber": 26
+        },
+        {
+          "caller": "SignInPage",
+          "callee": "useState",
+          "lineNumber": 27
+        },
+        {
+          "caller": "SignInPage",
+          "callee": "useState",
+          "lineNumber": 28
+        },
+        {
+          "caller": "requestCode",
+          "callee": "event.preventDefault",
+          "lineNumber": 31
+        },
+        {
+          "caller": "requestCode",
+          "callee": "setBusy",
+          "lineNumber": 32
+        },
+        {
+          "caller": "requestCode",
+          "callee": "setErrorMessage",
+          "lineNumber": 33
+        },
+        {
+          "caller": "requestCode",
+          "callee": "setStatusMessage",
+          "lineNumber": 34
+        },
+        {
+          "caller": "requestCode",
+          "callee": "authClient.emailOtp.sendVerificationOtp",
+          "lineNumber": 37
+        },
+        {
+          "caller": "requestCode",
+          "callee": "email.trim",
+          "lineNumber": 38
+        },
+        {
+          "caller": "requestCode",
+          "callee": "setErrorMessage",
+          "lineNumber": 43
+        },
+        {
+          "caller": "requestCode",
+          "callee": "setCodeSent",
+          "lineNumber": 49
+        },
+        {
+          "caller": "requestCode",
+          "callee": "setErrorMessage",
+          "lineNumber": 51
+        },
+        {
+          "caller": "requestCode",
+          "callee": "setBusy",
+          "lineNumber": 55
+        },
+        {
+          "caller": "verifyCode",
+          "callee": "event.preventDefault",
+          "lineNumber": 60
+        },
+        {
+          "caller": "verifyCode",
+          "callee": "setBusy",
+          "lineNumber": 61
+        },
+        {
+          "caller": "verifyCode",
+          "callee": "setErrorMessage",
+          "lineNumber": 62
+        },
+        {
+          "caller": "verifyCode",
+          "callee": "setStatusMessage",
+          "lineNumber": 63
+        },
+        {
+          "caller": "verifyCode",
+          "callee": "authClient.signIn.emailOtp",
+          "lineNumber": 66
+        },
+        {
+          "caller": "verifyCode",
+          "callee": "email.trim",
+          "lineNumber": 67
+        },
+        {
+          "caller": "verifyCode",
+          "callee": "otp.trim",
+          "lineNumber": 68
+        },
+        {
+          "caller": "verifyCode",
+          "callee": "setErrorMessage",
+          "lineNumber": 72
+        },
+        {
+          "caller": "verifyCode",
+          "callee": "window.location.assign",
+          "lineNumber": 78
+        },
+        {
+          "caller": "verifyCode",
+          "callee": "setErrorMessage",
+          "lineNumber": 80
+        },
+        {
+          "caller": "verifyCode",
+          "callee": "setBusy",
+          "lineNumber": 84
+        },
+        {
+          "caller": "resendCode",
+          "callee": "setBusy",
+          "lineNumber": 89
+        },
+        {
+          "caller": "resendCode",
+          "callee": "setErrorMessage",
+          "lineNumber": 90
+        },
+        {
+          "caller": "resendCode",
+          "callee": "setStatusMessage",
+          "lineNumber": 91
+        },
+        {
+          "caller": "resendCode",
+          "callee": "authClient.emailOtp.sendVerificationOtp",
+          "lineNumber": 94
+        },
+        {
+          "caller": "resendCode",
+          "callee": "email.trim",
+          "lineNumber": 95
+        },
+        {
+          "caller": "resendCode",
+          "callee": "setErrorMessage",
+          "lineNumber": 100
+        },
+        {
+          "caller": "resendCode",
+          "callee": "setOtp",
+          "lineNumber": 104
+        },
+        {
+          "caller": "resendCode",
+          "callee": "setStatusMessage",
+          "lineNumber": 105
+        },
+        {
+          "caller": "resendCode",
+          "callee": "setErrorMessage",
+          "lineNumber": 108
+        },
+        {
+          "caller": "resendCode",
+          "callee": "setBusy",
+          "lineNumber": 112
+        },
+        {
+          "caller": "SignInPage",
+          "callee": "setEmail",
+          "lineNumber": 137
+        },
+        {
+          "caller": "SignInPage",
+          "callee": "setOtp",
+          "lineNumber": 170
+        },
+        {
+          "caller": "SignInPage",
+          "callee": "event.target.value.replace(/\\D/g, \"\").slice",
+          "lineNumber": 170
+        },
+        {
+          "caller": "SignInPage",
+          "callee": "event.target.value.replace",
+          "lineNumber": 170
+        },
+        {
+          "caller": "SignInPage",
+          "callee": "setCodeSent",
+          "lineNumber": 196
+        },
+        {
+          "caller": "SignInPage",
+          "callee": "setOtp",
+          "lineNumber": 197
+        },
+        {
+          "caller": "SignInPage",
+          "callee": "setErrorMessage",
+          "lineNumber": 198
+        },
+        {
+          "caller": "SignInPage",
+          "callee": "setStatusMessage",
+          "lineNumber": 199
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/utils/mcp-handler.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 76,
+      "nonEmptyLines": 65,
+      "functions": [
+        {
+          "name": "handleMcpRequest",
+          "startLine": 6,
+          "endLine": 76,
+          "params": [
+            "request",
+            "server"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "handleMcpRequest",
+          "line": 6,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "handleMcpRequest",
+          "callee": "request.json",
+          "lineNumber": 11
+        },
+        {
+          "caller": "handleMcpRequest",
+          "callee": "InMemoryTransport.createLinkedPair",
+          "lineNumber": 14
+        },
+        {
+          "caller": "handleMcpRequest",
+          "callee": "resolveResponse",
+          "lineNumber": 22
+        },
+        {
+          "caller": "handleMcpRequest",
+          "callee": "server.connect",
+          "lineNumber": 25
+        },
+        {
+          "caller": "handleMcpRequest",
+          "callee": "clientTransport.start",
+          "lineNumber": 26
+        },
+        {
+          "caller": "handleMcpRequest",
+          "callee": "clientTransport.send",
+          "lineNumber": 27
+        },
+        {
+          "caller": "handleMcpRequest",
+          "callee": "setTimeout",
+          "lineNumber": 36
+        },
+        {
+          "caller": "handleMcpRequest",
+          "callee": "clientTransport.close",
+          "lineNumber": 37
+        },
+        {
+          "caller": "handleMcpRequest",
+          "callee": "reject",
+          "lineNumber": 38
+        },
+        {
+          "caller": "handleMcpRequest",
+          "callee": "Promise.race",
+          "lineNumber": 44
+        },
+        {
+          "caller": "handleMcpRequest",
+          "callee": "clearTimeout",
+          "lineNumber": 46
+        },
+        {
+          "caller": "handleMcpRequest",
+          "callee": "clientTransport.close",
+          "lineNumber": 49
+        },
+        {
+          "caller": "handleMcpRequest",
+          "callee": "Response.json",
+          "lineNumber": 50
+        },
+        {
+          "caller": "handleMcpRequest",
+          "callee": "clientTransport.close",
+          "lineNumber": 53
+        },
+        {
+          "caller": "handleMcpRequest",
+          "callee": "console.error",
+          "lineNumber": 56
+        },
+        {
+          "caller": "handleMcpRequest",
+          "callee": "Response.json",
+          "lineNumber": 59
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    }
+  ]
+}

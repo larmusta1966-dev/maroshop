@@ -1,0 +1,226 @@
+{
+  "nodes": [
+    {
+      "id": "config:.ua/tmp/ua-file-analyzer-input-1.json",
+      "type": "config",
+      "name": "ua-file-analyzer-input-1.json",
+      "filePath": ".ua/tmp/ua-file-analyzer-input-1.json",
+      "summary": "Stores the file list and resolved internal imports supplied to an earlier file analysis batch.",
+      "tags": [
+        "analysis-artifact",
+        "batch-input",
+        "configuration"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:.ua/tmp/ua-file-analyzer-input-2.json",
+      "type": "config",
+      "name": "ua-file-analyzer-input-2.json",
+      "filePath": ".ua/tmp/ua-file-analyzer-input-2.json",
+      "summary": "Stores the file list and resolved internal imports supplied to an earlier file analysis batch.",
+      "tags": [
+        "analysis-artifact",
+        "batch-input",
+        "configuration"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:.ua/tmp/ua-file-analyzer-input-3.json",
+      "type": "config",
+      "name": "ua-file-analyzer-input-3.json",
+      "filePath": ".ua/tmp/ua-file-analyzer-input-3.json",
+      "summary": "Stores the file list and resolved internal imports supplied to an earlier file analysis batch.",
+      "tags": [
+        "analysis-artifact",
+        "batch-input",
+        "configuration"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:.ua/tmp/ua-file-analyzer-input-4.json",
+      "type": "config",
+      "name": "ua-file-analyzer-input-4.json",
+      "filePath": ".ua/tmp/ua-file-analyzer-input-4.json",
+      "summary": "Stores the file list and resolved internal imports supplied to an earlier file analysis batch.",
+      "tags": [
+        "analysis-artifact",
+        "batch-input",
+        "configuration"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:.ua/tmp/ua-file-analyzer-input-5.json",
+      "type": "config",
+      "name": "ua-file-analyzer-input-5.json",
+      "filePath": ".ua/tmp/ua-file-analyzer-input-5.json",
+      "summary": "Stores the file list and resolved internal imports supplied to an earlier file analysis batch.",
+      "tags": [
+        "analysis-artifact",
+        "batch-input",
+        "configuration"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:.ua/tmp/ua-file-analyzer-input-6.json",
+      "type": "config",
+      "name": "ua-file-analyzer-input-6.json",
+      "filePath": ".ua/tmp/ua-file-analyzer-input-6.json",
+      "summary": "Stores the file list and resolved internal imports supplied to an earlier file analysis batch.",
+      "tags": [
+        "analysis-artifact",
+        "batch-input",
+        "configuration"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:.ua/tmp/ua-file-analyzer-input-7.json",
+      "type": "config",
+      "name": "ua-file-analyzer-input-7.json",
+      "filePath": ".ua/tmp/ua-file-analyzer-input-7.json",
+      "summary": "Stores the file list and resolved internal imports supplied to an earlier file analysis batch.",
+      "tags": [
+        "analysis-artifact",
+        "batch-input",
+        "configuration"
+      ],
+      "complexity": "moderate"
+    },
+    {
+      "id": "config:.ua/tmp/ua-file-extract-results-1.json",
+      "type": "config",
+      "name": "ua-file-extract-results-1.json",
+      "filePath": ".ua/tmp/ua-file-extract-results-1.json",
+      "summary": "Stores structural extraction results from an earlier analysis batch, including file metrics and parsed sections.",
+      "tags": [
+        "analysis-artifact",
+        "extraction-results",
+        "intermediate-data"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:.ua/tmp/ua-file-extract-results-2.json",
+      "type": "config",
+      "name": "ua-file-extract-results-2.json",
+      "filePath": ".ua/tmp/ua-file-extract-results-2.json",
+      "summary": "Stores structural extraction results from an earlier analysis batch, including file metrics and parsed sections.",
+      "tags": [
+        "analysis-artifact",
+        "extraction-results",
+        "intermediate-data"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:.ua/tmp/ua-file-extract-results-3.json",
+      "type": "config",
+      "name": "ua-file-extract-results-3.json",
+      "filePath": ".ua/tmp/ua-file-extract-results-3.json",
+      "summary": "Stores structural extraction results from an earlier analysis batch, including file metrics and parsed sections.",
+      "tags": [
+        "analysis-artifact",
+        "extraction-results",
+        "intermediate-data"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:.ua/tmp/ua-file-extract-results-4.json",
+      "type": "config",
+      "name": "ua-file-extract-results-4.json",
+      "filePath": ".ua/tmp/ua-file-extract-results-4.json",
+      "summary": "Stores structural extraction results from an earlier analysis batch, including file metrics and parsed sections.",
+      "tags": [
+        "analysis-artifact",
+        "extraction-results",
+        "intermediate-data"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:.ua/tmp/ua-file-extract-results-5.json",
+      "type": "config",
+      "name": "ua-file-extract-results-5.json",
+      "filePath": ".ua/tmp/ua-file-extract-results-5.json",
+      "summary": "Stores structural extraction results from an earlier analysis batch, including file metrics and parsed sections.",
+      "tags": [
+        "analysis-artifact",
+        "extraction-results",
+        "intermediate-data"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:.ua/tmp/ua-file-extract-results-6.json",
+      "type": "config",
+      "name": "ua-file-extract-results-6.json",
+      "filePath": ".ua/tmp/ua-file-extract-results-6.json",
+      "summary": "Stores structural extraction results from an earlier analysis batch, including file metrics and parsed sections.",
+      "tags": [
+        "analysis-artifact",
+        "extraction-results",
+        "intermediate-data"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:.ua/tmp/ua-file-extract-results-7.json",
+      "type": "config",
+      "name": "ua-file-extract-results-7.json",
+      "filePath": ".ua/tmp/ua-file-extract-results-7.json",
+      "summary": "Stores structural extraction results from an earlier analysis batch, including file metrics and parsed sections.",
+      "tags": [
+        "analysis-artifact",
+        "extraction-results",
+        "intermediate-data"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:.ua/tmp/ua-import-map-input.json",
+      "type": "config",
+      "name": "ua-import-map-input.json",
+      "filePath": ".ua/tmp/ua-import-map-input.json",
+      "summary": "Provides the project file inventory used as input to the deterministic import-map extractor.",
+      "tags": [
+        "analysis-artifact",
+        "import-resolution",
+        "configuration"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:.ua/tmp/ua-import-map-output.json",
+      "type": "config",
+      "name": "ua-import-map-output.json",
+      "filePath": ".ua/tmp/ua-import-map-output.json",
+      "summary": "Stores resolved project-internal import relationships produced by the import-map extractor.",
+      "tags": [
+        "analysis-artifact",
+        "import-resolution",
+        "intermediate-data"
+      ],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:.ua/tmp/ua-scan-files.json",
+      "type": "config",
+      "name": "ua-scan-files.json",
+      "filePath": ".ua/tmp/ua-scan-files.json",
+      "summary": "Stores the deterministic project scan inventory, including file paths, languages, and categories.",
+      "tags": [
+        "analysis-artifact",
+        "project-inventory",
+        "intermediate-data"
+      ],
+      "complexity": "complex"
+    }
+  ],
+  "edges": []
+}

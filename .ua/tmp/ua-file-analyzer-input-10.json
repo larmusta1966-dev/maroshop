@@ -1,0 +1,35 @@
+{
+  "projectRoot": "/home/mtake/hafapro/maroshop",
+  "batchFiles": [
+    {
+      "path": "drizzle/meta/0000_snapshot.json",
+      "language": "json",
+      "sizeLines": 399,
+      "fileCategory": "config"
+    },
+    {
+      "path": "drizzle/meta/0001_snapshot.json",
+      "language": "json",
+      "sizeLines": 532,
+      "fileCategory": "config"
+    },
+    {
+      "path": "drizzle/meta/0002_snapshot.json",
+      "language": "json",
+      "sizeLines": 635,
+      "fileCategory": "config"
+    },
+    {
+      "path": "drizzle/meta/_journal.json",
+      "language": "json",
+      "sizeLines": 26,
+      "fileCategory": "config"
+    }
+  ],
+  "batchImportData": {
+    "drizzle/meta/0000_snapshot.json": [],
+    "drizzle/meta/0001_snapshot.json": [],
+    "drizzle/meta/0002_snapshot.json": [],
+    "drizzle/meta/_journal.json": []
+  }
+}

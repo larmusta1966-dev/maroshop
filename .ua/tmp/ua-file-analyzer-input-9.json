@@ -1,0 +1,28 @@
+{
+  "projectRoot": "/home/mtake/hafapro/maroshop",
+  "batchFiles": [
+    {
+      "path": "drizzle/0000_thankful_marrow.sql",
+      "language": "sql",
+      "sizeLines": 58,
+      "fileCategory": "data"
+    },
+    {
+      "path": "drizzle/0001_nostalgic_true_believers.sql",
+      "language": "sql",
+      "sizeLines": 15,
+      "fileCategory": "data"
+    },
+    {
+      "path": "drizzle/0002_damp_sentinel.sql",
+      "language": "sql",
+      "sizeLines": 12,
+      "fileCategory": "data"
+    }
+  ],
+  "batchImportData": {
+    "drizzle/0000_thankful_marrow.sql": [],
+    "drizzle/0001_nostalgic_true_believers.sql": [],
+    "drizzle/0002_damp_sentinel.sql": []
+  }
+}

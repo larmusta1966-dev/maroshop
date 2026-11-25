@@ -1,0 +1,140 @@
+{
+  "projectRoot": "/home/mtake/hafapro/maroshop",
+  "batchFiles": [
+    {
+      "path": ".agents/skills/better-auth-best-practices/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 192,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".agents/skills/better-auth-security-best-practices/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 432,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".agents/skills/create-auth/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 390,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".agents/skills/email-and-password-best-practices/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 212,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".agents/skills/organization-best-practices/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 479,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".agents/skills/two-factor-authentication-best-practices/SKILL.md",
+      "language": "markdown",
+      "sizeLines": 331,
+      "fileCategory": "docs"
+    },
+    {
+      "path": ".cursorrules",
+      "language": "unknown",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": ".ua/tmp/build-batch-1.cjs",
+      "language": "javascript",
+      "sizeLines": 60,
+      "fileCategory": "code"
+    },
+    {
+      "path": "drizzle.config.ts",
+      "language": "typescript",
+      "sizeLines": 13,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/test-email.ts",
+      "language": "typescript",
+      "sizeLines": 23,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/ui/select.tsx",
+      "language": "typescript",
+      "sizeLines": 187,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/ui/slider.tsx",
+      "language": "typescript",
+      "sizeLines": 62,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/ui/switch.tsx",
+      "language": "typescript",
+      "sizeLines": 32,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/db-collections/index.ts",
+      "language": "typescript",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/utils.ts",
+      "language": "typescript",
+      "sizeLines": 7,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/styles.css",
+      "language": "css",
+      "sizeLines": 347,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "src/test/setup.ts",
+      "language": "typescript",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "vite.config.ts",
+      "language": "typescript",
+      "sizeLines": 23,
+      "fileCategory": "code"
+    },
+    {
+      "path": "vitest.config.ts",
+      "language": "typescript",
+      "sizeLines": 14,
+      "fileCategory": "code"
+    }
+  ],
+  "batchImportData": {
+    ".agents/skills/better-auth-best-practices/SKILL.md": [],
+    ".agents/skills/better-auth-security-best-practices/SKILL.md": [],
+    ".agents/skills/create-auth/SKILL.md": [],
+    ".agents/skills/email-and-password-best-practices/SKILL.md": [],
+    ".agents/skills/organization-best-practices/SKILL.md": [],
+    ".agents/skills/two-factor-authentication-best-practices/SKILL.md": [],
+    ".cursorrules": [],
+    ".ua/tmp/build-batch-1.cjs": [],
+    "drizzle.config.ts": [],
+    "scripts/test-email.ts": [],
+    "src/components/ui/select.tsx": [],
+    "src/components/ui/slider.tsx": [],
+    "src/components/ui/switch.tsx": [],
+    "src/db-collections/index.ts": [],
+    "src/lib/utils.ts": [],
+    "src/styles.css": [],
+    "src/test/setup.ts": [],
+    "vite.config.ts": [],
+    "vitest.config.ts": []
+  }
+}

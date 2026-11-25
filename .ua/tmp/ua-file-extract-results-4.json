@@ -1,0 +1,1161 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 6,
+  "filesSkipped": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 6,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 6,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "src/lib/admin-categories.functions.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 59,
+      "nonEmptyLines": 53,
+      "exports": [
+        {
+          "name": "listAdminCategoriesFn",
+          "line": 16,
+          "isDefault": false
+        },
+        {
+          "name": "createAdminCategoryFn",
+          "line": 28,
+          "isDefault": false
+        },
+        {
+          "name": "updateAdminCategoryFn",
+          "line": 40,
+          "isDefault": false
+        },
+        {
+          "name": "deleteAdminCategoryFn",
+          "line": 54,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 4,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/admin-categories.server.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 163,
+      "nonEmptyLines": 145,
+      "functions": [
+        {
+          "name": "selectRows",
+          "startLine": 35,
+          "endLine": 43,
+          "params": [
+            "rows"
+          ]
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "selectRows",
+          "callee": "Object.assign",
+          "lineNumber": 38
+        },
+        {
+          "caller": "selectRows",
+          "callee": "Promise.resolve",
+          "lineNumber": 38
+        },
+        {
+          "caller": "selectRows",
+          "callee": "rows.slice",
+          "lineNumber": 40
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 0,
+        "functionCount": 1,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/admin-categories.server.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 176,
+      "nonEmptyLines": 161,
+      "functions": [
+        {
+          "name": "slugifyCategoryName",
+          "startLine": 27,
+          "endLine": 36,
+          "params": [
+            "name"
+          ]
+        },
+        {
+          "name": "getUniqueSlug",
+          "startLine": 38,
+          "endLine": 47,
+          "params": [
+            "name"
+          ]
+        },
+        {
+          "name": "matchesStatus",
+          "startLine": 49,
+          "endLine": 51,
+          "params": [
+            "record",
+            "status"
+          ]
+        },
+        {
+          "name": "matchesQuery",
+          "startLine": 53,
+          "endLine": 55,
+          "params": [
+            "record",
+            "query"
+          ]
+        },
+        {
+          "name": "listAdminCategories",
+          "startLine": 57,
+          "endLine": 98,
+          "params": [
+            "{\n\tquery,\n\tstatus,\n}"
+          ]
+        },
+        {
+          "name": "assertTopLevelCategory",
+          "startLine": 100,
+          "endLine": 107,
+          "params": [
+            "parentId"
+          ]
+        },
+        {
+          "name": "createAdminCategory",
+          "startLine": 109,
+          "endLine": 123,
+          "params": [
+            "{\n\tname,\n\tparentId,\n}"
+          ]
+        },
+        {
+          "name": "updateAdminCategory",
+          "startLine": 125,
+          "endLine": 159,
+          "params": [
+            "{\n\tid,\n\tname,\n\tparentId,\n\tisActive,\n}"
+          ]
+        },
+        {
+          "name": "deleteAdminCategory",
+          "startLine": 161,
+          "endLine": 176,
+          "params": [
+            "id"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "CategoryNotFoundError",
+          "startLine": 13,
+          "endLine": 18,
+          "methods": [
+            "constructor"
+          ],
+          "properties": []
+        },
+        {
+          "name": "CategoryHasChildrenError",
+          "startLine": 20,
+          "endLine": 25,
+          "methods": [
+            "constructor"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "CategoryNotFoundError",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "CategoryHasChildrenError",
+          "line": 20,
+          "isDefault": false
+        },
+        {
+          "name": "slugifyCategoryName",
+          "line": 27,
+          "isDefault": false
+        },
+        {
+          "name": "listAdminCategories",
+          "line": 57,
+          "isDefault": false
+        },
+        {
+          "name": "createAdminCategory",
+          "line": 109,
+          "isDefault": false
+        },
+        {
+          "name": "updateAdminCategory",
+          "line": 125,
+          "isDefault": false
+        },
+        {
+          "name": "deleteAdminCategory",
+          "line": 161,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 15
+        },
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 22
+        },
+        {
+          "caller": "slugifyCategoryName",
+          "callee": "name\n\t\t.normalize(\"NFKD\")\n\t\t.replace(/[\\u0300-\\u036f]/g, \"\")\n\t\t.toLowerCase()\n\t\t.trim()\n\t\t.replace(/[^a-z0-9]+/g, \"-\")\n\t\t.replace",
+          "lineNumber": 28
+        },
+        {
+          "caller": "slugifyCategoryName",
+          "callee": "name\n\t\t.normalize(\"NFKD\")\n\t\t.replace(/[\\u0300-\\u036f]/g, \"\")\n\t\t.toLowerCase()\n\t\t.trim()\n\t\t.replace",
+          "lineNumber": 28
+        },
+        {
+          "caller": "slugifyCategoryName",
+          "callee": "name\n\t\t.normalize(\"NFKD\")\n\t\t.replace(/[\\u0300-\\u036f]/g, \"\")\n\t\t.toLowerCase()\n\t\t.trim",
+          "lineNumber": 28
+        },
+        {
+          "caller": "slugifyCategoryName",
+          "callee": "name\n\t\t.normalize(\"NFKD\")\n\t\t.replace(/[\\u0300-\\u036f]/g, \"\")\n\t\t.toLowerCase",
+          "lineNumber": 28
+        },
+        {
+          "caller": "slugifyCategoryName",
+          "callee": "name\n\t\t.normalize(\"NFKD\")\n\t\t.replace",
+          "lineNumber": 28
+        },
+        {
+          "caller": "slugifyCategoryName",
+          "callee": "name\n\t\t.normalize",
+          "lineNumber": 28
+        },
+        {
+          "caller": "getUniqueSlug",
+          "callee": "slugifyCategoryName",
+          "lineNumber": 39
+        },
+        {
+          "caller": "getUniqueSlug",
+          "callee": "db.select({ slug: category.slug }).from",
+          "lineNumber": 40
+        },
+        {
+          "caller": "getUniqueSlug",
+          "callee": "db.select",
+          "lineNumber": 40
+        },
+        {
+          "caller": "getUniqueSlug",
+          "callee": "existingRows.map",
+          "lineNumber": 41
+        },
+        {
+          "caller": "getUniqueSlug",
+          "callee": "existing.has",
+          "lineNumber": 42
+        },
+        {
+          "caller": "getUniqueSlug",
+          "callee": "existing.has",
+          "lineNumber": 45
+        },
+        {
+          "caller": "matchesQuery",
+          "callee": "record.name.toLocaleLowerCase(\"fr\").includes",
+          "lineNumber": 54
+        },
+        {
+          "caller": "matchesQuery",
+          "callee": "record.name.toLocaleLowerCase",
+          "lineNumber": 54
+        },
+        {
+          "caller": "listAdminCategories",
+          "callee": "db.select().from(category).orderBy",
+          "lineNumber": 64
+        },
+        {
+          "caller": "listAdminCategories",
+          "callee": "db.select().from",
+          "lineNumber": 64
+        },
+        {
+          "caller": "listAdminCategories",
+          "callee": "db.select",
+          "lineNumber": 64
+        },
+        {
+          "caller": "listAdminCategories",
+          "callee": "asc",
+          "lineNumber": 64
+        },
+        {
+          "caller": "listAdminCategories",
+          "callee": "rows.filter",
+          "lineNumber": 65
+        },
+        {
+          "caller": "listAdminCategories",
+          "callee": "rows.filter",
+          "lineNumber": 66
+        },
+        {
+          "caller": "listAdminCategories",
+          "callee": "query.trim().toLocaleLowerCase",
+          "lineNumber": 67
+        },
+        {
+          "caller": "listAdminCategories",
+          "callee": "query.trim",
+          "lineNumber": 67
+        },
+        {
+          "caller": "listAdminCategories",
+          "callee": "roots\n\t\t.map((root) => {\n\t\t\tconst rootMatches =\n\t\t\t\tmatchesStatus(root, status) && matchesQuery(root, normalizedQuery);\n\t\t\tconst matchingChildren = children\n\t\t\t\t.filter((child) => child.parentId === root.id)\n\t\t\t\t.filter((child) => matchesStatus(child, status))\n\t\t\t\t.filter(\n\t\t\t\t\t(child) =>\n\t\t\t\t\t\t!normalizedQuery ||\n\t\t\t\t\t\trootMatches ||\n\t\t\t\t\t\tmatchesQuery(child, normalizedQuery),\n\t\t\t\t);\n\t\t\tif (!rootMatches && matchingChildren.length === 0) return null;\n\t\t\treturn {\n\t\t\t\t...root,\n\t\t\t\tchildren: matchingChildren,\n\t\t\t\tchildCount: children.filter((child) => child.parentId === root.id)\n\t\t\t\t\t.length,\n\t\t\t};\n\t\t})\n\t\t.filter((item): item is CategoryTreeItem => item !== null)\n\t\t.sort",
+          "lineNumber": 69
+        },
+        {
+          "caller": "listAdminCategories",
+          "callee": "roots\n\t\t.map((root) => {\n\t\t\tconst rootMatches =\n\t\t\t\tmatchesStatus(root, status) && matchesQuery(root, normalizedQuery);\n\t\t\tconst matchingChildren = children\n\t\t\t\t.filter((child) => child.parentId === root.id)\n\t\t\t\t.filter((child) => matchesStatus(child, status))\n\t\t\t\t.filter(\n\t\t\t\t\t(child) =>\n\t\t\t\t\t\t!normalizedQuery ||\n\t\t\t\t\t\trootMatches ||\n\t\t\t\t\t\tmatchesQuery(child, normalizedQuery),\n\t\t\t\t);\n\t\t\tif (!rootMatches && matchingChildren.length === 0) return null;\n\t\t\treturn {\n\t\t\t\t...root,\n\t\t\t\tchildren: matchingChildren,\n\t\t\t\tchildCount: children.filter((child) => child.parentId === root.id)\n\t\t\t\t\t.length,\n\t\t\t};\n\t\t})\n\t\t.filter",
+          "lineNumber": 69
+        },
+        {
+          "caller": "listAdminCategories",
+          "callee": "roots\n\t\t.map",
+          "lineNumber": 69
+        },
+        {
+          "caller": "listAdminCategories",
+          "callee": "matchesStatus",
+          "lineNumber": 72
+        },
+        {
+          "caller": "listAdminCategories",
+          "callee": "matchesQuery",
+          "lineNumber": 72
+        },
+        {
+          "caller": "listAdminCategories",
+          "callee": "children\n\t\t\t\t.filter((child) => child.parentId === root.id)\n\t\t\t\t.filter((child) => matchesStatus(child, status))\n\t\t\t\t.filter",
+          "lineNumber": 73
+        },
+        {
+          "caller": "listAdminCategories",
+          "callee": "children\n\t\t\t\t.filter((child) => child.parentId === root.id)\n\t\t\t\t.filter",
+          "lineNumber": 73
+        },
+        {
+          "caller": "listAdminCategories",
+          "callee": "children\n\t\t\t\t.filter",
+          "lineNumber": 73
+        },
+        {
+          "caller": "listAdminCategories",
+          "callee": "matchesStatus",
+          "lineNumber": 75
+        },
+        {
+          "caller": "listAdminCategories",
+          "callee": "matchesQuery",
+          "lineNumber": 80
+        },
+        {
+          "caller": "listAdminCategories",
+          "callee": "children.filter",
+          "lineNumber": 86
+        },
+        {
+          "caller": "listAdminCategories",
+          "callee": "a.name.localeCompare",
+          "lineNumber": 91
+        },
+        {
+          "caller": "assertTopLevelCategory",
+          "callee": "db\n\t\t.select({ id: category.id, parentId: category.parentId })\n\t\t.from(category)\n\t\t.where(eq(category.id, parentId))\n\t\t.limit",
+          "lineNumber": 101
+        },
+        {
+          "caller": "assertTopLevelCategory",
+          "callee": "db\n\t\t.select({ id: category.id, parentId: category.parentId })\n\t\t.from(category)\n\t\t.where",
+          "lineNumber": 101
+        },
+        {
+          "caller": "assertTopLevelCategory",
+          "callee": "db\n\t\t.select({ id: category.id, parentId: category.parentId })\n\t\t.from",
+          "lineNumber": 101
+        },
+        {
+          "caller": "assertTopLevelCategory",
+          "callee": "db\n\t\t.select",
+          "lineNumber": 101
+        },
+        {
+          "caller": "assertTopLevelCategory",
+          "callee": "eq",
+          "lineNumber": 104
+        },
+        {
+          "caller": "createAdminCategory",
+          "callee": "assertTopLevelCategory",
+          "lineNumber": 116
+        },
+        {
+          "caller": "createAdminCategory",
+          "callee": "getUniqueSlug",
+          "lineNumber": 117
+        },
+        {
+          "caller": "createAdminCategory",
+          "callee": "db\n\t\t.insert(category)\n\t\t.values({ name, slug, parentId: parentId ?? null })\n\t\t.returning",
+          "lineNumber": 118
+        },
+        {
+          "caller": "createAdminCategory",
+          "callee": "db\n\t\t.insert(category)\n\t\t.values",
+          "lineNumber": 118
+        },
+        {
+          "caller": "createAdminCategory",
+          "callee": "db\n\t\t.insert",
+          "lineNumber": 118
+        },
+        {
+          "caller": "updateAdminCategory",
+          "callee": "db\n\t\t.select()\n\t\t.from(category)\n\t\t.where(eq(category.id, id))\n\t\t.limit",
+          "lineNumber": 136
+        },
+        {
+          "caller": "updateAdminCategory",
+          "callee": "db\n\t\t.select()\n\t\t.from(category)\n\t\t.where",
+          "lineNumber": 136
+        },
+        {
+          "caller": "updateAdminCategory",
+          "callee": "db\n\t\t.select()\n\t\t.from",
+          "lineNumber": 136
+        },
+        {
+          "caller": "updateAdminCategory",
+          "callee": "db\n\t\t.select",
+          "lineNumber": 136
+        },
+        {
+          "caller": "updateAdminCategory",
+          "callee": "eq",
+          "lineNumber": 139
+        },
+        {
+          "caller": "updateAdminCategory",
+          "callee": "assertTopLevelCategory",
+          "lineNumber": 143
+        },
+        {
+          "caller": "updateAdminCategory",
+          "callee": "db\n\t\t.update(category)\n\t\t.set(values)\n\t\t.where(eq(category.id, id))\n\t\t.returning",
+          "lineNumber": 153
+        },
+        {
+          "caller": "updateAdminCategory",
+          "callee": "db\n\t\t.update(category)\n\t\t.set(values)\n\t\t.where",
+          "lineNumber": 153
+        },
+        {
+          "caller": "updateAdminCategory",
+          "callee": "db\n\t\t.update(category)\n\t\t.set",
+          "lineNumber": 153
+        },
+        {
+          "caller": "updateAdminCategory",
+          "callee": "db\n\t\t.update",
+          "lineNumber": 153
+        },
+        {
+          "caller": "updateAdminCategory",
+          "callee": "eq",
+          "lineNumber": 156
+        },
+        {
+          "caller": "deleteAdminCategory",
+          "callee": "db\n\t\t.select({ id: category.id })\n\t\t.from(category)\n\t\t.where(eq(category.id, id))\n\t\t.limit",
+          "lineNumber": 162
+        },
+        {
+          "caller": "deleteAdminCategory",
+          "callee": "db\n\t\t.select({ id: category.id })\n\t\t.from(category)\n\t\t.where",
+          "lineNumber": 162
+        },
+        {
+          "caller": "deleteAdminCategory",
+          "callee": "db\n\t\t.select({ id: category.id })\n\t\t.from",
+          "lineNumber": 162
+        },
+        {
+          "caller": "deleteAdminCategory",
+          "callee": "db\n\t\t.select",
+          "lineNumber": 162
+        },
+        {
+          "caller": "deleteAdminCategory",
+          "callee": "eq",
+          "lineNumber": 165
+        },
+        {
+          "caller": "deleteAdminCategory",
+          "callee": "db\n\t\t.select({ id: category.id })\n\t\t.from(category)\n\t\t.where(eq(category.parentId, id))\n\t\t.limit",
+          "lineNumber": 168
+        },
+        {
+          "caller": "deleteAdminCategory",
+          "callee": "db\n\t\t.select({ id: category.id })\n\t\t.from(category)\n\t\t.where",
+          "lineNumber": 168
+        },
+        {
+          "caller": "deleteAdminCategory",
+          "callee": "db\n\t\t.select({ id: category.id })\n\t\t.from",
+          "lineNumber": 168
+        },
+        {
+          "caller": "deleteAdminCategory",
+          "callee": "db\n\t\t.select",
+          "lineNumber": 168
+        },
+        {
+          "caller": "deleteAdminCategory",
+          "callee": "eq",
+          "lineNumber": 171
+        },
+        {
+          "caller": "deleteAdminCategory",
+          "callee": "db.delete(category).where",
+          "lineNumber": 174
+        },
+        {
+          "caller": "deleteAdminCategory",
+          "callee": "db.delete",
+          "lineNumber": 174
+        },
+        {
+          "caller": "deleteAdminCategory",
+          "callee": "eq",
+          "lineNumber": 174
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 7,
+        "functionCount": 9,
+        "classCount": 2
+      }
+    },
+    {
+      "path": "src/lib/auth.server.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 59,
+      "nonEmptyLines": 48,
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/auth.server.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 40,
+      "nonEmptyLines": 34,
+      "functions": [
+        {
+          "name": "isStoreOwner",
+          "startLine": 10,
+          "endLine": 13,
+          "params": [
+            "userId"
+          ]
+        },
+        {
+          "name": "getSessionFromHeaders",
+          "startLine": 15,
+          "endLine": 19,
+          "params": [
+            "headers"
+          ]
+        },
+        {
+          "name": "requireMemberFromHeaders",
+          "startLine": 21,
+          "endLine": 32,
+          "params": [
+            "headers"
+          ]
+        },
+        {
+          "name": "requireStoreOwnerFromHeaders",
+          "startLine": 34,
+          "endLine": 40,
+          "params": [
+            "headers"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "isStoreOwner",
+          "line": 10,
+          "isDefault": false
+        },
+        {
+          "name": "getSessionFromHeaders",
+          "line": 15,
+          "isDefault": false
+        },
+        {
+          "name": "requireMemberFromHeaders",
+          "line": 21,
+          "isDefault": false
+        },
+        {
+          "name": "requireStoreOwnerFromHeaders",
+          "line": 34,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "isStoreOwner",
+          "callee": "process.env.STORE_ADMIN_USER_ID?.trim",
+          "lineNumber": 11
+        },
+        {
+          "caller": "isStoreOwner",
+          "callee": "Boolean",
+          "lineNumber": 12
+        },
+        {
+          "caller": "getSessionFromHeaders",
+          "callee": "auth.api.getSession",
+          "lineNumber": 16
+        },
+        {
+          "caller": "getSessionFromHeaders",
+          "callee": "isMemberActive",
+          "lineNumber": 18
+        },
+        {
+          "caller": "requireMemberFromHeaders",
+          "callee": "getSessionFromHeaders",
+          "lineNumber": 24
+        },
+        {
+          "caller": "requireStoreOwnerFromHeaders",
+          "callee": "requireMemberFromHeaders",
+          "lineNumber": 37
+        },
+        {
+          "caller": "requireStoreOwnerFromHeaders",
+          "callee": "isStoreOwner",
+          "lineNumber": 38
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 4,
+        "functionCount": 4,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/routes/admin.categories.tsx",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 592,
+      "nonEmptyLines": 567,
+      "functions": [
+        {
+          "name": "validateSearch",
+          "startLine": 20,
+          "endLine": 27,
+          "params": [
+            "search"
+          ]
+        },
+        {
+          "name": "formatError",
+          "startLine": 40,
+          "endLine": 48,
+          "params": [
+            "error"
+          ]
+        },
+        {
+          "name": "AdminCategoriesPage",
+          "startLine": 50,
+          "endLine": 299,
+          "params": []
+        },
+        {
+          "name": "CategoryCard",
+          "startLine": 301,
+          "endLine": 392,
+          "params": [
+            "{\n\troot,\n\tbusy,\n\tonCreateChild,\n\tonDelete,\n\tonEdit,\n\tonToggle,\n}"
+          ]
+        },
+        {
+          "name": "ActionButtons",
+          "startLine": 394,
+          "endLine": 437,
+          "params": [
+            "{\n\trecord,\n\tbusy,\n\tcanDelete,\n\tonDelete,\n\tonEdit,\n\tonToggle,\n}"
+          ]
+        },
+        {
+          "name": "CategoryEditor",
+          "startLine": 439,
+          "endLine": 542,
+          "params": [
+            "{\n\tcategories,\n\tbusy,\n\terror,\n\teditor,\n\tonClose,\n\tonSubmit,\n}"
+          ]
+        },
+        {
+          "name": "Dialog",
+          "startLine": 544,
+          "endLine": 578,
+          "params": [
+            "{\n\tchildren,\n\ttitle,\n\tonClose,\n}"
+          ]
+        },
+        {
+          "name": "StatusBadge",
+          "startLine": 580,
+          "endLine": 592,
+          "params": [
+            "{ active }"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "Route",
+          "line": 29,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "validateSearch",
+          "callee": "search.query.slice",
+          "lineNumber": 22
+        },
+        {
+          "caller": "validateSearch",
+          "callee": "statuses.includes",
+          "lineNumber": 23
+        },
+        {
+          "caller": "formatError",
+          "callee": "error.message.includes",
+          "lineNumber": 43
+        },
+        {
+          "caller": "AdminCategoriesPage",
+          "callee": "Route.useLoaderData",
+          "lineNumber": 51
+        },
+        {
+          "caller": "AdminCategoriesPage",
+          "callee": "Route.useSearch",
+          "lineNumber": 52
+        },
+        {
+          "caller": "AdminCategoriesPage",
+          "callee": "Route.useNavigate",
+          "lineNumber": 53
+        },
+        {
+          "caller": "AdminCategoriesPage",
+          "callee": "useRouter",
+          "lineNumber": 54
+        },
+        {
+          "caller": "AdminCategoriesPage",
+          "callee": "useState",
+          "lineNumber": 55
+        },
+        {
+          "caller": "AdminCategoriesPage",
+          "callee": "useState",
+          "lineNumber": 56
+        },
+        {
+          "caller": "AdminCategoriesPage",
+          "callee": "useState",
+          "lineNumber": 57
+        },
+        {
+          "caller": "AdminCategoriesPage",
+          "callee": "useState",
+          "lineNumber": 58
+        },
+        {
+          "caller": "AdminCategoriesPage",
+          "callee": "useState",
+          "lineNumber": 59
+        },
+        {
+          "caller": "AdminCategoriesPage",
+          "callee": "useState",
+          "lineNumber": 60
+        },
+        {
+          "caller": "AdminCategoriesPage",
+          "callee": "useEffect",
+          "lineNumber": 62
+        },
+        {
+          "caller": "AdminCategoriesPage",
+          "callee": "setQuery",
+          "lineNumber": 62
+        },
+        {
+          "caller": "updateSearch",
+          "callee": "navigate",
+          "lineNumber": 65
+        },
+        {
+          "caller": "submitSearch",
+          "callee": "event.preventDefault",
+          "lineNumber": 69
+        },
+        {
+          "caller": "submitSearch",
+          "callee": "updateSearch",
+          "lineNumber": 70
+        },
+        {
+          "caller": "submitSearch",
+          "callee": "query.trim",
+          "lineNumber": 70
+        },
+        {
+          "caller": "saveCategory",
+          "callee": "event.preventDefault",
+          "lineNumber": 74
+        },
+        {
+          "caller": "saveCategory",
+          "callee": "String(data.get(\"name\") ?? \"\").trim",
+          "lineNumber": 77
+        },
+        {
+          "caller": "saveCategory",
+          "callee": "String",
+          "lineNumber": 77
+        },
+        {
+          "caller": "saveCategory",
+          "callee": "data.get",
+          "lineNumber": 77
+        },
+        {
+          "caller": "saveCategory",
+          "callee": "data.get",
+          "lineNumber": 78
+        },
+        {
+          "caller": "saveCategory",
+          "callee": "setBusy",
+          "lineNumber": 79
+        },
+        {
+          "caller": "saveCategory",
+          "callee": "setError",
+          "lineNumber": 80
+        },
+        {
+          "caller": "saveCategory",
+          "callee": "setNotice",
+          "lineNumber": 81
+        },
+        {
+          "caller": "saveCategory",
+          "callee": "createAdminCategoryFn",
+          "lineNumber": 84
+        },
+        {
+          "caller": "saveCategory",
+          "callee": "setNotice",
+          "lineNumber": 87
+        },
+        {
+          "caller": "saveCategory",
+          "callee": "String",
+          "lineNumber": 93
+        },
+        {
+          "caller": "saveCategory",
+          "callee": "data.get",
+          "lineNumber": 93
+        },
+        {
+          "caller": "saveCategory",
+          "callee": "updateAdminCategoryFn",
+          "lineNumber": 94
+        },
+        {
+          "caller": "saveCategory",
+          "callee": "Number",
+          "lineNumber": 101
+        },
+        {
+          "caller": "saveCategory",
+          "callee": "setNotice",
+          "lineNumber": 104
+        },
+        {
+          "caller": "saveCategory",
+          "callee": "setEditor",
+          "lineNumber": 106
+        },
+        {
+          "caller": "saveCategory",
+          "callee": "router.invalidate",
+          "lineNumber": 107
+        },
+        {
+          "caller": "saveCategory",
+          "callee": "setError",
+          "lineNumber": 109
+        },
+        {
+          "caller": "saveCategory",
+          "callee": "formatError",
+          "lineNumber": 109
+        },
+        {
+          "caller": "saveCategory",
+          "callee": "setBusy",
+          "lineNumber": 111
+        },
+        {
+          "caller": "toggleStatus",
+          "callee": "setBusy",
+          "lineNumber": 116
+        },
+        {
+          "caller": "toggleStatus",
+          "callee": "setNotice",
+          "lineNumber": 117
+        },
+        {
+          "caller": "toggleStatus",
+          "callee": "setError",
+          "lineNumber": 118
+        },
+        {
+          "caller": "toggleStatus",
+          "callee": "updateAdminCategoryFn",
+          "lineNumber": 120
+        },
+        {
+          "caller": "toggleStatus",
+          "callee": "setNotice",
+          "lineNumber": 123
+        },
+        {
+          "caller": "toggleStatus",
+          "callee": "router.invalidate",
+          "lineNumber": 128
+        },
+        {
+          "caller": "toggleStatus",
+          "callee": "setError",
+          "lineNumber": 130
+        },
+        {
+          "caller": "toggleStatus",
+          "callee": "formatError",
+          "lineNumber": 130
+        },
+        {
+          "caller": "toggleStatus",
+          "callee": "setBusy",
+          "lineNumber": 132
+        },
+        {
+          "caller": "confirmDelete",
+          "callee": "setBusy",
+          "lineNumber": 138
+        },
+        {
+          "caller": "confirmDelete",
+          "callee": "setError",
+          "lineNumber": 139
+        },
+        {
+          "caller": "confirmDelete",
+          "callee": "setNotice",
+          "lineNumber": 140
+        },
+        {
+          "caller": "confirmDelete",
+          "callee": "deleteAdminCategoryFn",
+          "lineNumber": 142
+        },
+        {
+          "caller": "confirmDelete",
+          "callee": "setNotice",
+          "lineNumber": 143
+        },
+        {
+          "caller": "confirmDelete",
+          "callee": "setDeleteTarget",
+          "lineNumber": 148
+        },
+        {
+          "caller": "confirmDelete",
+          "callee": "router.invalidate",
+          "lineNumber": 149
+        },
+        {
+          "caller": "confirmDelete",
+          "callee": "setError",
+          "lineNumber": 151
+        },
+        {
+          "caller": "confirmDelete",
+          "callee": "formatError",
+          "lineNumber": 151
+        },
+        {
+          "caller": "confirmDelete",
+          "callee": "setBusy",
+          "lineNumber": 153
+        },
+        {
+          "caller": "AdminCategoriesPage",
+          "callee": "setEditor",
+          "lineNumber": 169
+        },
+        {
+          "caller": "AdminCategoriesPage",
+          "callee": "setQuery",
+          "lineNumber": 205
+        },
+        {
+          "caller": "AdminCategoriesPage",
+          "callee": "updateSearch",
+          "lineNumber": 216
+        },
+        {
+          "caller": "AdminCategoriesPage",
+          "callee": "roots.map",
+          "lineNumber": 230
+        },
+        {
+          "caller": "AdminCategoriesPage",
+          "callee": "setEditor",
+          "lineNumber": 236
+        },
+        {
+          "caller": "AdminCategoriesPage",
+          "callee": "setDeleteTarget",
+          "lineNumber": 238
+        },
+        {
+          "caller": "AdminCategoriesPage",
+          "callee": "setEditor",
+          "lineNumber": 239
+        },
+        {
+          "caller": "AdminCategoriesPage",
+          "callee": "setEditor",
+          "lineNumber": 265
+        },
+        {
+          "caller": "AdminCategoriesPage",
+          "callee": "setDeleteTarget",
+          "lineNumber": 272
+        },
+        {
+          "caller": "AdminCategoriesPage",
+          "callee": "setDeleteTarget",
+          "lineNumber": 284
+        },
+        {
+          "caller": "CategoryCard",
+          "callee": "root.children.map",
+          "lineNumber": 347
+        },
+        {
+          "caller": "ActionButtons",
+          "callee": "onEdit",
+          "lineNumber": 413
+        },
+        {
+          "caller": "ActionButtons",
+          "callee": "onToggle",
+          "lineNumber": 421
+        },
+        {
+          "caller": "ActionButtons",
+          "callee": "onDelete",
+          "lineNumber": 429
+        },
+        {
+          "caller": "CategoryEditor",
+          "callee": "categories.map",
+          "lineNumber": 503
+        }
+      ],
+      "metrics": {
+        "importCount": 4,
+        "exportCount": 1,
+        "functionCount": 8,
+        "classCount": 0
+      }
+    }
+  ]
+}

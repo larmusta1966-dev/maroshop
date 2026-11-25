@@ -1,0 +1,77 @@
+{
+  "nodes": [
+    {
+      "id": "config:drizzle/meta/0000_snapshot.json",
+      "type": "config",
+      "name": "0000_snapshot.json",
+      "filePath": "drizzle/meta/0000_snapshot.json",
+      "summary": "Drizzle Kit's initial PostgreSQL schema snapshot, recording the account, session, todos, user, and verification tables as the baseline for migration history.",
+      "tags": ["configuration", "database", "schema-history", "migration", "drizzle"],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:drizzle/meta/0001_snapshot.json",
+      "type": "config",
+      "name": "0001_snapshot.json",
+      "filePath": "drizzle/meta/0001_snapshot.json",
+      "summary": "Drizzle Kit schema snapshot after the next migration, preserving the base PostgreSQL tables and adding the admin_user_audit table.",
+      "tags": ["configuration", "database", "schema-history", "migration", "drizzle"],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:drizzle/meta/0002_snapshot.json",
+      "type": "config",
+      "name": "0002_snapshot.json",
+      "filePath": "drizzle/meta/0002_snapshot.json",
+      "summary": "Latest Drizzle Kit schema snapshot in this sequence, retaining prior tables and adding the category table to the PostgreSQL schema state.",
+      "tags": ["configuration", "database", "schema-history", "migration", "drizzle"],
+      "complexity": "complex"
+    },
+    {
+      "id": "config:drizzle/meta/_journal.json",
+      "type": "config",
+      "name": "_journal.json",
+      "filePath": "drizzle/meta/_journal.json",
+      "summary": "Drizzle Kit migration journal listing the ordered PostgreSQL migration tags and their sequence metadata.",
+      "tags": ["configuration", "database", "migration", "drizzle", "build-system"],
+      "complexity": "simple"
+    }
+  ],
+  "edges": [
+    {
+      "source": "config:drizzle/meta/0001_snapshot.json",
+      "target": "config:drizzle/meta/0000_snapshot.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:drizzle/meta/0002_snapshot.json",
+      "target": "config:drizzle/meta/0001_snapshot.json",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "config:drizzle/meta/_journal.json",
+      "target": "config:drizzle/meta/0000_snapshot.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:drizzle/meta/_journal.json",
+      "target": "config:drizzle/meta/0001_snapshot.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "config:drizzle/meta/_journal.json",
+      "target": "config:drizzle/meta/0002_snapshot.json",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ]
+}

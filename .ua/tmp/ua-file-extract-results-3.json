@@ -1,0 +1,1078 @@
+{
+  "scriptCompleted": true,
+  "filesAnalyzed": 10,
+  "filesSkipped": [],
+  "analysisOutcomes": {
+    "structure": {
+      "succeeded": 10,
+      "failed": 0
+    },
+    "callGraph": {
+      "succeeded": 10,
+      "failed": 0,
+      "skipped": 0
+    }
+  },
+  "results": [
+    {
+      "path": "src/db/index.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 5,
+      "nonEmptyLines": 3,
+      "exports": [
+        {
+          "name": "db",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/db/schema.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 127,
+      "nonEmptyLines": 120,
+      "exports": [
+        {
+          "name": "user",
+          "line": 13,
+          "isDefault": false
+        },
+        {
+          "name": "session",
+          "line": 28,
+          "isDefault": false
+        },
+        {
+          "name": "account",
+          "line": 45,
+          "isDefault": false
+        },
+        {
+          "name": "verification",
+          "line": 67,
+          "isDefault": false
+        },
+        {
+          "name": "todos",
+          "line": 80,
+          "isDefault": false
+        },
+        {
+          "name": "category",
+          "line": 86,
+          "isDefault": false
+        },
+        {
+          "name": "adminUserAudit",
+          "line": 105,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 7,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/admin-user-email.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 49,
+      "nonEmptyLines": 44,
+      "functions": [
+        {
+          "name": "escapeHtml",
+          "startLine": 5,
+          "endLine": 12,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "getResend",
+          "startLine": 14,
+          "endLine": 19,
+          "params": []
+        },
+        {
+          "name": "sendMemberStatusEmail",
+          "startLine": 21,
+          "endLine": 49,
+          "params": [
+            "{\n\temail,\n\tname,\n\tactive,\n}"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "sendMemberStatusEmail",
+          "line": 21,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "escapeHtml",
+          "callee": "value\n\t\t.replaceAll(\"&\", \"&amp;\")\n\t\t.replaceAll(\"<\", \"&lt;\")\n\t\t.replaceAll(\">\", \"&gt;\")\n\t\t.replaceAll('\"', \"&quot;\")\n\t\t.replaceAll",
+          "lineNumber": 6
+        },
+        {
+          "caller": "escapeHtml",
+          "callee": "value\n\t\t.replaceAll(\"&\", \"&amp;\")\n\t\t.replaceAll(\"<\", \"&lt;\")\n\t\t.replaceAll(\">\", \"&gt;\")\n\t\t.replaceAll",
+          "lineNumber": 6
+        },
+        {
+          "caller": "escapeHtml",
+          "callee": "value\n\t\t.replaceAll(\"&\", \"&amp;\")\n\t\t.replaceAll(\"<\", \"&lt;\")\n\t\t.replaceAll",
+          "lineNumber": 6
+        },
+        {
+          "caller": "escapeHtml",
+          "callee": "value\n\t\t.replaceAll(\"&\", \"&amp;\")\n\t\t.replaceAll",
+          "lineNumber": 6
+        },
+        {
+          "caller": "escapeHtml",
+          "callee": "value\n\t\t.replaceAll",
+          "lineNumber": 6
+        },
+        {
+          "caller": "sendMemberStatusEmail",
+          "callee": "process.env.RESEND_FROM_EMAIL?.trim",
+          "lineNumber": 31
+        },
+        {
+          "caller": "sendMemberStatusEmail",
+          "callee": "escapeHtml",
+          "lineNumber": 38
+        },
+        {
+          "caller": "sendMemberStatusEmail",
+          "callee": "getResend().emails.send",
+          "lineNumber": 39
+        },
+        {
+          "caller": "sendMemberStatusEmail",
+          "callee": "getResend",
+          "lineNumber": 39
+        },
+        {
+          "caller": "sendMemberStatusEmail",
+          "callee": "from.includes",
+          "lineNumber": 40
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 3,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/admin-users.server.test.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 201,
+      "nonEmptyLines": 178,
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 0,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/admin-users.server.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 279,
+      "nonEmptyLines": 250,
+      "functions": [
+        {
+          "name": "getStoreOwnerId",
+          "startLine": 29,
+          "endLine": 33,
+          "params": []
+        },
+        {
+          "name": "escapeLike",
+          "startLine": 35,
+          "endLine": 37,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "getMemberConditions",
+          "startLine": 39,
+          "endLine": 58,
+          "params": [
+            "input"
+          ]
+        },
+        {
+          "name": "assertManageableMember",
+          "startLine": 60,
+          "endLine": 64,
+          "params": [
+            "member"
+          ]
+        },
+        {
+          "name": "getAdminUserSummary",
+          "startLine": 66,
+          "endLine": 79,
+          "params": []
+        },
+        {
+          "name": "listAdminUsers",
+          "startLine": 81,
+          "endLine": 130,
+          "params": [
+            "input"
+          ]
+        },
+        {
+          "name": "getAdminUserDetail",
+          "startLine": 132,
+          "endLine": 170,
+          "params": [
+            "targetUserId"
+          ]
+        },
+        {
+          "name": "updateAdminUserName",
+          "startLine": 172,
+          "endLine": 209,
+          "params": [
+            "{\n\tactorUserId,\n\ttargetUserId,\n\tname,\n}"
+          ]
+        },
+        {
+          "name": "setAdminUserActive",
+          "startLine": 211,
+          "endLine": 279,
+          "params": [
+            "{\n\tactorUserId,\n\ttargetUserId,\n\tactive,\n\treason,\n}"
+          ]
+        }
+      ],
+      "classes": [
+        {
+          "name": "AdminUserNotFoundError",
+          "startLine": 22,
+          "endLine": 27,
+          "methods": [
+            "constructor"
+          ],
+          "properties": []
+        }
+      ],
+      "exports": [
+        {
+          "name": "AdminUserNotFoundError",
+          "line": 22,
+          "isDefault": false
+        },
+        {
+          "name": "getAdminUserSummary",
+          "line": 66,
+          "isDefault": false
+        },
+        {
+          "name": "listAdminUsers",
+          "line": 81,
+          "isDefault": false
+        },
+        {
+          "name": "getAdminUserDetail",
+          "line": 132,
+          "isDefault": false
+        },
+        {
+          "name": "updateAdminUserName",
+          "line": 172,
+          "isDefault": false
+        },
+        {
+          "name": "setAdminUserActive",
+          "line": 211,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "constructor",
+          "callee": "super",
+          "lineNumber": 24
+        },
+        {
+          "caller": "getStoreOwnerId",
+          "callee": "process.env.STORE_ADMIN_USER_ID?.trim",
+          "lineNumber": 30
+        },
+        {
+          "caller": "escapeLike",
+          "callee": "value.replace",
+          "lineNumber": 36
+        },
+        {
+          "caller": "getMemberConditions",
+          "callee": "ne",
+          "lineNumber": 40
+        },
+        {
+          "caller": "getMemberConditions",
+          "callee": "getStoreOwnerId",
+          "lineNumber": 40
+        },
+        {
+          "caller": "getMemberConditions",
+          "callee": "conditions.push",
+          "lineNumber": 41
+        },
+        {
+          "caller": "getMemberConditions",
+          "callee": "isNull",
+          "lineNumber": 41
+        },
+        {
+          "caller": "getMemberConditions",
+          "callee": "conditions.push",
+          "lineNumber": 43
+        },
+        {
+          "caller": "getMemberConditions",
+          "callee": "sql",
+          "lineNumber": 43
+        },
+        {
+          "caller": "getMemberConditions",
+          "callee": "input.query.trim",
+          "lineNumber": 45
+        },
+        {
+          "caller": "getMemberConditions",
+          "callee": "escapeLike",
+          "lineNumber": 47
+        },
+        {
+          "caller": "getMemberConditions",
+          "callee": "or",
+          "lineNumber": 48
+        },
+        {
+          "caller": "getMemberConditions",
+          "callee": "ilike",
+          "lineNumber": 49
+        },
+        {
+          "caller": "getMemberConditions",
+          "callee": "ilike",
+          "lineNumber": 50
+        },
+        {
+          "caller": "getMemberConditions",
+          "callee": "conditions.push",
+          "lineNumber": 52
+        },
+        {
+          "caller": "getMemberConditions",
+          "callee": "and",
+          "lineNumber": 55
+        },
+        {
+          "caller": "assertManageableMember",
+          "callee": "getStoreOwnerId",
+          "lineNumber": 61
+        },
+        {
+          "caller": "getAdminUserSummary",
+          "callee": "db\n\t\t.select({\n\t\t\tactive: sql<number>`count(*) filter (where ${user.deactivatedAt} is null)::int`,\n\t\t\tdeactivated: sql<number>`count(*) filter (where ${user.deactivatedAt} is not null)::int`,\n\t\t})\n\t\t.from(user)\n\t\t.where",
+          "lineNumber": 67
+        },
+        {
+          "caller": "getAdminUserSummary",
+          "callee": "db\n\t\t.select({\n\t\t\tactive: sql<number>`count(*) filter (where ${user.deactivatedAt} is null)::int`,\n\t\t\tdeactivated: sql<number>`count(*) filter (where ${user.deactivatedAt} is not null)::int`,\n\t\t})\n\t\t.from",
+          "lineNumber": 67
+        },
+        {
+          "caller": "getAdminUserSummary",
+          "callee": "db\n\t\t.select",
+          "lineNumber": 67
+        },
+        {
+          "caller": "getAdminUserSummary",
+          "callee": "ne",
+          "lineNumber": 73
+        },
+        {
+          "caller": "getAdminUserSummary",
+          "callee": "getStoreOwnerId",
+          "lineNumber": 73
+        },
+        {
+          "caller": "listAdminUsers",
+          "callee": "getMemberConditions",
+          "lineNumber": 82
+        },
+        {
+          "caller": "listAdminUsers",
+          "callee": "getStoreOwnerId",
+          "lineNumber": 83
+        },
+        {
+          "caller": "listAdminUsers",
+          "callee": "db\n\t\t.select({\n\t\t\tid: user.id,\n\t\t\tname: user.name,\n\t\t\temail: user.email,\n\t\t\temailVerified: user.emailVerified,\n\t\t\tcreatedAt: user.createdAt,\n\t\t})\n\t\t.from(user)\n\t\t.where(eq(user.id, ownerId))\n\t\t.limit",
+          "lineNumber": 84
+        },
+        {
+          "caller": "listAdminUsers",
+          "callee": "db\n\t\t.select({\n\t\t\tid: user.id,\n\t\t\tname: user.name,\n\t\t\temail: user.email,\n\t\t\temailVerified: user.emailVerified,\n\t\t\tcreatedAt: user.createdAt,\n\t\t})\n\t\t.from(user)\n\t\t.where",
+          "lineNumber": 84
+        },
+        {
+          "caller": "listAdminUsers",
+          "callee": "db\n\t\t.select({\n\t\t\tid: user.id,\n\t\t\tname: user.name,\n\t\t\temail: user.email,\n\t\t\temailVerified: user.emailVerified,\n\t\t\tcreatedAt: user.createdAt,\n\t\t})\n\t\t.from",
+          "lineNumber": 84
+        },
+        {
+          "caller": "listAdminUsers",
+          "callee": "db\n\t\t.select",
+          "lineNumber": 84
+        },
+        {
+          "caller": "listAdminUsers",
+          "callee": "eq",
+          "lineNumber": 93
+        },
+        {
+          "caller": "listAdminUsers",
+          "callee": "db\n\t\t.select({ total: count() })\n\t\t.from(user)\n\t\t.where",
+          "lineNumber": 95
+        },
+        {
+          "caller": "listAdminUsers",
+          "callee": "db\n\t\t.select({ total: count() })\n\t\t.from",
+          "lineNumber": 95
+        },
+        {
+          "caller": "listAdminUsers",
+          "callee": "db\n\t\t.select",
+          "lineNumber": 95
+        },
+        {
+          "caller": "listAdminUsers",
+          "callee": "count",
+          "lineNumber": 96
+        },
+        {
+          "caller": "listAdminUsers",
+          "callee": "Math.ceil",
+          "lineNumber": 100
+        },
+        {
+          "caller": "listAdminUsers",
+          "callee": "Math.min",
+          "lineNumber": 101
+        },
+        {
+          "caller": "listAdminUsers",
+          "callee": "Math.max",
+          "lineNumber": 101
+        },
+        {
+          "caller": "listAdminUsers",
+          "callee": "db\n\t\t.select({\n\t\t\tid: user.id,\n\t\t\tname: user.name,\n\t\t\temail: user.email,\n\t\t\temailVerified: user.emailVerified,\n\t\t\tcreatedAt: user.createdAt,\n\t\t\tdeactivatedAt: user.deactivatedAt,\n\t\t})\n\t\t.from(user)\n\t\t.where(where)\n\t\t.orderBy(desc(user.createdAt), desc(user.id))\n\t\t.limit(PAGE_SIZE)\n\t\t.offset",
+          "lineNumber": 102
+        },
+        {
+          "caller": "listAdminUsers",
+          "callee": "db\n\t\t.select({\n\t\t\tid: user.id,\n\t\t\tname: user.name,\n\t\t\temail: user.email,\n\t\t\temailVerified: user.emailVerified,\n\t\t\tcreatedAt: user.createdAt,\n\t\t\tdeactivatedAt: user.deactivatedAt,\n\t\t})\n\t\t.from(user)\n\t\t.where(where)\n\t\t.orderBy(desc(user.createdAt), desc(user.id))\n\t\t.limit",
+          "lineNumber": 102
+        },
+        {
+          "caller": "listAdminUsers",
+          "callee": "db\n\t\t.select({\n\t\t\tid: user.id,\n\t\t\tname: user.name,\n\t\t\temail: user.email,\n\t\t\temailVerified: user.emailVerified,\n\t\t\tcreatedAt: user.createdAt,\n\t\t\tdeactivatedAt: user.deactivatedAt,\n\t\t})\n\t\t.from(user)\n\t\t.where(where)\n\t\t.orderBy",
+          "lineNumber": 102
+        },
+        {
+          "caller": "listAdminUsers",
+          "callee": "db\n\t\t.select({\n\t\t\tid: user.id,\n\t\t\tname: user.name,\n\t\t\temail: user.email,\n\t\t\temailVerified: user.emailVerified,\n\t\t\tcreatedAt: user.createdAt,\n\t\t\tdeactivatedAt: user.deactivatedAt,\n\t\t})\n\t\t.from(user)\n\t\t.where",
+          "lineNumber": 102
+        },
+        {
+          "caller": "listAdminUsers",
+          "callee": "db\n\t\t.select({\n\t\t\tid: user.id,\n\t\t\tname: user.name,\n\t\t\temail: user.email,\n\t\t\temailVerified: user.emailVerified,\n\t\t\tcreatedAt: user.createdAt,\n\t\t\tdeactivatedAt: user.deactivatedAt,\n\t\t})\n\t\t.from",
+          "lineNumber": 102
+        },
+        {
+          "caller": "listAdminUsers",
+          "callee": "db\n\t\t.select",
+          "lineNumber": 102
+        },
+        {
+          "caller": "listAdminUsers",
+          "callee": "desc",
+          "lineNumber": 113
+        },
+        {
+          "caller": "listAdminUsers",
+          "callee": "desc",
+          "lineNumber": 113
+        },
+        {
+          "caller": "listAdminUsers",
+          "callee": "items.map",
+          "lineNumber": 119
+        },
+        {
+          "caller": "getAdminUserDetail",
+          "callee": "db\n\t\t.select({\n\t\t\tid: user.id,\n\t\t\tname: user.name,\n\t\t\temail: user.email,\n\t\t\temailVerified: user.emailVerified,\n\t\t\tcreatedAt: user.createdAt,\n\t\t\tupdatedAt: user.updatedAt,\n\t\t\tdeactivatedAt: user.deactivatedAt,\n\t\t})\n\t\t.from(user)\n\t\t.where(eq(user.id, targetUserId))\n\t\t.limit",
+          "lineNumber": 133
+        },
+        {
+          "caller": "getAdminUserDetail",
+          "callee": "db\n\t\t.select({\n\t\t\tid: user.id,\n\t\t\tname: user.name,\n\t\t\temail: user.email,\n\t\t\temailVerified: user.emailVerified,\n\t\t\tcreatedAt: user.createdAt,\n\t\t\tupdatedAt: user.updatedAt,\n\t\t\tdeactivatedAt: user.deactivatedAt,\n\t\t})\n\t\t.from(user)\n\t\t.where",
+          "lineNumber": 133
+        },
+        {
+          "caller": "getAdminUserDetail",
+          "callee": "db\n\t\t.select({\n\t\t\tid: user.id,\n\t\t\tname: user.name,\n\t\t\temail: user.email,\n\t\t\temailVerified: user.emailVerified,\n\t\t\tcreatedAt: user.createdAt,\n\t\t\tupdatedAt: user.updatedAt,\n\t\t\tdeactivatedAt: user.deactivatedAt,\n\t\t})\n\t\t.from",
+          "lineNumber": 133
+        },
+        {
+          "caller": "getAdminUserDetail",
+          "callee": "db\n\t\t.select",
+          "lineNumber": 133
+        },
+        {
+          "caller": "getAdminUserDetail",
+          "callee": "eq",
+          "lineNumber": 144
+        },
+        {
+          "caller": "getAdminUserDetail",
+          "callee": "getStoreOwnerId",
+          "lineNumber": 146
+        },
+        {
+          "caller": "getAdminUserDetail",
+          "callee": "db\n\t\t.select({\n\t\t\tid: adminUserAudit.id,\n\t\t\taction: adminUserAudit.action,\n\t\t\tpreviousName: adminUserAudit.previousName,\n\t\t\tnextName: adminUserAudit.nextName,\n\t\t\treason: adminUserAudit.reason,\n\t\t\tactorUserId: adminUserAudit.actorUserId,\n\t\t\tcreatedAt: adminUserAudit.createdAt,\n\t\t})\n\t\t.from(adminUserAudit)\n\t\t.where(eq(adminUserAudit.targetUserId, targetUserId))\n\t\t.orderBy(desc(adminUserAudit.createdAt), desc(adminUserAudit.id))\n\t\t.limit",
+          "lineNumber": 148
+        },
+        {
+          "caller": "getAdminUserDetail",
+          "callee": "db\n\t\t.select({\n\t\t\tid: adminUserAudit.id,\n\t\t\taction: adminUserAudit.action,\n\t\t\tpreviousName: adminUserAudit.previousName,\n\t\t\tnextName: adminUserAudit.nextName,\n\t\t\treason: adminUserAudit.reason,\n\t\t\tactorUserId: adminUserAudit.actorUserId,\n\t\t\tcreatedAt: adminUserAudit.createdAt,\n\t\t})\n\t\t.from(adminUserAudit)\n\t\t.where(eq(adminUserAudit.targetUserId, targetUserId))\n\t\t.orderBy",
+          "lineNumber": 148
+        },
+        {
+          "caller": "getAdminUserDetail",
+          "callee": "db\n\t\t.select({\n\t\t\tid: adminUserAudit.id,\n\t\t\taction: adminUserAudit.action,\n\t\t\tpreviousName: adminUserAudit.previousName,\n\t\t\tnextName: adminUserAudit.nextName,\n\t\t\treason: adminUserAudit.reason,\n\t\t\tactorUserId: adminUserAudit.actorUserId,\n\t\t\tcreatedAt: adminUserAudit.createdAt,\n\t\t})\n\t\t.from(adminUserAudit)\n\t\t.where",
+          "lineNumber": 148
+        },
+        {
+          "caller": "getAdminUserDetail",
+          "callee": "db\n\t\t.select({\n\t\t\tid: adminUserAudit.id,\n\t\t\taction: adminUserAudit.action,\n\t\t\tpreviousName: adminUserAudit.previousName,\n\t\t\tnextName: adminUserAudit.nextName,\n\t\t\treason: adminUserAudit.reason,\n\t\t\tactorUserId: adminUserAudit.actorUserId,\n\t\t\tcreatedAt: adminUserAudit.createdAt,\n\t\t})\n\t\t.from",
+          "lineNumber": 148
+        },
+        {
+          "caller": "getAdminUserDetail",
+          "callee": "db\n\t\t.select",
+          "lineNumber": 148
+        },
+        {
+          "caller": "getAdminUserDetail",
+          "callee": "eq",
+          "lineNumber": 159
+        },
+        {
+          "caller": "getAdminUserDetail",
+          "callee": "desc",
+          "lineNumber": 160
+        },
+        {
+          "caller": "getAdminUserDetail",
+          "callee": "desc",
+          "lineNumber": 160
+        },
+        {
+          "caller": "updateAdminUserName",
+          "callee": "getStoreOwnerId",
+          "lineNumber": 181
+        },
+        {
+          "caller": "updateAdminUserName",
+          "callee": "db.transaction",
+          "lineNumber": 184
+        },
+        {
+          "caller": "updateAdminUserName",
+          "callee": "tx\n\t\t\t.select({ id: user.id, name: user.name })\n\t\t\t.from(user)\n\t\t\t.where(eq(user.id, targetUserId))\n\t\t\t.for(\"update\")\n\t\t\t.limit",
+          "lineNumber": 185
+        },
+        {
+          "caller": "updateAdminUserName",
+          "callee": "tx\n\t\t\t.select({ id: user.id, name: user.name })\n\t\t\t.from(user)\n\t\t\t.where(eq(user.id, targetUserId))\n\t\t\t.for",
+          "lineNumber": 185
+        },
+        {
+          "caller": "updateAdminUserName",
+          "callee": "tx\n\t\t\t.select({ id: user.id, name: user.name })\n\t\t\t.from(user)\n\t\t\t.where",
+          "lineNumber": 185
+        },
+        {
+          "caller": "updateAdminUserName",
+          "callee": "tx\n\t\t\t.select({ id: user.id, name: user.name })\n\t\t\t.from",
+          "lineNumber": 185
+        },
+        {
+          "caller": "updateAdminUserName",
+          "callee": "tx\n\t\t\t.select",
+          "lineNumber": 185
+        },
+        {
+          "caller": "updateAdminUserName",
+          "callee": "eq",
+          "lineNumber": 188
+        },
+        {
+          "caller": "updateAdminUserName",
+          "callee": "assertManageableMember",
+          "lineNumber": 191
+        },
+        {
+          "caller": "updateAdminUserName",
+          "callee": "tx\n\t\t\t.update(user)\n\t\t\t.set({ name, updatedAt: now })\n\t\t\t.where",
+          "lineNumber": 196
+        },
+        {
+          "caller": "updateAdminUserName",
+          "callee": "tx\n\t\t\t.update(user)\n\t\t\t.set",
+          "lineNumber": 196
+        },
+        {
+          "caller": "updateAdminUserName",
+          "callee": "tx\n\t\t\t.update",
+          "lineNumber": 196
+        },
+        {
+          "caller": "updateAdminUserName",
+          "callee": "eq",
+          "lineNumber": 199
+        },
+        {
+          "caller": "updateAdminUserName",
+          "callee": "tx.insert(adminUserAudit).values",
+          "lineNumber": 200
+        },
+        {
+          "caller": "updateAdminUserName",
+          "callee": "tx.insert",
+          "lineNumber": 200
+        },
+        {
+          "caller": "setAdminUserActive",
+          "callee": "getStoreOwnerId",
+          "lineNumber": 222
+        },
+        {
+          "caller": "setAdminUserActive",
+          "callee": "db.transaction",
+          "lineNumber": 225
+        },
+        {
+          "caller": "setAdminUserActive",
+          "callee": "tx\n\t\t\t.select({\n\t\t\t\tid: user.id,\n\t\t\t\tname: user.name,\n\t\t\t\temail: user.email,\n\t\t\t\tdeactivatedAt: user.deactivatedAt,\n\t\t\t})\n\t\t\t.from(user)\n\t\t\t.where(eq(user.id, targetUserId))\n\t\t\t.for(\"update\")\n\t\t\t.limit",
+          "lineNumber": 226
+        },
+        {
+          "caller": "setAdminUserActive",
+          "callee": "tx\n\t\t\t.select({\n\t\t\t\tid: user.id,\n\t\t\t\tname: user.name,\n\t\t\t\temail: user.email,\n\t\t\t\tdeactivatedAt: user.deactivatedAt,\n\t\t\t})\n\t\t\t.from(user)\n\t\t\t.where(eq(user.id, targetUserId))\n\t\t\t.for",
+          "lineNumber": 226
+        },
+        {
+          "caller": "setAdminUserActive",
+          "callee": "tx\n\t\t\t.select({\n\t\t\t\tid: user.id,\n\t\t\t\tname: user.name,\n\t\t\t\temail: user.email,\n\t\t\t\tdeactivatedAt: user.deactivatedAt,\n\t\t\t})\n\t\t\t.from(user)\n\t\t\t.where",
+          "lineNumber": 226
+        },
+        {
+          "caller": "setAdminUserActive",
+          "callee": "tx\n\t\t\t.select({\n\t\t\t\tid: user.id,\n\t\t\t\tname: user.name,\n\t\t\t\temail: user.email,\n\t\t\t\tdeactivatedAt: user.deactivatedAt,\n\t\t\t})\n\t\t\t.from",
+          "lineNumber": 226
+        },
+        {
+          "caller": "setAdminUserActive",
+          "callee": "tx\n\t\t\t.select",
+          "lineNumber": 226
+        },
+        {
+          "caller": "setAdminUserActive",
+          "callee": "eq",
+          "lineNumber": 234
+        },
+        {
+          "caller": "setAdminUserActive",
+          "callee": "assertManageableMember",
+          "lineNumber": 237
+        },
+        {
+          "caller": "setAdminUserActive",
+          "callee": "tx\n\t\t\t.update(user)\n\t\t\t.set({ deactivatedAt: active ? null : now, updatedAt: now })\n\t\t\t.where",
+          "lineNumber": 244
+        },
+        {
+          "caller": "setAdminUserActive",
+          "callee": "tx\n\t\t\t.update(user)\n\t\t\t.set",
+          "lineNumber": 244
+        },
+        {
+          "caller": "setAdminUserActive",
+          "callee": "tx\n\t\t\t.update",
+          "lineNumber": 244
+        },
+        {
+          "caller": "setAdminUserActive",
+          "callee": "eq",
+          "lineNumber": 247
+        },
+        {
+          "caller": "setAdminUserActive",
+          "callee": "tx.delete(session).where",
+          "lineNumber": 250
+        },
+        {
+          "caller": "setAdminUserActive",
+          "callee": "tx.delete",
+          "lineNumber": 250
+        },
+        {
+          "caller": "setAdminUserActive",
+          "callee": "eq",
+          "lineNumber": 250
+        },
+        {
+          "caller": "setAdminUserActive",
+          "callee": "tx.insert(adminUserAudit).values",
+          "lineNumber": 253
+        },
+        {
+          "caller": "setAdminUserActive",
+          "callee": "tx.insert",
+          "lineNumber": 253
+        },
+        {
+          "caller": "setAdminUserActive",
+          "callee": "reason?.trim",
+          "lineNumber": 257
+        },
+        {
+          "caller": "setAdminUserActive",
+          "callee": "sendMemberStatusEmail",
+          "lineNumber": 269
+        },
+        {
+          "caller": "setAdminUserActive",
+          "callee": "console.error",
+          "lineNumber": 276
+        }
+      ],
+      "metrics": {
+        "importCount": 3,
+        "exportCount": 6,
+        "functionCount": 9,
+        "classCount": 1
+      }
+    },
+    {
+      "path": "src/lib/auth-email.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 82,
+      "nonEmptyLines": 74,
+      "functions": [
+        {
+          "name": "escapeHtml",
+          "startLine": 38,
+          "endLine": 45,
+          "params": [
+            "value"
+          ]
+        },
+        {
+          "name": "sendAuthOtpEmail",
+          "startLine": 47,
+          "endLine": 82,
+          "params": [
+            "{\n\temail,\n\totp,\n\ttype,\n}"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "sendAuthOtpEmail",
+          "line": 47,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "escapeHtml",
+          "callee": "value\n\t\t.replaceAll(\"&\", \"&amp;\")\n\t\t.replaceAll(\"<\", \"&lt;\")\n\t\t.replaceAll(\">\", \"&gt;\")\n\t\t.replaceAll('\"', \"&quot;\")\n\t\t.replaceAll",
+          "lineNumber": 39
+        },
+        {
+          "caller": "escapeHtml",
+          "callee": "value\n\t\t.replaceAll(\"&\", \"&amp;\")\n\t\t.replaceAll(\"<\", \"&lt;\")\n\t\t.replaceAll(\">\", \"&gt;\")\n\t\t.replaceAll",
+          "lineNumber": 39
+        },
+        {
+          "caller": "escapeHtml",
+          "callee": "value\n\t\t.replaceAll(\"&\", \"&amp;\")\n\t\t.replaceAll(\"<\", \"&lt;\")\n\t\t.replaceAll",
+          "lineNumber": 39
+        },
+        {
+          "caller": "escapeHtml",
+          "callee": "value\n\t\t.replaceAll(\"&\", \"&amp;\")\n\t\t.replaceAll",
+          "lineNumber": 39
+        },
+        {
+          "caller": "escapeHtml",
+          "callee": "value\n\t\t.replaceAll",
+          "lineNumber": 39
+        },
+        {
+          "caller": "sendAuthOtpEmail",
+          "callee": "process.env.RESEND_FROM_EMAIL?.trim",
+          "lineNumber": 60
+        },
+        {
+          "caller": "sendAuthOtpEmail",
+          "callee": "resend.emails.send",
+          "lineNumber": 64
+        },
+        {
+          "caller": "sendAuthOtpEmail",
+          "callee": "from.includes",
+          "lineNumber": 65
+        },
+        {
+          "caller": "sendAuthOtpEmail",
+          "callee": "escapeHtml",
+          "lineNumber": 72
+        }
+      ],
+      "metrics": {
+        "importCount": 0,
+        "exportCount": 1,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/auth.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 52,
+      "nonEmptyLines": 49,
+      "exports": [
+        {
+          "name": "auth",
+          "line": 19,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 5,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/lib/member-access.server.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 23,
+      "nonEmptyLines": 20,
+      "functions": [
+        {
+          "name": "isMemberActive",
+          "startLine": 7,
+          "endLine": 14,
+          "params": [
+            "userId"
+          ]
+        },
+        {
+          "name": "assertMemberCanSignIn",
+          "startLine": 16,
+          "endLine": 23,
+          "params": [
+            "userId"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "isMemberActive",
+          "line": 7,
+          "isDefault": false
+        },
+        {
+          "name": "assertMemberCanSignIn",
+          "line": 16,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "isMemberActive",
+          "callee": "db\n\t\t.select({ deactivatedAt: user.deactivatedAt })\n\t\t.from(user)\n\t\t.where(eq(user.id, userId))\n\t\t.limit",
+          "lineNumber": 8
+        },
+        {
+          "caller": "isMemberActive",
+          "callee": "db\n\t\t.select({ deactivatedAt: user.deactivatedAt })\n\t\t.from(user)\n\t\t.where",
+          "lineNumber": 8
+        },
+        {
+          "caller": "isMemberActive",
+          "callee": "db\n\t\t.select({ deactivatedAt: user.deactivatedAt })\n\t\t.from",
+          "lineNumber": 8
+        },
+        {
+          "caller": "isMemberActive",
+          "callee": "db\n\t\t.select",
+          "lineNumber": 8
+        },
+        {
+          "caller": "isMemberActive",
+          "callee": "eq",
+          "lineNumber": 11
+        },
+        {
+          "caller": "isMemberActive",
+          "callee": "Boolean",
+          "lineNumber": 13
+        },
+        {
+          "caller": "assertMemberCanSignIn",
+          "callee": "isMemberActive",
+          "lineNumber": 17
+        },
+        {
+          "caller": "assertMemberCanSignIn",
+          "callee": "APIError.from",
+          "lineNumber": 18
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/mcp-todos.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 24,
+      "nonEmptyLines": 19,
+      "functions": [
+        {
+          "name": "getTodos",
+          "startLine": 9,
+          "endLine": 11,
+          "params": []
+        },
+        {
+          "name": "addTodo",
+          "startLine": 13,
+          "endLine": 24,
+          "params": [
+            "title"
+          ]
+        }
+      ],
+      "exports": [
+        {
+          "name": "getTodos",
+          "line": 9,
+          "isDefault": false
+        },
+        {
+          "name": "addTodo",
+          "line": 13,
+          "isDefault": false
+        }
+      ],
+      "callGraph": [
+        {
+          "caller": "getTodos",
+          "callee": "db.select({ id: todos.id, title: todos.title }).from",
+          "lineNumber": 10
+        },
+        {
+          "caller": "getTodos",
+          "callee": "db.select",
+          "lineNumber": 10
+        },
+        {
+          "caller": "addTodo",
+          "callee": "db\n    .insert(todos)\n    .values({ title })\n    .returning",
+          "lineNumber": 14
+        },
+        {
+          "caller": "addTodo",
+          "callee": "db\n    .insert(todos)\n    .values",
+          "lineNumber": 14
+        },
+        {
+          "caller": "addTodo",
+          "callee": "db\n    .insert",
+          "lineNumber": 14
+        }
+      ],
+      "metrics": {
+        "importCount": 2,
+        "exportCount": 2,
+        "functionCount": 2,
+        "classCount": 0
+      }
+    },
+    {
+      "path": "src/routes/api/auth/$.ts",
+      "language": "typescript",
+      "fileCategory": "code",
+      "totalLines": 12,
+      "nonEmptyLines": 10,
+      "exports": [
+        {
+          "name": "Route",
+          "line": 5,
+          "isDefault": false
+        }
+      ],
+      "metrics": {
+        "importCount": 1,
+        "exportCount": 1,
+        "functionCount": 0,
+        "classCount": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,143 @@
+{
+  "nodes": [
+    {
+      "id": "file:src/lib/auth-rate-limit.ts",
+      "type": "file",
+      "name": "auth-rate-limit.ts",
+      "filePath": "src/lib/auth-rate-limit.ts",
+      "summary": "Implements Better Auth rate limiting with validated rules and a Redis-backed fixed-window counter. It lazily connects to Redis and returns retry timing when a key exceeds its limit.",
+      "tags": ["security", "rate-limiting", "redis", "service"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/auth-rate-limit.ts:validateRule",
+      "type": "function",
+      "name": "validateRule",
+      "filePath": "src/lib/auth-rate-limit.ts",
+      "lineRange": [46, 57],
+      "summary": "Rejects rate limit rules with non-positive windows or non-positive, non-integer request limits.",
+      "tags": ["validation", "rate-limiting", "security"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/auth-rate-limit.ts:getConnectedRedis",
+      "type": "function",
+      "name": "getConnectedRedis",
+      "filePath": "src/lib/auth-rate-limit.ts",
+      "lineRange": [59, 76],
+      "summary": "Requires REDIS_URL and establishes a shared lazy Redis connection before returning the client.",
+      "tags": ["redis", "connection-management", "security"],
+      "complexity": "simple"
+    },
+    {
+      "id": "function:src/lib/auth-rate-limit.ts:consumeRateLimit",
+      "type": "function",
+      "name": "consumeRateLimit",
+      "filePath": "src/lib/auth-rate-limit.ts",
+      "lineRange": [78, 98],
+      "summary": "Atomically consumes a rate-limit slot through a Redis Lua script and returns whether the request is allowed plus its retry delay.",
+      "tags": ["rate-limiting", "redis", "api", "validation"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/lib/email.ts",
+      "type": "file",
+      "name": "email.ts",
+      "filePath": "src/lib/email.ts",
+      "summary": "Sends contact form messages through Resend using configured sender and recipient addresses. It escapes submitted content before composing the HTML email and includes a plain-text alternative.",
+      "tags": ["email", "service", "validation", "api-handler"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "function:src/lib/email.ts:sendContactEmail",
+      "type": "function",
+      "name": "sendContactEmail",
+      "filePath": "src/lib/email.ts",
+      "lineRange": [29, 87],
+      "summary": "Builds and sends a contact email through Resend, escaping user-provided HTML and setting the sender, recipient, and reply-to address.",
+      "tags": ["email", "resend", "service", "validation"],
+      "complexity": "moderate"
+    },
+    {
+      "id": "file:src/routes/api/contact.ts",
+      "type": "file",
+      "name": "contact.ts",
+      "filePath": "src/routes/api/contact.ts",
+      "summary": "Defines the POST handler for contact form submissions, validating payloads, applying hashed-IP rate limits, and returning appropriate error responses. Valid submissions are forwarded to the email service, while the honeypot field silently accepts bots.",
+      "tags": ["api-handler", "validation", "rate-limiting", "security"],
+      "complexity": "moderate"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/lib/auth-rate-limit.ts",
+      "target": "function:src/lib/auth-rate-limit.ts:validateRule",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/auth-rate-limit.ts",
+      "target": "function:src/lib/auth-rate-limit.ts:getConnectedRedis",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/auth-rate-limit.ts",
+      "target": "function:src/lib/auth-rate-limit.ts:consumeRateLimit",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/auth-rate-limit.ts",
+      "target": "function:src/lib/auth-rate-limit.ts:consumeRateLimit",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/auth-rate-limit.ts:consumeRateLimit",
+      "target": "function:src/lib/auth-rate-limit.ts:validateRule",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "function:src/lib/auth-rate-limit.ts:consumeRateLimit",
+      "target": "function:src/lib/auth-rate-limit.ts:getConnectedRedis",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/lib/email.ts",
+      "target": "function:src/lib/email.ts:sendContactEmail",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "file:src/lib/email.ts",
+      "target": "function:src/lib/email.ts:sendContactEmail",
+      "type": "exports",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "file:src/routes/api/contact.ts",
+      "target": "file:src/lib/auth-rate-limit.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "file:src/routes/api/contact.ts",
+      "target": "file:src/lib/email.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.7
+    }
+  ]
+}

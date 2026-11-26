@@ -43,6 +43,13 @@
       "when": 1795604055726,
       "tag": "0005_wide_christian_walker",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1795604455799,
+      "tag": "0006_clean_azazel",
+      "breakpoints": true
     }
   ]
 }

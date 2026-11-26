@@ -43,3 +43,10 @@ _Avoid_: Order, checkout.
 **Checkout**:
 The process that validates a cart, creates an order, reserves inventory, and starts a payment attempt.
 _Avoid_: Payment (payment is one part of checkout).
+
+## Inventory transaction rules
+
+- Available stock is `on-hand - reserved - allocated`; lot balance updates and their stock-movement rows commit in the same PostgreSQL transaction.
+- Reservation selection follows first-expiring-first-out (FEFO), skips quarantined and past-best-before lots, and locks candidate lots by stable lot ID before planning allocations.
+- The reservation lifecycle is `active → committed → allocated`; release and expiry are terminal outcomes. Expiry applies only to unpaid orders so an in-flight payment cannot lose its stock hold.
+- Inventory service methods that accept a transaction are composed with order and payment state changes by the caller, so those state transitions can commit atomically with stock changes.

@@ -1,9 +1,10 @@
+import { sql } from "drizzle-orm";
 import {
 	type AnyPgColumn,
+	bigint,
 	boolean,
 	check,
 	date,
-	bigint,
 	index,
 	integer,
 	jsonb,
@@ -15,7 +16,6 @@ import {
 	uniqueIndex,
 	uuid,
 } from "drizzle-orm/pg-core";
-import { sql } from "drizzle-orm";
 
 const createdAt = () =>
 	timestamp("created_at", { withTimezone: true, mode: "date" })
@@ -38,7 +38,7 @@ export const cartStatusEnum = pgEnum("cart_status", [
 ]);
 export const inventoryReservationStatusEnum = pgEnum(
 	"inventory_reservation_status",
-	["active", "committed", "released", "expired"],
+	["active", "committed", "allocated", "released", "expired"],
 );
 export const inventoryMovementTypeEnum = pgEnum("inventory_movement_type", [
 	"receipt",
@@ -46,6 +46,7 @@ export const inventoryMovementTypeEnum = pgEnum("inventory_movement_type", [
 	"reserved",
 	"reservation_released",
 	"allocated",
+	"allocation_released",
 	"shipped",
 	"returned",
 	"written_off",

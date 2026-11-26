@@ -1,0 +1,218 @@
+import { and, eq, inArray } from "drizzle-orm";
+
+import { db } from "#/db";
+import {
+	inventoryReservations,
+	orderAddresses,
+	orderEvents,
+	orderItems,
+	orders,
+	products,
+	productVariants,
+} from "#/db/schema";
+import { reserveOrderInventoryInTransaction } from "#/lib/inventory.server";
+
+const RESERVATION_TTL_MS = 15 * 60 * 1000;
+
+export class EmptyCartError extends Error {
+	constructor() {
+		super("Le panier est vide");
+		this.name = "EmptyCartError";
+	}
+}
+
+export class VariantUnavailableError extends Error {
+	constructor(variantIds: string[]) {
+		super(`Variantes introuvables ou inactives: ${variantIds.join(", ")}`);
+		this.name = "VariantUnavailableError";
+	}
+}
+
+export class OrderNotFoundError extends Error {
+	constructor() {
+		super("Commande introuvable");
+		this.name = "OrderNotFoundError";
+	}
+}
+
+export type CheckoutItem = {
+	variantId: string;
+	quantity: number;
+};
+
+export type CheckoutAddress = {
+	recipientName: string;
+	phone?: string | null;
+	addressLine1: string;
+	addressLine2?: string | null;
+	locality: string;
+	region?: string | null;
+	postalCode: string;
+	countryCode: string;
+};
+
+export type StartCheckoutInput = {
+	customerUserId: string;
+	customerEmail: string;
+	idempotencyKey: string;
+	address: CheckoutAddress;
+	items: CheckoutItem[];
+};
+
+export type StartCheckoutResult = {
+	order: typeof orders.$inferSelect;
+	items: (typeof orderItems.$inferSelect)[];
+	reservationId: string;
+	replayed: boolean;
+};
+
+function newOrderNumber() {
+	return `MO-${Date.now().toString(36).toUpperCase()}-${crypto.randomUUID().slice(0, 6).toUpperCase()}`;
+}
+
+export async function startCheckout(
+	input: StartCheckoutInput,
+): Promise<StartCheckoutResult> {
+	const { items, address, idempotencyKey } = input;
+	if (!items || items.length === 0) throw new EmptyCartError();
+
+	const variantIds = Array.from(new Set(items.map((item) => item.variantId)));
+
+	return db.transaction(async (tx) => {
+		const [existing] = await tx
+			.select()
+			.from(orders)
+			.where(eq(orders.checkoutIdempotencyKey, idempotencyKey))
+			.limit(1);
+
+		if (existing) {
+			const existingItems = await tx
+				.select()
+				.from(orderItems)
+				.where(eq(orderItems.orderId, existing.id));
+			const [reservation] = await tx
+				.select({ id: inventoryReservations.id })
+				.from(inventoryReservations)
+				.where(eq(inventoryReservations.orderId, existing.id))
+				.limit(1);
+			return {
+				order: existing,
+				items: existingItems,
+				reservationId: reservation?.id ?? "",
+				replayed: true,
+			};
+		}
+
+		const variants = await tx
+			.select({
+				id: productVariants.id,
+				productId: productVariants.productId,
+				sku: productVariants.sku,
+				packLabel: productVariants.packLabel,
+				priceAmount: productVariants.priceAmount,
+				currency: productVariants.currency,
+			})
+			.from(productVariants)
+			.innerJoin(products, eq(products.id, productVariants.productId))
+			.where(
+				and(
+					inArray(productVariants.id, variantIds),
+					eq(productVariants.isActive, true),
+					eq(products.status, "active"),
+				),
+			);
+
+		if (variants.length !== variantIds.length) {
+			const missing = variantIds.filter(
+				(id) => !variants.some((variant) => variant.id === id),
+			);
+			throw new VariantUnavailableError(missing);
+		}
+
+		const variantById = new Map(
+			variants.map((variant) => [variant.id, variant]),
+		);
+		const currency = variants[0].currency;
+		const subtotalAmount = items.reduce((sum, item) => {
+			const variant = variantById.get(item.variantId);
+			if (!variant) throw new VariantUnavailableError([item.variantId]);
+			return sum + variant.priceAmount * item.quantity;
+		}, 0);
+
+		const [order] = await tx
+			.insert(orders)
+			.values({
+				orderNumber: newOrderNumber(),
+				customerUserId: input.customerUserId,
+				customerEmail: input.customerEmail,
+				status: "pending_payment",
+				paymentStatus: "unpaid",
+				currency,
+				subtotalAmount,
+				discountAmount: 0,
+				shippingAmount: 0,
+				taxAmount: 0,
+				totalAmount: subtotalAmount,
+				checkoutIdempotencyKey: idempotencyKey,
+				placedAt: null,
+			})
+			.returning();
+
+		const lineItems = await tx
+			.insert(orderItems)
+			.values(
+				items.map((item, index) => {
+					const variant = variantById.get(item.variantId);
+					if (!variant) throw new VariantUnavailableError([item.variantId]);
+					return {
+						orderId: order.id,
+						productId: variant.productId,
+						variantId: variant.id,
+						lineNumber: index + 1,
+						productNameSnapshot: variant.packLabel,
+						variantLabelSnapshot: variant.packLabel,
+						skuSnapshot: variant.sku,
+						quantity: item.quantity,
+						unitPriceAmount: variant.priceAmount,
+						lineTotalAmount: variant.priceAmount * item.quantity,
+					};
+				}),
+			)
+			.returning();
+
+		await tx.insert(orderAddresses).values({
+			orderId: order.id,
+			type: "shipping",
+			recipientName: address.recipientName,
+			phone: address.phone ?? null,
+			addressLine1: address.addressLine1,
+			addressLine2: address.addressLine2 ?? null,
+			locality: address.locality,
+			region: address.region ?? null,
+			postalCode: address.postalCode,
+			countryCode: address.countryCode.toUpperCase(),
+		});
+
+		// Reserves lots (FEFO, locked by lot id) using the same transaction, so
+		// the order and its stock hold commit or roll back together.
+		const reservation = await reserveOrderInventoryInTransaction(tx, order.id, {
+			expiresInMs: RESERVATION_TTL_MS,
+		});
+
+		await tx.insert(orderEvents).values({
+			orderId: order.id,
+			eventType: "created",
+			fromStatus: null,
+			toStatus: "pending_payment",
+			note: "Commande créée, réservation activée (expire dans 15 min)",
+			metadata: {},
+		});
+
+		return {
+			order,
+			items: lineItems,
+			reservationId: reservation.reservationId,
+			replayed: false,
+		};
+	});
+}

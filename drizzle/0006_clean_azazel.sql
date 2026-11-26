@@ -1,0 +1,2 @@
+ALTER TYPE "public"."inventory_movement_type" ADD VALUE 'allocation_released' BEFORE 'shipped';--> statement-breakpoint
+ALTER TYPE "public"."inventory_reservation_status" ADD VALUE 'allocated' BEFORE 'released';

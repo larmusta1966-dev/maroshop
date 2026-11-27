@@ -19,6 +19,7 @@ export type StorefrontVariant = {
 	packCount: number;
 	priceAmount: number;
 	currency: string;
+	availableStock: number;
 };
 
 export type StorefrontProduct = {
@@ -26,6 +27,15 @@ export type StorefrontProduct = {
 	slug: string;
 	name: string;
 	shortDescription: string | null;
+	category: {
+		id: number;
+		name: string;
+		slug: string;
+	} | null;
+	primaryImage: {
+		objectKey: string;
+		altText: string;
+	} | null;
 	variants: StorefrontVariant[];
 };
 
@@ -79,9 +89,16 @@ export async function listStorefrontProducts(): Promise<StorefrontProduct[]> {
 			slug: productTranslations.slug,
 			name: productTranslations.name,
 			shortDescription: productTranslations.shortDescription,
+			categoryId: products.categoryId,
+			categoryName: category.name,
+			categorySlug: category.slug,
 		})
 		.from(productTranslations)
 		.innerJoin(products, eq(products.id, productTranslations.productId))
+		.leftJoin(
+			category,
+			and(eq(category.id, products.categoryId), eq(category.isActive, true)),
+		)
 		.where(eq(products.status, "active"));
 
 	const variantRows = await db
@@ -101,6 +118,61 @@ export async function listStorefrontProducts(): Promise<StorefrontProduct[]> {
 		)
 		.orderBy(productVariants.sortOrder, productVariants.packLabel);
 
+	// Fetch primary images
+	const imageRows = await db
+		.select({
+			productId: productImages.productId,
+			objectKey: productImages.objectKey,
+			altText: productImages.altText,
+			isPrimary: productImages.isPrimary,
+		})
+		.from(productImages)
+		.orderBy(desc(productImages.isPrimary), asc(productImages.position));
+
+	const primaryImageByProduct = new Map<
+		string,
+		{ objectKey: string; altText: string }
+	>();
+	for (const img of imageRows) {
+		if (!primaryImageByProduct.has(img.productId)) {
+			primaryImageByProduct.set(img.productId, {
+				objectKey: img.objectKey,
+				altText: img.altText,
+			});
+		}
+	}
+
+	// Fetch stock for variants
+	const variantIds = variantRows.map((v) => v.id);
+	const stockByVariant = new Map<string, number>();
+
+	if (variantIds.length > 0) {
+		const stockRows = await db
+			.select({
+				variantId: inventoryLots.variantId,
+				availableQuantity: sql<number>`coalesce(sum(greatest(0, ${inventoryLots.onHandQuantity} - ${inventoryLots.reservedQuantity} - ${inventoryLots.allocatedQuantity})), 0)::int`,
+			})
+			.from(inventoryLots)
+			.where(
+				and(
+					inArray(inventoryLots.variantId, variantIds),
+					eq(inventoryLots.isQuarantined, false),
+					or(
+						isNull(inventoryLots.bestBeforeAt),
+						gte(
+							inventoryLots.bestBeforeAt,
+							sql`(now() at time zone ${STORE_TIME_ZONE})::date`,
+						),
+					),
+				),
+			)
+			.groupBy(inventoryLots.variantId);
+
+		for (const row of stockRows) {
+			stockByVariant.set(row.variantId, Number(row.availableQuantity));
+		}
+	}
+
 	// Prefer the French translation, otherwise fall back to whatever exists.
 	const translationByProduct = new Map<
 		string,
@@ -115,11 +187,26 @@ export async function listStorefrontProducts(): Promise<StorefrontProduct[]> {
 
 	const productsById = new Map<string, StorefrontProduct>();
 	for (const [productId, translation] of translationByProduct) {
+		let categoryInfo: { id: number; name: string; slug: string } | null = null;
+		if (
+			translation.categoryId !== null &&
+			translation.categoryName !== null &&
+			translation.categorySlug !== null
+		) {
+			categoryInfo = {
+				id: translation.categoryId,
+				name: translation.categoryName,
+				slug: translation.categorySlug,
+			};
+		}
+
 		productsById.set(productId, {
 			id: productId,
 			slug: translation.slug,
 			name: translation.name,
 			shortDescription: translation.shortDescription,
+			category: categoryInfo,
+			primaryImage: primaryImageByProduct.get(productId) ?? null,
 			variants: [],
 		});
 	}
@@ -134,6 +221,7 @@ export async function listStorefrontProducts(): Promise<StorefrontProduct[]> {
 			packCount: variant.packCount,
 			priceAmount: variant.priceAmount,
 			currency: variant.currency,
+			availableStock: stockByVariant.get(variant.id) ?? 0,
 		});
 	}
 

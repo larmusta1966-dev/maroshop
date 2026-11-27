@@ -19,10 +19,12 @@ function makeWhereQuery(rows: unknown[]) {
 	const chain = {
 		from: vi.fn(),
 		innerJoin: vi.fn(),
+		leftJoin: vi.fn(),
 		where: vi.fn().mockResolvedValue(rows),
 	};
 	chain.from.mockReturnValue(chain);
 	chain.innerJoin.mockReturnValue(chain);
+	chain.leftJoin.mockReturnValue(chain);
 	return chain;
 }
 
@@ -30,12 +32,23 @@ function makeOrderByQuery(rows: unknown[]) {
 	const chain = {
 		from: vi.fn(),
 		innerJoin: vi.fn(),
+		leftJoin: vi.fn(),
 		where: vi.fn(),
 		orderBy: vi.fn().mockResolvedValue(rows),
 	};
 	chain.from.mockReturnValue(chain);
 	chain.innerJoin.mockReturnValue(chain);
+	chain.leftJoin.mockReturnValue(chain);
 	chain.where.mockReturnValue(chain);
+	return chain;
+}
+
+function makeDirectOrderByQuery(rows: unknown[]) {
+	const chain = {
+		from: vi.fn(),
+		orderBy: vi.fn().mockResolvedValue(rows),
+	};
+	chain.from.mockReturnValue(chain);
 	return chain;
 }
 
@@ -43,11 +56,13 @@ function makeGroupByQuery(rows: unknown[]) {
 	const chain = {
 		from: vi.fn(),
 		innerJoin: vi.fn(),
+		leftJoin: vi.fn(),
 		where: vi.fn(),
 		groupBy: vi.fn().mockResolvedValue(rows),
 	};
 	chain.from.mockReturnValue(chain);
 	chain.innerJoin.mockReturnValue(chain);
+	chain.leftJoin.mockReturnValue(chain);
 	chain.where.mockReturnValue(chain);
 	return chain;
 }
@@ -219,21 +234,27 @@ describe("catalog.server", () => {
 	});
 
 	describe("listStorefrontProducts", () => {
-		it("groups variants by product and filters out products without variants", async () => {
+		it("groups variants, category, images and stock by product", async () => {
 			const translationRows = [
 				{
 					productId: "p1",
 					locale: "fr",
 					slug: "p1-slug",
-					name: "Produit 1",
-					shortDescription: "Desc 1",
+					name: "Huile d'Olive",
+					shortDescription: "Huile premium",
+					categoryId: 10,
+					categoryName: "Huiles",
+					categorySlug: "huiles",
 				},
 				{
 					productId: "p2",
 					locale: "fr",
 					slug: "p2-slug",
-					name: "Produit 2",
+					name: "Produit sans variant",
 					shortDescription: "Desc 2",
+					categoryId: null,
+					categoryName: null,
+					categorySlug: null,
 				},
 			];
 
@@ -242,16 +263,34 @@ describe("catalog.server", () => {
 					id: "v1",
 					productId: "p1",
 					sku: "SKU-1",
-					packLabel: "Pack 1",
+					packLabel: "Bouteille 500ml",
 					packCount: 1,
 					priceAmount: 1200,
 					currency: "JPY",
 				},
 			];
 
+			const imageRows = [
+				{
+					productId: "p1",
+					objectKey: "products/olive.jpg",
+					altText: "Olive",
+					isPrimary: true,
+				},
+			];
+
+			const stockRows = [
+				{
+					variantId: "v1",
+					availableQuantity: 15,
+				},
+			];
+
 			const chains = [
 				makeWhereQuery(translationRows),
 				makeOrderByQuery(variantRows),
+				makeDirectOrderByQuery(imageRows),
+				makeGroupByQuery(stockRows),
 			];
 			let callIndex = 0;
 			selectMock.mockImplementation(() => chains[callIndex++]);
@@ -259,7 +298,17 @@ describe("catalog.server", () => {
 			const results = await listStorefrontProducts();
 			expect(results).toHaveLength(1);
 			expect(results[0].id).toBe("p1");
+			expect(results[0].category).toEqual({
+				id: 10,
+				name: "Huiles",
+				slug: "huiles",
+			});
+			expect(results[0].primaryImage).toEqual({
+				objectKey: "products/olive.jpg",
+				altText: "Olive",
+			});
 			expect(results[0].variants).toHaveLength(1);
+			expect(results[0].variants[0].availableStock).toBe(15);
 		});
 	});
 });

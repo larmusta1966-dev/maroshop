@@ -33,6 +33,13 @@ function AdminDashboard() {
 					<Link
 						className="inline-flex h-10 items-center justify-center rounded-md border bg-background px-5 text-sm font-medium hover:bg-muted"
 						search={{ query: "", status: "all" }}
+						to="/admin/products"
+					>
+						Gérer les produits
+					</Link>
+					<Link
+						className="inline-flex h-10 items-center justify-center rounded-md border bg-background px-5 text-sm font-medium hover:bg-muted"
+						search={{ query: "", status: "all" }}
 						to="/admin/categories"
 					>
 						Gérer les catégories

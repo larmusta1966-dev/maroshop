@@ -24,6 +24,7 @@ import { Route as AdminOrdersRouteImport } from './routes/admin.orders'
 import { Route as AdminProductsRouteImport } from './routes/admin.products'
 import { Route as AdminUsersRouteImport } from './routes/admin.users'
 import { Route as ApiContactRouteImport } from './routes/api/contact'
+import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
 import { Route as AdminUsersIndexRouteImport } from './routes/admin.users.index'
 import { Route as AdminUsersUserIdRouteImport } from './routes/admin.users.$userId'
 import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
@@ -104,6 +105,11 @@ const ApiContactRoute = ApiContactRouteImport.update({
   path: '/api/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProductsSlugRoute = ProductsSlugRouteImport.update({
+  id: '/products/$slug',
+  path: '/products/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AdminUsersIndexRoute = AdminUsersIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -140,6 +146,7 @@ export interface FileRoutesByFullPath {
   '/admin/products': typeof AdminProductsRoute
   '/admin/users': typeof AdminUsersRouteWithChildren
   '/api/contact': typeof ApiContactRoute
+  '/products/$slug': typeof ProductsSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/admin/users/$userId': typeof AdminUsersUserIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -159,6 +166,7 @@ export interface FileRoutesByTo {
   '/admin/orders': typeof AdminOrdersRoute
   '/admin/products': typeof AdminProductsRoute
   '/api/contact': typeof ApiContactRoute
+  '/products/$slug': typeof ProductsSlugRoute
   '/admin': typeof AdminIndexRoute
   '/admin/users/$userId': typeof AdminUsersUserIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -181,6 +189,7 @@ export interface FileRoutesById {
   '/admin/products': typeof AdminProductsRoute
   '/admin/users': typeof AdminUsersRouteWithChildren
   '/api/contact': typeof ApiContactRoute
+  '/products/$slug': typeof ProductsSlugRoute
   '/admin/': typeof AdminIndexRoute
   '/admin/users/$userId': typeof AdminUsersUserIdRoute
   '/api/auth/$': typeof ApiAuthSplatRoute
@@ -204,6 +213,7 @@ export interface FileRouteTypes {
     | '/admin/products'
     | '/admin/users'
     | '/api/contact'
+    | '/products/$slug'
     | '/admin/'
     | '/admin/users/$userId'
     | '/api/auth/$'
@@ -223,6 +233,7 @@ export interface FileRouteTypes {
     | '/admin/orders'
     | '/admin/products'
     | '/api/contact'
+    | '/products/$slug'
     | '/admin'
     | '/admin/users/$userId'
     | '/api/auth/$'
@@ -244,6 +255,7 @@ export interface FileRouteTypes {
     | '/admin/products'
     | '/admin/users'
     | '/api/contact'
+    | '/products/$slug'
     | '/admin/'
     | '/admin/users/$userId'
     | '/api/auth/$'
@@ -261,6 +273,7 @@ export interface RootRouteChildren {
   ShopRoute: typeof ShopRoute
   SignInRoute: typeof SignInRoute
   ApiContactRoute: typeof ApiContactRoute
+  ProductsSlugRoute: typeof ProductsSlugRoute
   ApiAuthSplatRoute: typeof ApiAuthSplatRoute
   ApiStripeWebhookRoute: typeof ApiStripeWebhookRoute
 }
@@ -372,6 +385,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/products/$slug': {
+      id: '/products/$slug'
+      path: '/products/$slug'
+      fullPath: '/products/$slug'
+      preLoaderRoute: typeof ProductsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/admin/users/': {
       id: '/admin/users/'
       path: '/'
@@ -447,6 +467,7 @@ const rootRouteChildren: RootRouteChildren = {
   ShopRoute: ShopRoute,
   SignInRoute: SignInRoute,
   ApiContactRoute: ApiContactRoute,
+  ProductsSlugRoute: ProductsSlugRoute,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
   ApiStripeWebhookRoute: ApiStripeWebhookRoute,
 }

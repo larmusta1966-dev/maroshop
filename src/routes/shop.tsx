@@ -52,7 +52,24 @@ function ShopPage() {
 							className="flex flex-col rounded-xl border bg-card p-5 shadow-sm"
 							key={product.id}
 						>
-							<h2 className="text-lg font-semibold">{product.name}</h2>
+							<div className="flex items-start justify-between gap-2">
+								<Link
+									className="group focus:outline-none"
+									params={{ slug: product.slug }}
+									to="/products/$slug"
+								>
+									<h2 className="text-lg font-semibold group-hover:text-primary transition-colors">
+										{product.name}
+									</h2>
+								</Link>
+								<Link
+									className="text-xs font-medium text-primary hover:underline whitespace-nowrap"
+									params={{ slug: product.slug }}
+									to="/products/$slug"
+								>
+									Détails →
+								</Link>
+							</div>
 							{product.shortDescription ? (
 								<p className="mt-2 text-sm text-muted-foreground">
 									{product.shortDescription}

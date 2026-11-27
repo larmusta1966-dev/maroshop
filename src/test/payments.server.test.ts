@@ -51,61 +51,52 @@ import {
 	createPaymentAttempt,
 	handlePaymentWebhookEvent,
 	PaymentAttemptExistsError,
+	PaymentAttemptNotReadyError,
 } from "#/lib/payments.server";
 
+function chainable(rows: unknown[]) {
+	return Object.assign(Promise.resolve(rows), {
+		from: (table: unknown) => {
+			const queue = mocks.selectRows.get(table) ?? [];
+			const nextRows = queue.shift() ?? [];
+			mocks.selectRows.set(table, queue);
+			return chainable(nextRows);
+		},
+		where: () => chainable(rows),
+		for: () => chainable(rows),
+		limit: () => chainable(rows),
+		orderBy: () => chainable(rows),
+	});
+}
+
 function queryBuilder() {
-	let rows: unknown[] = [];
-	const builder: Record<string, unknown> = {};
-	for (const method of ["from", "where", "for", "limit", "orderBy"]) {
-		builder[method] = (argument?: unknown) => {
-			if (method === "from") {
-				const queue = mocks.selectRows.get(argument) ?? [];
-				rows = queue.shift() ?? [];
-				mocks.selectRows.set(argument, queue);
-			}
-			return builder;
-		};
-	}
-	builder.then = (
-		resolve: (value: unknown[]) => unknown,
-		reject: (error: unknown) => unknown,
-	) => Promise.resolve(rows).then(resolve, reject);
-	return builder;
+	return chainable([]);
 }
 
 function insertBuilder(table: unknown) {
-	let values: unknown;
-	const builder = {
-		values: (next: unknown) => {
-			values = next;
-			mocks.insertCalls.push({ table, values });
-			return builder;
-		},
-		onConflictDoNothing: () => builder,
-		returning: () => Promise.resolve(mocks.insertRows.get(table) ?? []),
-		then: (
-			resolve: (value: unknown[]) => unknown,
-			reject: (error: unknown) => unknown,
-		) =>
-			Promise.resolve(mocks.insertRows.get(table) ?? []).then(resolve, reject),
-	};
-	return builder;
+	const build = (rows: unknown[]) =>
+		Object.assign(Promise.resolve(rows), {
+			values: (values: unknown) => {
+				mocks.insertCalls.push({ table, values });
+				return build(rows);
+			},
+			onConflictDoNothing: () => build(rows),
+			returning: () => build(mocks.insertRows.get(table) ?? []),
+		});
+	return build([]);
 }
 
 function updateBuilder(table: unknown) {
-	const builder = {
-		set: (values: unknown) => {
-			mocks.updateCalls.push({ table, values });
-			return builder;
-		},
-		where: () => builder,
-		returning: () => Promise.resolve(mocks.updateRows.get(table) ?? []),
-		then: (
-			resolve: (value: unknown[]) => unknown,
-			reject: (error: unknown) => unknown,
-		) => Promise.resolve([]).then(resolve, reject),
-	};
-	return builder;
+	const build = (rows: unknown[]) =>
+		Object.assign(Promise.resolve(rows), {
+			set: (values: unknown) => {
+				mocks.updateCalls.push({ table, values });
+				return build(rows);
+			},
+			where: () => build(rows),
+			returning: () => build(mocks.updateRows.get(table) ?? []),
+		});
+	return build([]);
 }
 
 const transaction = {
@@ -260,6 +251,61 @@ describe("payment lifecycle", () => {
 		expect(mocks.updateCalls).toContainEqual({
 			table: paymentWebhookEvents,
 			values: expect.objectContaining({ status: "failed" }),
+		});
+	});
+
+	it("keeps a paid webhook retryable while its payment attempt is not persisted", async () => {
+		const event = makeEvent(checkoutSession());
+		queueSelect(paymentWebhookEvents, [
+			{ id: "webhook-1", status: "received", attemptCount: 0 },
+		]);
+		queueSelect(paymentAttempts, []);
+		queueSelect(orders, [order]);
+
+		await expect(handlePaymentWebhookEvent(event)).rejects.toBeInstanceOf(
+			PaymentAttemptNotReadyError,
+		);
+		expect(mocks.updateCalls).toContainEqual({
+			table: paymentWebhookEvents,
+			values: expect.objectContaining({ status: "failed" }),
+		});
+		expect(
+			mocks.updateCalls.some(
+				({ table, values }) =>
+					table === paymentWebhookEvents &&
+					(values as Record<string, unknown>).status === "processed",
+			),
+		).toBe(false);
+	});
+
+	it("marks unrelated sessions as processed when no attempt exists", async () => {
+		const event = makeEvent(checkoutSession({ metadata: {} }));
+		queueSelect(paymentWebhookEvents, [
+			{ id: "webhook-1", status: "received", attemptCount: 0 },
+		]);
+		queueSelect(paymentAttempts, []);
+
+		await expect(handlePaymentWebhookEvent(event)).resolves.toEqual({
+			skipped: true,
+		});
+		expect(mocks.updateCalls).toContainEqual({
+			table: paymentWebhookEvents,
+			values: expect.objectContaining({ status: "processed" }),
+		});
+	});
+
+	it("ignores orphaned sessions whose order no longer exists", async () => {
+		const event = makeEvent(
+			checkoutSession({ metadata: { orderId: "missing-order" } }),
+		);
+		queueSelect(paymentWebhookEvents, [
+			{ id: "webhook-1", status: "received", attemptCount: 0 },
+		]);
+		queueSelect(paymentAttempts, []);
+		queueSelect(orders, []);
+
+		await expect(handlePaymentWebhookEvent(event)).resolves.toEqual({
+			skipped: true,
 		});
 	});
 

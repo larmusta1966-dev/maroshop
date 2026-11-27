@@ -19,19 +19,24 @@ export const Route = createFileRoute("/checkout")({
 	component: CheckoutPage,
 });
 
-function describeCheckoutError(error: unknown) {
+export function describeCheckoutError(error: unknown) {
+	const response = error instanceof Response ? error : null;
 	const status =
-		error instanceof Response
-			? error.status
-			: typeof error === "object" &&
-					error !== null &&
-					"status" in error &&
-					typeof (error as { status?: unknown }).status === "number"
-				? (error as { status: number }).status
-				: null;
+		response?.status ??
+		(typeof error === "object" &&
+		error !== null &&
+		"status" in error &&
+		typeof (error as { status?: unknown }).status === "number"
+			? (error as { status: number }).status
+			: null);
 
+	const mappedMessage = response?.statusText;
+	if (mappedMessage && (status === 400 || status === 404 || status === 409)) {
+		return mappedMessage;
+	}
 	if (status === 400) return "Votre panier est vide.";
 	if (status === 401) return "Votre session a expiré. Reconnectez-vous.";
+	if (status === 404) return "Commande introuvable.";
 	if (status === 409)
 		return "Certains articles ne sont plus disponibles en quantité suffisante.";
 	return "Le paiement n’a pas pu être démarré. Veuillez réessayer.";

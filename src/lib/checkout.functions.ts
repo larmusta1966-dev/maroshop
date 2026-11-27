@@ -3,8 +3,7 @@ import { getRequestHeaders } from "@tanstack/react-start/server";
 import { z } from "zod";
 
 import { requireMemberFromHeaders } from "#/lib/auth.server";
-import { EmptyCartError, startCheckout } from "#/lib/checkout.server";
-import { InsufficientInventoryError } from "#/lib/inventory.server";
+import { startCheckout } from "#/lib/checkout.server";
 import { createPaymentAttempt } from "#/lib/payments.server";
 
 export const addressSchema = z.object({
@@ -37,39 +36,60 @@ export const checkoutInputSchema = z.object({
 
 export type CheckoutInput = z.infer<typeof checkoutInputSchema>;
 
+// Keyed by error name so this stays importable from client bundles without
+// pulling in server-only error classes.
+const CHECKOUT_ERROR_STATUS: Record<string, number> = {
+	EmptyCartError: 400,
+	MixedCurrencyError: 400,
+	OrderNotFoundError: 404,
+	InventoryOrderNotFoundError: 404,
+	InventoryReservationNotFoundError: 404,
+	VariantUnavailableError: 409,
+	InsufficientInventoryError: 409,
+	PaymentAttemptExistsError: 409,
+	InventoryOrderNotReservableError: 409,
+	InventoryOrderHasNoItemsError: 409,
+	InventoryOrderLineUnavailableError: 409,
+	InventoryReservationExpiredError: 409,
+	InventoryReservationNotExpiredError: 409,
+	InventoryReservationStateError: 409,
+	InventoryBalanceInvariantError: 409,
+};
+
+export function checkoutErrorResponse(error: unknown): Response | null {
+	if (!(error instanceof Error)) return null;
+	const status = CHECKOUT_ERROR_STATUS[error.name];
+	if (!status) return null;
+	return new Response(error.message, { status, statusText: error.message });
+}
+
 export const checkoutCartFn = createServerFn({ method: "POST" })
 	.validator(checkoutInputSchema)
 	.handler(async ({ data }) => {
 		const member = await requireMemberFromHeaders(getRequestHeaders());
 
-		let order: Awaited<ReturnType<typeof startCheckout>>["order"];
 		try {
-			({ order } = await startCheckout({
+			const { order } = await startCheckout({
 				customerUserId: member.id,
 				customerEmail: member.email,
 				idempotencyKey: data.idempotencyKey,
 				address: data.address,
 				items: data.items,
-			}));
+			});
+			const { attempt, checkoutUrl } = await createPaymentAttempt({
+				orderId: order.id,
+				idempotencyKey: data.idempotencyKey,
+			});
+
+			return {
+				orderId: order.id,
+				orderNumber: order.orderNumber,
+				paymentAttemptId: attempt.id,
+				checkoutUrl,
+			};
 		} catch (error) {
-			if (error instanceof EmptyCartError) {
-				throw new Response(error.message, { status: 400 });
-			}
-			if (error instanceof InsufficientInventoryError) {
-				throw new Response(error.message, { status: 409 });
-			}
+			const response = checkoutErrorResponse(error);
+			if (response) throw response;
 			throw error;
 		}
-
-		const { attempt, checkoutUrl } = await createPaymentAttempt({
-			orderId: order.id,
-			idempotencyKey: data.idempotencyKey,
-		});
-
-		return {
-			orderId: order.id,
-			orderNumber: order.orderNumber,
-			paymentAttemptId: attempt.id,
-			checkoutUrl,
-		};
 	});

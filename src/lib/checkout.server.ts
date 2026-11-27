@@ -1,4 +1,4 @@
-import { and, eq, inArray } from "drizzle-orm";
+import { and, eq, inArray, sql } from "drizzle-orm";
 
 import { db } from "#/db";
 import {
@@ -8,6 +8,7 @@ import {
 	orderItems,
 	orders,
 	products,
+	productTranslations,
 	productVariants,
 } from "#/db/schema";
 import { reserveOrderInventoryInTransaction } from "#/lib/inventory.server";
@@ -25,6 +26,13 @@ export class VariantUnavailableError extends Error {
 	constructor(variantIds: string[]) {
 		super(`Variantes introuvables ou inactives: ${variantIds.join(", ")}`);
 		this.name = "VariantUnavailableError";
+	}
+}
+
+export class MixedCurrencyError extends Error {
+	constructor() {
+		super("Tous les articles du panier doivent utiliser la même devise");
+		this.name = "MixedCurrencyError";
 	}
 }
 
@@ -111,11 +119,24 @@ export async function startCheckout(
 			};
 		}
 
+		// snapshot: prefer the French translation, then any available locale.
+		const productName = sql<string>`coalesce(
+			(select ${productTranslations.name} from ${productTranslations}
+				where ${productTranslations.productId} = ${products.id}
+					and ${productTranslations.locale} = 'fr'
+				limit 1),
+			(select ${productTranslations.name} from ${productTranslations}
+				where ${productTranslations.productId} = ${products.id}
+				limit 1),
+			${productVariants.packLabel}
+		)`;
+
 		const variants = await tx
 			.select({
 				id: productVariants.id,
 				productId: productVariants.productId,
 				sku: productVariants.sku,
+				productName,
 				packLabel: productVariants.packLabel,
 				priceAmount: productVariants.priceAmount,
 				currency: productVariants.currency,
@@ -141,6 +162,9 @@ export async function startCheckout(
 			variants.map((variant) => [variant.id, variant]),
 		);
 		const currency = variants[0].currency;
+		if (variants.some((variant) => variant.currency !== currency)) {
+			throw new MixedCurrencyError();
+		}
 		const subtotalAmount = items.reduce((sum, item) => {
 			const variant = variantById.get(item.variantId);
 			if (!variant) throw new VariantUnavailableError([item.variantId]);
@@ -177,7 +201,7 @@ export async function startCheckout(
 						productId: variant.productId,
 						variantId: variant.id,
 						lineNumber: index + 1,
-						productNameSnapshot: variant.packLabel,
+						productNameSnapshot: variant.productName,
 						variantLabelSnapshot: variant.packLabel,
 						skuSnapshot: variant.sku,
 						quantity: item.quantity,

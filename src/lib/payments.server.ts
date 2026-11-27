@@ -31,6 +31,13 @@ export class PaymentAttemptExistsError extends Error {
 	}
 }
 
+export class PaymentAttemptNotReadyError extends Error {
+	constructor(orderId: string) {
+		super(`La tentative de paiement n’est pas encore enregistrée: ${orderId}`);
+		this.name = "PaymentAttemptNotReadyError";
+	}
+}
+
 export type CreatePaymentAttemptInput = {
 	orderId: string;
 	idempotencyKey: string;
@@ -316,6 +323,29 @@ async function findPaymentAttempt(tx: InventoryTransaction, sessionId: string) {
 	return attempt;
 }
 
+// A webhook can arrive before the Stripe session id is saved on the attempt.
+// When the session belongs to an order still awaiting payment, fail the
+// delivery so Stripe retries instead of marking the event permanently handled.
+async function findPaymentAttemptOrDefer(
+	tx: InventoryTransaction,
+	session: Stripe.Checkout.Session,
+) {
+	const attempt = await findPaymentAttempt(tx, session.id);
+	if (attempt) return attempt;
+
+	const orderId = session.metadata?.orderId;
+	if (orderId) {
+		const order = await lockOrder(tx, orderId);
+		if (
+			order?.status === "pending_payment" &&
+			order.paymentStatus === "unpaid"
+		) {
+			throw new PaymentAttemptNotReadyError(orderId);
+		}
+	}
+	return undefined;
+}
+
 async function lockOrder(tx: InventoryTransaction, orderId: string) {
 	const [order] = await tx
 		.select()
@@ -417,7 +447,7 @@ async function fulfillCheckoutSession(
 	const session = event.data.object as Stripe.Checkout.Session;
 	if (session.payment_status !== "paid") return { skipped: true };
 
-	const attempt = await findPaymentAttempt(tx, session.id);
+	const attempt = await findPaymentAttemptOrDefer(tx, session);
 	if (!attempt) return { skipped: true };
 	if (
 		session.amount_total == null ||
@@ -531,7 +561,7 @@ async function releaseCheckoutSession(
 	event: Stripe.Event,
 ): Promise<WebhookOutcome> {
 	const session = event.data.object as Stripe.Checkout.Session;
-	const attempt = await findPaymentAttempt(tx, session.id);
+	const attempt = await findPaymentAttemptOrDefer(tx, session);
 	if (!attempt) return { skipped: true };
 
 	const order = await lockOrder(tx, attempt.orderId);

@@ -37,6 +37,7 @@ function makeChainable(rows: unknown[]) {
 import { orderAddresses, orderEvents, orderItems, orders } from "#/db/schema";
 import {
 	EmptyCartError,
+	MixedCurrencyError,
 	startCheckout,
 	VariantUnavailableError,
 } from "#/lib/checkout.server";
@@ -59,6 +60,7 @@ const variants = [
 		id: "v1",
 		productId: "p1",
 		sku: "SKU-1",
+		productName: "Confiture de fraises",
 		packLabel: "Paquet 1 kg",
 		priceAmount: 1500,
 		currency: "JPY",
@@ -127,6 +129,57 @@ describe("checkout server", () => {
 			"o1",
 			{ expiresInMs: 15 * 60 * 1000 },
 		);
+	});
+
+	it("enregistre le nom du produit traduit et le libellé du conditionnement", async () => {
+		selectQueue.push([], variants);
+
+		await startCheckout({
+			customerUserId: "u1",
+			customerEmail: "test@example.com",
+			idempotencyKey: "key-name",
+			address,
+			items: [{ variantId: "v1", quantity: 1 }],
+		});
+
+		const lineValues = insertInputs.find((entry) => entry.table === orderItems)
+			?.values as Array<Record<string, unknown>>;
+		expect(lineValues[0]).toMatchObject({
+			productNameSnapshot: "Confiture de fraises",
+			variantLabelSnapshot: "Paquet 1 kg",
+		});
+	});
+
+	it("rejette un panier dont les variantes n'ont pas la même devise", async () => {
+		selectQueue.push(
+			[],
+			[
+				variants[0],
+				{
+					id: "v2",
+					productId: "p2",
+					sku: "SKU-2",
+					productName: "Huile d'olive",
+					packLabel: "Bouteille 500 ml",
+					priceAmount: 1200,
+					currency: "EUR",
+				},
+			],
+		);
+
+		await expect(
+			startCheckout({
+				customerUserId: "u1",
+				customerEmail: "test@example.com",
+				idempotencyKey: "key-currency",
+				address,
+				items: [
+					{ variantId: "v1", quantity: 1 },
+					{ variantId: "v2", quantity: 1 },
+				],
+			}),
+		).rejects.toBeInstanceOf(MixedCurrencyError);
+		expect(mocks.insert).not.toHaveBeenCalledWith(orders);
 	});
 
 	it("rejette un panier vide", async () => {

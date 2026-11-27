@@ -35,6 +35,10 @@ export class OrderNotFoundError extends Error {
 	}
 }
 
+function scopeCheckoutIdempotencyKey(customerUserId: string, key: string) {
+	return `${customerUserId}:${key}`;
+}
+
 export type CheckoutItem = {
 	variantId: string;
 	quantity: number;
@@ -77,12 +81,16 @@ export async function startCheckout(
 	if (!items || items.length === 0) throw new EmptyCartError();
 
 	const variantIds = Array.from(new Set(items.map((item) => item.variantId)));
+	const scopedIdempotencyKey = scopeCheckoutIdempotencyKey(
+		input.customerUserId,
+		idempotencyKey,
+	);
 
 	return db.transaction(async (tx) => {
 		const [existing] = await tx
 			.select()
 			.from(orders)
-			.where(eq(orders.checkoutIdempotencyKey, idempotencyKey))
+			.where(eq(orders.checkoutIdempotencyKey, scopedIdempotencyKey))
 			.limit(1);
 
 		if (existing) {
@@ -153,7 +161,7 @@ export async function startCheckout(
 				shippingAmount: 0,
 				taxAmount: 0,
 				totalAmount: subtotalAmount,
-				checkoutIdempotencyKey: idempotencyKey,
+				checkoutIdempotencyKey: scopedIdempotencyKey,
 				placedAt: null,
 			})
 			.returning();

@@ -1,0 +1,324 @@
+import { createFileRoute, Link, redirect } from "@tanstack/react-router";
+import { type FormEvent, useRef, useState } from "react";
+
+import { Button } from "#/components/ui/button";
+import { Input } from "#/components/ui/input";
+import { Label } from "#/components/ui/label";
+import { getAuthContext } from "#/lib/auth.functions";
+import { formatPrice, useCart } from "#/lib/cart";
+import { checkoutCartFn } from "#/lib/checkout.functions";
+
+export const Route = createFileRoute("/checkout")({
+	beforeLoad: async () => {
+		const authContext = await getAuthContext();
+		if (!authContext) {
+			throw redirect({ to: "/sign-in", search: { redirect: "/checkout" } });
+		}
+		return authContext;
+	},
+	component: CheckoutPage,
+});
+
+function describeCheckoutError(error: unknown) {
+	const status =
+		error instanceof Response
+			? error.status
+			: typeof error === "object" &&
+					error !== null &&
+					"status" in error &&
+					typeof (error as { status?: unknown }).status === "number"
+				? (error as { status: number }).status
+				: null;
+
+	if (status === 400) return "Votre panier est vide.";
+	if (status === 401) return "Votre session a expiré. Reconnectez-vous.";
+	if (status === 409)
+		return "Certains articles ne sont plus disponibles en quantité suffisante.";
+	return "Le paiement n’a pas pu être démarré. Veuillez réessayer.";
+}
+
+function CheckoutPage() {
+	const cart = useCart();
+	const [busy, setBusy] = useState(false);
+	const [error, setError] = useState("");
+	const checkoutAttempt = useRef<{ fingerprint: string; key: string } | null>(
+		null,
+	);
+
+	const currency = cart.lines[0]?.currency ?? "JPY";
+
+	async function submit(event: FormEvent<HTMLFormElement>) {
+		event.preventDefault();
+		if (busy || cart.lines.length === 0) return;
+
+		const data = new FormData(event.currentTarget);
+		const value = (name: string) => String(data.get(name) ?? "").trim();
+		const optional = (name: string) => {
+			const trimmed = value(name);
+			return trimmed.length > 0 ? trimmed : undefined;
+		};
+		const address = {
+			recipientName: value("recipientName"),
+			phone: optional("phone"),
+			addressLine1: value("addressLine1"),
+			addressLine2: optional("addressLine2"),
+			locality: value("locality"),
+			region: optional("region"),
+			postalCode: value("postalCode"),
+			countryCode: value("countryCode").toUpperCase(),
+		};
+		const items = cart.lines.map((line) => ({
+			variantId: line.variantId,
+			quantity: line.quantity,
+		}));
+		const fingerprint = JSON.stringify({ address, items });
+		if (checkoutAttempt.current?.fingerprint !== fingerprint) {
+			checkoutAttempt.current = { fingerprint, key: crypto.randomUUID() };
+		}
+
+		setBusy(true);
+		setError("");
+
+		try {
+			const result = await checkoutCartFn({
+				data: {
+					idempotencyKey: checkoutAttempt.current.key,
+					address,
+					items,
+				},
+			});
+
+			if (result.checkoutUrl) {
+				cart.clear();
+				window.location.assign(result.checkoutUrl);
+				return;
+			}
+
+			setError(
+				`La commande ${result.orderNumber} a été créée, mais le lien de paiement est indisponible. Contactez-nous.`,
+			);
+		} catch (caught) {
+			setError(describeCheckoutError(caught));
+		} finally {
+			setBusy(false);
+		}
+	}
+
+	if (!cart.ready) {
+		return (
+			<main className="mx-auto max-w-3xl px-4 py-12">
+				<p className="text-muted-foreground">Chargement du panier…</p>
+			</main>
+		);
+	}
+
+	if (cart.lines.length === 0) {
+		return (
+			<main className="mx-auto max-w-3xl px-4 py-12">
+				<section className="rounded-xl border bg-card p-8 text-center shadow-sm">
+					<h1 className="text-2xl font-bold">Votre panier est vide</h1>
+					<p className="mt-2 text-muted-foreground">
+						Ajoutez des produits avant de passer au paiement.
+					</p>
+					<Link
+						className="mt-6 inline-flex h-9 items-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground"
+						to="/shop"
+					>
+						Voir la boutique
+					</Link>
+				</section>
+			</main>
+		);
+	}
+
+	return (
+		<main className="mx-auto max-w-3xl px-4 py-12">
+			<h1 className="text-3xl font-bold tracking-tight">Paiement</h1>
+			<p className="mt-2 text-muted-foreground">
+				Vérifiez votre panier, renseignez l’adresse de livraison, puis continuez
+				vers le paiement sécurisé.
+			</p>
+
+			<section className="mt-8 rounded-xl border bg-card shadow-sm">
+				<ul className="divide-y">
+					{cart.lines.map((line) => (
+						<li
+							className="flex flex-wrap items-center justify-between gap-3 p-4"
+							key={line.variantId}
+						>
+							<div className="min-w-0">
+								<p className="font-medium">{line.productName}</p>
+								<p className="text-sm text-muted-foreground">
+									{line.variantLabel} ·{" "}
+									{formatPrice(line.unitPriceAmount, line.currency)}
+								</p>
+							</div>
+							<div className="flex items-center gap-3">
+								<div className="flex items-center gap-1">
+									<Button
+										aria-label="Diminuer la quantité"
+										disabled={busy}
+										onClick={() =>
+											cart.setQuantity(line.variantId, line.quantity - 1)
+										}
+										size="sm"
+										type="button"
+										variant="outline"
+									>
+										−
+									</Button>
+									<span className="w-8 text-center text-sm tabular-nums">
+										{line.quantity}
+									</span>
+									<Button
+										aria-label="Augmenter la quantité"
+										disabled={busy}
+										onClick={() =>
+											cart.setQuantity(line.variantId, line.quantity + 1)
+										}
+										size="sm"
+										type="button"
+										variant="outline"
+									>
+										+
+									</Button>
+								</div>
+								<Button
+									disabled={busy}
+									onClick={() => cart.remove(line.variantId)}
+									size="sm"
+									type="button"
+									variant="ghost"
+								>
+									Retirer
+								</Button>
+							</div>
+						</li>
+					))}
+				</ul>
+				<div className="flex items-center justify-between border-t p-4">
+					<span className="font-medium">Total</span>
+					<span className="text-lg font-semibold">
+						{formatPrice(cart.total, currency)}
+					</span>
+				</div>
+			</section>
+
+			<form className="mt-8 space-y-4" onSubmit={submit}>
+				<h2 className="text-lg font-semibold">Adresse de livraison</h2>
+
+				<div className="space-y-1.5">
+					<Label htmlFor="recipientName">Nom du destinataire</Label>
+					<Input
+						autoComplete="name"
+						id="recipientName"
+						maxLength={100}
+						minLength={2}
+						name="recipientName"
+						required
+					/>
+				</div>
+
+				<div className="grid gap-4 sm:grid-cols-2">
+					<div className="space-y-1.5">
+						<Label htmlFor="phone">Téléphone (facultatif)</Label>
+						<Input
+							autoComplete="tel"
+							id="phone"
+							maxLength={30}
+							name="phone"
+							type="tel"
+						/>
+					</div>
+					<div className="space-y-1.5">
+						<Label htmlFor="postalCode">Code postal</Label>
+						<Input
+							autoComplete="postal-code"
+							id="postalCode"
+							maxLength={20}
+							minLength={3}
+							name="postalCode"
+							required
+						/>
+					</div>
+				</div>
+
+				<div className="space-y-1.5">
+					<Label htmlFor="addressLine1">Adresse</Label>
+					<Input
+						autoComplete="address-line1"
+						id="addressLine1"
+						maxLength={120}
+						minLength={3}
+						name="addressLine1"
+						required
+					/>
+				</div>
+
+				<div className="space-y-1.5">
+					<Label htmlFor="addressLine2">
+						Complément d’adresse (facultatif)
+					</Label>
+					<Input
+						autoComplete="address-line2"
+						id="addressLine2"
+						maxLength={120}
+						name="addressLine2"
+					/>
+				</div>
+
+				<div className="grid gap-4 sm:grid-cols-2">
+					<div className="space-y-1.5">
+						<Label htmlFor="locality">Ville</Label>
+						<Input
+							autoComplete="address-level2"
+							id="locality"
+							maxLength={100}
+							minLength={2}
+							name="locality"
+							required
+						/>
+					</div>
+					<div className="space-y-1.5">
+						<Label htmlFor="region">Région (facultatif)</Label>
+						<Input
+							autoComplete="address-level1"
+							id="region"
+							maxLength={100}
+							name="region"
+						/>
+					</div>
+				</div>
+
+				<div className="space-y-1.5">
+					<Label htmlFor="countryCode">Code pays (2 lettres)</Label>
+					<Input
+						autoComplete="country"
+						defaultValue="JP"
+						id="countryCode"
+						maxLength={2}
+						minLength={2}
+						name="countryCode"
+						pattern="[A-Za-z]{2}"
+						required
+					/>
+				</div>
+
+				{error ? (
+					<p
+						className="rounded-lg border border-destructive/30 bg-destructive/10 p-3 text-sm text-destructive"
+						role="alert"
+					>
+						{error}
+					</p>
+				) : null}
+
+				<Button className="w-full sm:w-auto" disabled={busy} type="submit">
+					{busy
+						? "Redirection vers le paiement…"
+						: "Continuer vers le paiement"}
+				</Button>
+			</form>
+		</main>
+	);
+}

@@ -43,6 +43,7 @@ import {
 
 const tx = { select: mocks.select, insert: mocks.insert };
 const insertResults = new Map<unknown, unknown[]>();
+const insertInputs: { table: unknown; values: unknown }[] = [];
 const selectQueue: unknown[][] = [];
 
 const address = {
@@ -71,6 +72,7 @@ describe("checkout server", () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
 		insertResults.clear();
+		insertInputs.length = 0;
 		selectQueue.length = 0;
 
 		mocks.transaction.mockImplementation(async (callback) => callback(tx));
@@ -78,7 +80,10 @@ describe("checkout server", () => {
 			makeChainable(selectQueue.shift() ?? []),
 		);
 		mocks.insert.mockImplementation((table) => ({
-			values: () => makeChainable(insertResults.get(table) ?? []),
+			values: (values: unknown) => {
+				insertInputs.push({ table, values });
+				return makeChainable(insertResults.get(table) ?? []);
+			},
 		}));
 		mocks.reserveOrderInventoryInTransaction.mockResolvedValue({
 			reservationId: "r1",
@@ -108,6 +113,11 @@ describe("checkout server", () => {
 		expect(result.items).toEqual([lineItemRow]);
 		expect(result.reservationId).toBe("r1");
 		expect(result.replayed).toBe(false);
+		expect(
+			insertInputs.find((entry) => entry.table === orders)?.values,
+		).toMatchObject({
+			checkoutIdempotencyKey: "u1:key-1",
+		});
 		expect(mocks.insert).toHaveBeenCalledWith(orders);
 		expect(mocks.insert).toHaveBeenCalledWith(orderItems);
 		expect(mocks.insert).toHaveBeenCalledWith(orderAddresses);
@@ -182,5 +192,25 @@ describe("checkout server", () => {
 		expect(result.reservationId).toBe("r1");
 		expect(mocks.insert).not.toHaveBeenCalledWith(orders);
 		expect(mocks.reserveOrderInventoryInTransaction).not.toHaveBeenCalled();
+	});
+
+	it("scopes the checkout idempotency key to the signed-in member", async () => {
+		selectQueue.push([], variants);
+
+		const result = await startCheckout({
+			customerUserId: "u2",
+			customerEmail: "other@example.com",
+			idempotencyKey: "shared-client-key",
+			address,
+			items: [{ variantId: "v1", quantity: 1 }],
+		});
+
+		expect(result.replayed).toBe(false);
+		expect(
+			insertInputs.find((entry) => entry.table === orders)?.values,
+		).toMatchObject({
+			customerUserId: "u2",
+			checkoutIdempotencyKey: "u2:shared-client-key",
+		});
 	});
 });

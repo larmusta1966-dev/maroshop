@@ -1,4 +1,15 @@
-import { and, asc, desc, eq, gte, inArray, isNull, or, sql } from "drizzle-orm";
+import {
+	and,
+	asc,
+	desc,
+	eq,
+	gte,
+	inArray,
+	isNull,
+	ne,
+	or,
+	sql,
+} from "drizzle-orm";
 
 import { db } from "#/db";
 import {
@@ -61,6 +72,25 @@ export type StorefrontDetailVariant = {
 	availableStock: number;
 };
 
+export type RelatedProductSummary = {
+	id: string;
+	slug: string;
+	name: string;
+	shortDescription: string | null;
+	categoryName: string | null;
+	primaryImage: {
+		objectKey: string;
+		altText: string;
+	} | null;
+	startingPriceAmount: number;
+	currency: string;
+	hasStock: boolean;
+	defaultVariantId: string;
+	defaultVariantLabel: string;
+	defaultVariantSku: string;
+	defaultVariantPriceAmount: number;
+};
+
 export type StorefrontProductDetail = {
 	id: string;
 	slug: string;
@@ -79,6 +109,7 @@ export type StorefrontProductDetail = {
 	} | null;
 	images: StorefrontImage[];
 	variants: StorefrontDetailVariant[];
+	relatedProducts: RelatedProductSummary[];
 };
 
 export async function listStorefrontProducts(): Promise<StorefrontProduct[]> {
@@ -347,6 +378,161 @@ export async function getProductDetailBySlug(
 		.where(eq(productImages.productId, productId))
 		.orderBy(desc(productImages.isPrimary), asc(productImages.position));
 
+	// Query up to 4 related products (prefer same category, active status, excluding current product)
+	const relatedConditions = [
+		ne(products.id, productId),
+		eq(products.status, "active"),
+	];
+	if (translation.categoryId !== null) {
+		relatedConditions.push(eq(products.categoryId, translation.categoryId));
+	}
+
+	const relatedProductRows = await db
+		.select({
+			id: products.id,
+			categoryId: products.categoryId,
+			categoryName: category.name,
+		})
+		.from(products)
+		.leftJoin(
+			category,
+			and(eq(category.id, products.categoryId), eq(category.isActive, true)),
+		)
+		.where(and(...relatedConditions))
+		.limit(4);
+
+	const relatedProducts: RelatedProductSummary[] = [];
+
+	if (relatedProductRows.length > 0) {
+		const relatedIds = relatedProductRows.map((r) => r.id);
+
+		const [relTranslations, relVariants, relImages] = await Promise.all([
+			db
+				.select({
+					productId: productTranslations.productId,
+					locale: productTranslations.locale,
+					slug: productTranslations.slug,
+					name: productTranslations.name,
+					shortDescription: productTranslations.shortDescription,
+				})
+				.from(productTranslations)
+				.where(inArray(productTranslations.productId, relatedIds)),
+			db
+				.select({
+					id: productVariants.id,
+					productId: productVariants.productId,
+					sku: productVariants.sku,
+					packLabel: productVariants.packLabel,
+					priceAmount: productVariants.priceAmount,
+					currency: productVariants.currency,
+				})
+				.from(productVariants)
+				.where(
+					and(
+						inArray(productVariants.productId, relatedIds),
+						eq(productVariants.isActive, true),
+					),
+				)
+				.orderBy(
+					asc(productVariants.sortOrder),
+					asc(productVariants.packLabel),
+				),
+			db
+				.select({
+					productId: productImages.productId,
+					objectKey: productImages.objectKey,
+					altText: productImages.altText,
+					isPrimary: productImages.isPrimary,
+				})
+				.from(productImages)
+				.where(inArray(productImages.productId, relatedIds))
+				.orderBy(desc(productImages.isPrimary), asc(productImages.position)),
+		]);
+
+		const relVariantIds = relVariants.map((v) => v.id);
+		const relStockByVariant = new Map<string, number>();
+
+		if (relVariantIds.length > 0) {
+			const relStockRows = await db
+				.select({
+					variantId: inventoryLots.variantId,
+					availableQuantity: sql<number>`coalesce(sum(greatest(0, ${inventoryLots.onHandQuantity} - ${inventoryLots.reservedQuantity} - ${inventoryLots.allocatedQuantity})), 0)::int`,
+				})
+				.from(inventoryLots)
+				.where(
+					and(
+						inArray(inventoryLots.variantId, relVariantIds),
+						eq(inventoryLots.isQuarantined, false),
+						or(
+							isNull(inventoryLots.bestBeforeAt),
+							gte(
+								inventoryLots.bestBeforeAt,
+								sql`(now() at time zone ${STORE_TIME_ZONE})::date`,
+							),
+						),
+					),
+				)
+				.groupBy(inventoryLots.variantId);
+
+			for (const r of relStockRows) {
+				relStockByVariant.set(r.variantId, Number(r.availableQuantity));
+			}
+		}
+
+		const relTransByProduct = new Map<
+			string,
+			(typeof relTranslations)[number]
+		>();
+		for (const t of relTranslations) {
+			const existing = relTransByProduct.get(t.productId);
+			if (!existing || (existing.locale !== "fr" && t.locale === "fr")) {
+				relTransByProduct.set(t.productId, t);
+			}
+		}
+
+		const relImageByProduct = new Map<
+			string,
+			{ objectKey: string; altText: string }
+		>();
+		for (const img of relImages) {
+			if (!relImageByProduct.has(img.productId)) {
+				relImageByProduct.set(img.productId, {
+					objectKey: img.objectKey,
+					altText: img.altText,
+				});
+			}
+		}
+
+		for (const relRow of relatedProductRows) {
+			const trans = relTransByProduct.get(relRow.id);
+			if (!trans) continue;
+
+			const vars = relVariants.filter((v) => v.productId === relRow.id);
+			if (vars.length === 0) continue;
+
+			const defaultVar =
+				vars.find((v) => (relStockByVariant.get(v.id) ?? 0) > 0) ?? vars[0];
+			const lowestPrice = Math.min(...vars.map((v) => v.priceAmount));
+			const hasStock = vars.some((v) => (relStockByVariant.get(v.id) ?? 0) > 0);
+
+			relatedProducts.push({
+				id: relRow.id,
+				slug: trans.slug,
+				name: trans.name,
+				shortDescription: trans.shortDescription,
+				categoryName: relRow.categoryName,
+				primaryImage: relImageByProduct.get(relRow.id) ?? null,
+				startingPriceAmount: lowestPrice,
+				currency: defaultVar.currency,
+				hasStock,
+				defaultVariantId: defaultVar.id,
+				defaultVariantLabel: defaultVar.packLabel,
+				defaultVariantSku: defaultVar.sku,
+				defaultVariantPriceAmount: defaultVar.priceAmount,
+			});
+		}
+	}
+
 	return {
 		id: productId,
 		slug: translation.slug,
@@ -372,5 +558,6 @@ export async function getProductDetailBySlug(
 			currency: v.currency,
 			availableStock: stockByVariant.get(v.id) ?? 0,
 		})),
+		relatedProducts,
 	};
 }

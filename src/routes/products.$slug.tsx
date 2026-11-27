@@ -18,7 +18,10 @@ import { useState } from "react";
 import { Button } from "#/components/ui/button";
 import { formatPrice, MAX_CART_QUANTITY, useCart } from "#/lib/cart";
 import { getProductDetailBySlugFn } from "#/lib/catalog.functions";
-import type { StorefrontProductDetail } from "#/lib/catalog.server";
+import type {
+	RelatedProductSummary,
+	StorefrontProductDetail,
+} from "#/lib/catalog.server";
 
 export const Route = createFileRoute("/products/$slug")({
 	loader: ({ params }) =>
@@ -64,6 +67,7 @@ function ProductDetailView({ product }: { product: StorefrontProductDetail }) {
 	const [quantity, setQuantity] = useState<number>(1);
 	const [activeImageIndex, setActiveImageIndex] = useState<number>(0);
 	const [justAdded, setJustAdded] = useState<boolean>(false);
+	const [addedRelatedId, setAddedRelatedId] = useState<string | null>(null);
 
 	const selectedVariant =
 		product.variants.find((v) => v.id === selectedVariantId) ??
@@ -96,6 +100,21 @@ function ProductDetailView({ product }: { product: StorefrontProductDetail }) {
 
 		setJustAdded(true);
 		setTimeout(() => setJustAdded(false), 4000);
+	}
+
+	function handleAddRelated(item: RelatedProductSummary) {
+		if (!item.hasStock) return;
+		cart.add({
+			variantId: item.defaultVariantId,
+			productName: item.name,
+			variantLabel: item.defaultVariantLabel,
+			sku: item.defaultVariantSku,
+			unitPriceAmount: item.defaultVariantPriceAmount,
+			currency: item.currency,
+			quantity: 1,
+		});
+		setAddedRelatedId(item.id);
+		setTimeout(() => setAddedRelatedId(null), 2500);
 	}
 
 	const activeImage = product.images[activeImageIndex];
@@ -510,6 +529,123 @@ function ProductDetailView({ product }: { product: StorefrontProductDetail }) {
 					) : null}
 				</div>
 			</section>
+
+			{/* Related Products Section */}
+			{product.relatedProducts.length > 0 ? (
+				<section className="mt-16 border-t pt-10">
+					<div className="flex flex-wrap items-end justify-between gap-4 mb-6">
+						<div>
+							<h2 className="text-xl font-bold tracking-tight sm:text-2xl">
+								Vous aimerez aussi
+							</h2>
+							<p className="text-sm text-muted-foreground mt-1">
+								{product.category
+									? `Autres spécialités dans la catégorie ${product.category.name}`
+									: "Sélection de nos meilleures spécialités du terroir"}
+							</p>
+						</div>
+						{product.category ? (
+							<Link
+								className="text-xs font-semibold text-primary hover:underline"
+								search={{ category: product.category.slug }}
+								to="/shop"
+							>
+								Voir toute la catégorie →
+							</Link>
+						) : null}
+					</div>
+
+					<div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+						{product.relatedProducts.map((rel) => {
+							const wasAdded = addedRelatedId === rel.id;
+
+							return (
+								<article
+									className="flex flex-col justify-between rounded-xl border bg-card shadow-xs hover:shadow-sm transition-shadow overflow-hidden group"
+									key={rel.id}
+								>
+									<Link
+										className="relative aspect-square w-full bg-muted/40 overflow-hidden flex items-center justify-center border-b"
+										params={{ slug: rel.slug }}
+										to="/products/$slug"
+									>
+										{rel.primaryImage ? (
+											<img
+												alt={rel.primaryImage.altText || rel.name}
+												className="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
+												src={`/images/${rel.primaryImage.objectKey}`}
+											/>
+										) : (
+											<div className="flex flex-col items-center justify-center text-muted-foreground/60 p-4">
+												<Package className="h-10 w-10 mb-1" />
+												<span className="text-[11px] font-medium">Terroir</span>
+											</div>
+										)}
+
+										<div className="absolute top-2 right-2">
+											{rel.hasStock ? (
+												<span className="rounded-full bg-emerald-600/90 backdrop-blur-xs px-2 py-0.5 text-[10px] font-semibold text-white shadow-xs">
+													En stock
+												</span>
+											) : (
+												<span className="rounded-full bg-destructive/90 backdrop-blur-xs px-2 py-0.5 text-[10px] font-semibold text-white shadow-xs">
+													Épuisé
+												</span>
+											)}
+										</div>
+									</Link>
+
+									<div className="flex flex-1 flex-col p-4">
+										<div className="flex-1">
+											{rel.categoryName ? (
+												<span className="text-[11px] font-semibold text-primary block truncate mb-1">
+													{rel.categoryName}
+												</span>
+											) : null}
+											<Link
+												className="font-bold text-sm text-foreground hover:text-primary transition-colors block line-clamp-1"
+												params={{ slug: rel.slug }}
+												to="/products/$slug"
+											>
+												{rel.name}
+											</Link>
+											{rel.shortDescription ? (
+												<p className="mt-1 text-xs text-muted-foreground line-clamp-2">
+													{rel.shortDescription}
+												</p>
+											) : null}
+										</div>
+
+										<div className="mt-4 border-t pt-3 flex items-center justify-between gap-2">
+											<span className="text-sm font-extrabold text-foreground tabular-nums">
+												{formatPrice(rel.startingPriceAmount, rel.currency)}
+											</span>
+											<Button
+												className="h-8 px-2.5 text-xs font-semibold"
+												disabled={!rel.hasStock}
+												onClick={() => handleAddRelated(rel)}
+												size="sm"
+												type="button"
+											>
+												{wasAdded ? (
+													<span className="flex items-center gap-1">
+														<Check className="h-3.5 w-3.5 text-emerald-300" />
+														Ajouté
+													</span>
+												) : !rel.hasStock ? (
+													"Épuisé"
+												) : (
+													"Ajouter"
+												)}
+											</Button>
+										</div>
+									</div>
+								</article>
+							);
+						})}
+					</div>
+				</section>
+			) : null}
 		</main>
 	);
 }

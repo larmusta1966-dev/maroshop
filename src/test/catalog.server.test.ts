@@ -28,6 +28,21 @@ function makeWhereQuery(rows: unknown[]) {
 	return chain;
 }
 
+function makeLimitQuery(rows: unknown[]) {
+	const chain = {
+		from: vi.fn(),
+		innerJoin: vi.fn(),
+		leftJoin: vi.fn(),
+		where: vi.fn(),
+		limit: vi.fn().mockResolvedValue(rows),
+	};
+	chain.from.mockReturnValue(chain);
+	chain.innerJoin.mockReturnValue(chain);
+	chain.leftJoin.mockReturnValue(chain);
+	chain.where.mockReturnValue(chain);
+	return chain;
+}
+
 function makeOrderByQuery(rows: unknown[]) {
 	const chain = {
 		from: vi.fn(),
@@ -155,6 +170,7 @@ describe("catalog.server", () => {
 				makeOrderByQuery(variantRows),
 				makeGroupByQuery(stockRows),
 				makeOrderByQuery(imageRows),
+				makeLimitQuery([]), // related products
 			];
 			let callIndex = 0;
 			selectMock.mockImplementation(() => chains[callIndex++]);
@@ -224,12 +240,131 @@ describe("catalog.server", () => {
 				makeWhereQuery(translationRows),
 				makeOrderByQuery([]), // variants
 				makeOrderByQuery([]), // images
+				makeLimitQuery([]), // related products
 			];
 			let callIndex = 0;
 			selectMock.mockImplementation(() => chains[callIndex++]);
 
 			const result = await getProductDetailBySlug("argan-oil");
 			expect(result?.name).toBe("Huile d'Argan Pure");
+			expect(result?.relatedProducts).toEqual([]);
+		});
+
+		it("returns related products with stock, lowest price, and in-stock default variant", async () => {
+			const translationRows = [
+				{
+					productId: "prod-1",
+					locale: "fr",
+					slug: "huile-olive-bio",
+					name: "Huile d'Olive Vierge Extra Bio",
+					shortDescription: "Huile premium de Meknès",
+					description: "Pressée à froid.",
+					ingredients: null,
+					allergens: null,
+					storageInstructions: null,
+					countryOfOrigin: "Maroc",
+					originRegion: "Meknès",
+					categoryId: 42,
+				},
+			];
+
+			const categoryRows = [
+				{
+					id: 42,
+					name: "Huiles & Condiments",
+					slug: "huiles-et-condiments",
+				},
+			];
+
+			const relatedProductRows = [
+				{
+					id: "prod-rel-1",
+					categoryId: 42,
+					categoryName: "Huiles & Condiments",
+				},
+			];
+
+			const relTranslations = [
+				{
+					productId: "prod-rel-1",
+					locale: "fr",
+					slug: "huile-argan-culinaire",
+					name: "Huile d'Argan Culinaire",
+					shortDescription: "Torréfiée à froid",
+				},
+			];
+
+			const relVariants = [
+				{
+					id: "rel-var-1",
+					productId: "prod-rel-1",
+					sku: "AC-250",
+					packLabel: "250ml",
+					priceAmount: 2200,
+					currency: "JPY",
+				},
+				{
+					id: "rel-var-2",
+					productId: "prod-rel-1",
+					sku: "AC-500",
+					packLabel: "500ml",
+					priceAmount: 3900,
+					currency: "JPY",
+				},
+			];
+
+			const relImages = [
+				{
+					productId: "prod-rel-1",
+					objectKey: "products/argan-culinaire.jpg",
+					altText: "Huile d'argan culinaire",
+					isPrimary: true,
+				},
+			];
+
+			const relStockRows = [
+				{
+					variantId: "rel-var-2",
+					availableQuantity: 5,
+				},
+			];
+
+			const chains = [
+				makeWhereQuery(translationRows),
+				makeWhereQuery(categoryRows),
+				makeOrderByQuery([]), // variants
+				makeOrderByQuery([]), // images
+				makeLimitQuery(relatedProductRows),
+				makeWhereQuery(relTranslations),
+				makeOrderByQuery(relVariants),
+				makeOrderByQuery(relImages),
+				makeGroupByQuery(relStockRows),
+			];
+			let callIndex = 0;
+			selectMock.mockImplementation(() => chains[callIndex++]);
+
+			const result = await getProductDetailBySlug("huile-olive-bio");
+
+			expect(result?.relatedProducts).toEqual([
+				{
+					id: "prod-rel-1",
+					slug: "huile-argan-culinaire",
+					name: "Huile d'Argan Culinaire",
+					shortDescription: "Torréfiée à froid",
+					categoryName: "Huiles & Condiments",
+					primaryImage: {
+						objectKey: "products/argan-culinaire.jpg",
+						altText: "Huile d'argan culinaire",
+					},
+					startingPriceAmount: 2200,
+					currency: "JPY",
+					hasStock: true,
+					defaultVariantId: "rel-var-2",
+					defaultVariantLabel: "500ml",
+					defaultVariantSku: "AC-500",
+					defaultVariantPriceAmount: 3900,
+				},
+			]);
 		});
 	});
 

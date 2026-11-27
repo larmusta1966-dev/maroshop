@@ -7,8 +7,7 @@ import { authClient } from "#/lib/auth-client";
 const searchSchema = z.object({ redirect: z.string().optional() });
 
 function safeReturnPath(value: string | undefined) {
-	if (!value || !value.startsWith("/") || value.startsWith("//"))
-		return "/account";
+	if (!value?.startsWith("/") || value.startsWith("//")) return "/account";
 	return value;
 }
 

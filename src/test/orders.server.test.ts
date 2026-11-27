@@ -36,7 +36,7 @@ describe("listCustomerOrders", () => {
 		expect(selectMock).toHaveBeenCalledTimes(1);
 	});
 
-	it("returns orders with grouped items and shipping address", async () => {
+	it("returns orders with grouped items, shipping address, and tracking events", async () => {
 		const createdAt = new Date("2026-11-27T10:00:00.000Z");
 
 		const ordersChain = mockQueryChain([
@@ -63,6 +63,7 @@ describe("listCustomerOrders", () => {
 				{
 					id: "item-1",
 					orderId: "order-1",
+					productId: "prod-1",
 					lineNumber: 1,
 					productNameSnapshot: "Huile d'argan",
 					variantLabelSnapshot: "250 ml",
@@ -102,10 +103,26 @@ describe("listCustomerOrders", () => {
 			]),
 		};
 
+		const eventsChain = {
+			from: vi.fn().mockReturnThis(),
+			where: vi.fn().mockReturnThis(),
+			orderBy: vi.fn().mockResolvedValue([
+				{
+					id: "event-1",
+					orderId: "order-1",
+					eventType: "status_changed",
+					toStatus: "shipped",
+					note: "Colissimo #9V123456789FR",
+					createdAt,
+				},
+			]),
+		};
+
 		selectMock
 			.mockReturnValueOnce(ordersChain)
 			.mockReturnValueOnce(itemsChain)
-			.mockReturnValueOnce(addressesChain);
+			.mockReturnValueOnce(addressesChain)
+			.mockReturnValueOnce(eventsChain);
 
 		const result = await listCustomerOrders("user-1");
 
@@ -127,6 +144,7 @@ describe("listCustomerOrders", () => {
 					{
 						id: "item-1",
 						lineNumber: 1,
+						productId: "prod-1",
 						productName: "Huile d'argan",
 						variantLabel: "250 ml",
 						sku: "ARG-250",
@@ -144,6 +162,15 @@ describe("listCustomerOrders", () => {
 					postalCode: "69001",
 					countryCode: "FR",
 				},
+				events: [
+					{
+						id: "event-1",
+						eventType: "status_changed",
+						toStatus: "shipped",
+						note: "Colissimo #9V123456789FR",
+						createdAt: createdAt.toISOString(),
+					},
+				],
 			},
 		]);
 	});

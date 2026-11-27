@@ -1,11 +1,12 @@
 import { asc, desc, eq, inArray } from "drizzle-orm";
 
 import { db } from "#/db";
-import { orderAddresses, orderItems, orders } from "#/db/schema";
+import { orderAddresses, orderEvents, orderItems, orders } from "#/db/schema";
 
 export type CustomerOrderItem = {
 	id: string;
 	lineNumber: number;
+	productId: string | null;
 	productName: string;
 	variantLabel: string;
 	sku: string;
@@ -22,6 +23,14 @@ export type CustomerOrderAddress = {
 	region: string | null;
 	postalCode: string;
 	countryCode: string;
+};
+
+export type CustomerOrderEvent = {
+	id: string;
+	eventType: string;
+	toStatus: string | null;
+	note: string | null;
+	createdAt: string;
 };
 
 export type CustomerOrder = {
@@ -52,6 +61,7 @@ export type CustomerOrder = {
 	placedAt: string | null;
 	items: CustomerOrderItem[];
 	shippingAddress: CustomerOrderAddress | null;
+	events: CustomerOrderEvent[];
 };
 
 export async function listCustomerOrders(
@@ -83,11 +93,12 @@ export async function listCustomerOrders(
 
 	const orderIds = orderRows.map((row) => row.id);
 
-	const [itemRows, addressRows] = await Promise.all([
+	const [itemRows, addressRows, eventRows] = await Promise.all([
 		db
 			.select({
 				id: orderItems.id,
 				orderId: orderItems.orderId,
+				productId: orderItems.productId,
 				lineNumber: orderItems.lineNumber,
 				productNameSnapshot: orderItems.productNameSnapshot,
 				variantLabelSnapshot: orderItems.variantLabelSnapshot,
@@ -113,6 +124,18 @@ export async function listCustomerOrders(
 			})
 			.from(orderAddresses)
 			.where(inArray(orderAddresses.orderId, orderIds)),
+		db
+			.select({
+				id: orderEvents.id,
+				orderId: orderEvents.orderId,
+				eventType: orderEvents.eventType,
+				toStatus: orderEvents.toStatus,
+				note: orderEvents.note,
+				createdAt: orderEvents.createdAt,
+			})
+			.from(orderEvents)
+			.where(inArray(orderEvents.orderId, orderIds))
+			.orderBy(asc(orderEvents.createdAt)),
 	]);
 
 	const itemsByOrder = new Map<string, CustomerOrderItem[]>();
@@ -121,6 +144,7 @@ export async function listCustomerOrders(
 		list.push({
 			id: item.id,
 			lineNumber: item.lineNumber,
+			productId: item.productId,
 			productName: item.productNameSnapshot,
 			variantLabel: item.variantLabelSnapshot,
 			sku: item.skuSnapshot,
@@ -145,6 +169,19 @@ export async function listCustomerOrders(
 		});
 	}
 
+	const eventsByOrder = new Map<string, CustomerOrderEvent[]>();
+	for (const event of eventRows) {
+		const list = eventsByOrder.get(event.orderId) ?? [];
+		list.push({
+			id: event.id,
+			eventType: event.eventType,
+			toStatus: event.toStatus,
+			note: event.note,
+			createdAt: event.createdAt.toISOString(),
+		});
+		eventsByOrder.set(event.orderId, list);
+	}
+
 	return orderRows.map((order) => ({
 		id: order.id,
 		orderNumber: order.orderNumber,
@@ -160,5 +197,6 @@ export async function listCustomerOrders(
 		placedAt: order.placedAt ? order.placedAt.toISOString() : null,
 		items: itemsByOrder.get(order.id) ?? [],
 		shippingAddress: addressByOrder.get(order.id) ?? null,
+		events: eventsByOrder.get(order.id) ?? [],
 	}));
 }

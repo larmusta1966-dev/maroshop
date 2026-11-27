@@ -78,6 +78,14 @@ function AdminLayout() {
 							Produits
 						</Link>
 						<Link
+							activeProps={{ className: "font-semibold text-primary" }}
+							className="text-muted-foreground hover:text-foreground"
+							search={{ query: "", quarantine: "all" }}
+							to="/admin/inventory"
+						>
+							Stock
+						</Link>
+						<Link
 							className="text-muted-foreground hover:text-foreground"
 							to="/account"
 						>

@@ -39,6 +39,13 @@ function AdminDashboard() {
 					</Link>
 					<Link
 						className="inline-flex h-10 items-center justify-center rounded-md border bg-background px-5 text-sm font-medium hover:bg-muted"
+						search={{ query: "", quarantine: "all" }}
+						to="/admin/inventory"
+					>
+						Gérer le stock
+					</Link>
+					<Link
+						className="inline-flex h-10 items-center justify-center rounded-md border bg-background px-5 text-sm font-medium hover:bg-muted"
 						search={{ query: "", status: "all" }}
 						to="/admin/categories"
 					>

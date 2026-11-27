@@ -25,6 +25,13 @@ function AdminDashboard() {
 				<div className="flex flex-wrap gap-2">
 					<Link
 						className="inline-flex h-10 items-center justify-center rounded-md border bg-background px-5 text-sm font-medium hover:bg-muted"
+						search={{ page: 1, query: "", status: "all" }}
+						to="/admin/orders"
+					>
+						Gérer les commandes
+					</Link>
+					<Link
+						className="inline-flex h-10 items-center justify-center rounded-md border bg-background px-5 text-sm font-medium hover:bg-muted"
 						search={{ query: "", status: "all" }}
 						to="/admin/categories"
 					>

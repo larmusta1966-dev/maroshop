@@ -19,6 +19,7 @@ import { Route as ShopRouteImport } from './routes/shop'
 import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminCategoriesRouteImport } from './routes/admin.categories'
+import { Route as AdminOrdersRouteImport } from './routes/admin.orders'
 import { Route as AdminUsersRouteImport } from './routes/admin.users'
 import { Route as ApiContactRouteImport } from './routes/api/contact'
 import { Route as AdminUsersIndexRouteImport } from './routes/admin.users.index'
@@ -76,6 +77,11 @@ const AdminCategoriesRoute = AdminCategoriesRouteImport.update({
   path: '/categories',
   getParentRoute: () => AdminRoute,
 } as any)
+const AdminOrdersRoute = AdminOrdersRouteImport.update({
+  id: '/orders',
+  path: '/orders',
+  getParentRoute: () => AdminRoute,
+} as any)
 const AdminUsersRoute = AdminUsersRouteImport.update({
   id: '/users',
   path: '/users',
@@ -117,6 +123,7 @@ export interface FileRoutesByFullPath {
   '/shop': typeof ShopRoute
   '/sign-in': typeof SignInRoute
   '/admin/categories': typeof AdminCategoriesRoute
+  '/admin/orders': typeof AdminOrdersRoute
   '/admin/users': typeof AdminUsersRouteWithChildren
   '/api/contact': typeof ApiContactRoute
   '/admin/': typeof AdminIndexRoute
@@ -134,6 +141,7 @@ export interface FileRoutesByTo {
   '/shop': typeof ShopRoute
   '/sign-in': typeof SignInRoute
   '/admin/categories': typeof AdminCategoriesRoute
+  '/admin/orders': typeof AdminOrdersRoute
   '/api/contact': typeof ApiContactRoute
   '/admin': typeof AdminIndexRoute
   '/admin/users/$userId': typeof AdminUsersUserIdRoute
@@ -152,6 +160,7 @@ export interface FileRoutesById {
   '/shop': typeof ShopRoute
   '/sign-in': typeof SignInRoute
   '/admin/categories': typeof AdminCategoriesRoute
+  '/admin/orders': typeof AdminOrdersRoute
   '/admin/users': typeof AdminUsersRouteWithChildren
   '/api/contact': typeof ApiContactRoute
   '/admin/': typeof AdminIndexRoute
@@ -172,6 +181,7 @@ export interface FileRouteTypes {
     | '/shop'
     | '/sign-in'
     | '/admin/categories'
+    | '/admin/orders'
     | '/admin/users'
     | '/api/contact'
     | '/admin/'
@@ -189,6 +199,7 @@ export interface FileRouteTypes {
     | '/shop'
     | '/sign-in'
     | '/admin/categories'
+    | '/admin/orders'
     | '/api/contact'
     | '/admin'
     | '/admin/users/$userId'
@@ -206,6 +217,7 @@ export interface FileRouteTypes {
     | '/shop'
     | '/sign-in'
     | '/admin/categories'
+    | '/admin/orders'
     | '/admin/users'
     | '/api/contact'
     | '/admin/'
@@ -301,6 +313,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AdminCategoriesRouteImport
       parentRoute: typeof AdminRoute
     }
+    '/admin/orders': {
+      id: '/admin/orders'
+      path: '/orders'
+      fullPath: '/admin/orders'
+      preLoaderRoute: typeof AdminOrdersRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/admin/users': {
       id: '/admin/users'
       path: '/users'
@@ -362,12 +381,14 @@ const AdminUsersRouteWithChildren = AdminUsersRoute._addFileChildren(
 
 interface AdminRouteChildren {
   AdminCategoriesRoute: typeof AdminCategoriesRoute
+  AdminOrdersRoute: typeof AdminOrdersRoute
   AdminUsersRoute: typeof AdminUsersRouteWithChildren
   AdminIndexRoute: typeof AdminIndexRoute
 }
 
 const AdminRouteChildren: AdminRouteChildren = {
   AdminCategoriesRoute: AdminCategoriesRoute,
+  AdminOrdersRoute: AdminOrdersRoute,
   AdminUsersRoute: AdminUsersRouteWithChildren,
   AdminIndexRoute: AdminIndexRoute,
 }

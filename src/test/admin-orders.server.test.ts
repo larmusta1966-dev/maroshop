@@ -1,0 +1,195 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+
+const { selectMock, transactionMock, allocateMock } = vi.hoisted(() => ({
+	selectMock: vi.fn(),
+	transactionMock: vi.fn(),
+	allocateMock: vi.fn(),
+}));
+
+vi.mock("#/db", () => ({
+	db: {
+		select: selectMock,
+		transaction: transactionMock,
+	},
+}));
+
+vi.mock("#/lib/inventory.server", () => ({
+	allocateInventoryReservationInTransaction: allocateMock,
+}));
+
+import {
+	AdminOrderNotFoundError,
+	advanceAdminOrderStatus,
+	InvalidOrderTransitionError,
+	listAdminOrders,
+} from "#/lib/admin-orders.server";
+import { getNextFulfillmentAction } from "#/lib/order-display";
+
+describe("listAdminOrders", () => {
+	beforeEach(() => {
+		selectMock.mockReset();
+		transactionMock.mockReset();
+		allocateMock.mockReset();
+	});
+
+	it("returns an empty result when total count is 0", async () => {
+		selectMock.mockReturnValueOnce({
+			from: vi.fn().mockReturnThis(),
+			where: vi.fn().mockResolvedValue([{ total: 0 }]),
+		});
+
+		const result = await listAdminOrders();
+
+		expect(result).toEqual({
+			orders: [],
+			total: 0,
+			page: 1,
+			pageSize: 20,
+		});
+		expect(selectMock).toHaveBeenCalledTimes(1);
+	});
+});
+
+describe("advanceAdminOrderStatus", () => {
+	beforeEach(() => {
+		selectMock.mockReset();
+		transactionMock.mockReset();
+		allocateMock.mockReset();
+	});
+
+	it("throws AdminOrderNotFoundError when the order does not exist", async () => {
+		const tx = {
+			select: vi.fn().mockReturnValueOnce({
+				from: vi.fn().mockReturnThis(),
+				where: vi.fn().mockReturnThis(),
+				for: vi.fn().mockResolvedValue([]),
+			}),
+		};
+		transactionMock.mockImplementationOnce((fn: (t: typeof tx) => unknown) =>
+			fn(tx),
+		);
+
+		await expect(
+			advanceAdminOrderStatus({
+				orderId: "missing-id",
+				toStatus: "picking",
+				actorUserId: "admin-1",
+			}),
+		).rejects.toBeInstanceOf(AdminOrderNotFoundError);
+	});
+
+	it("throws InvalidOrderTransitionError for disallowed status transitions", async () => {
+		const tx = {
+			select: vi.fn().mockReturnValueOnce({
+				from: vi.fn().mockReturnThis(),
+				where: vi.fn().mockReturnThis(),
+				for: vi.fn().mockResolvedValue([
+					{
+						id: "order-1",
+						orderNumber: "MS-1001",
+						status: "pending_payment",
+						paymentStatus: "unpaid",
+					},
+				]),
+			}),
+		};
+		transactionMock.mockImplementationOnce((fn: (t: typeof tx) => unknown) =>
+			fn(tx),
+		);
+
+		await expect(
+			advanceAdminOrderStatus({
+				orderId: "order-1",
+				toStatus: "picking",
+				actorUserId: "admin-1",
+			}),
+		).rejects.toBeInstanceOf(InvalidOrderTransitionError);
+	});
+
+	it("allocates committed reservation and records order event when advancing confirmed -> picking", async () => {
+		const updatedOrder = {
+			id: "order-1",
+			orderNumber: "MS-1001",
+			status: "picking",
+			paymentStatus: "paid",
+			updatedAt: new Date("2026-11-27T12:00:00.000Z"),
+		};
+		const insertValues = vi.fn().mockResolvedValue(undefined);
+		const tx = {
+			select: vi
+				.fn()
+				.mockReturnValueOnce({
+					from: vi.fn().mockReturnThis(),
+					where: vi.fn().mockReturnThis(),
+					for: vi.fn().mockResolvedValue([
+						{
+							id: "order-1",
+							orderNumber: "MS-1001",
+							status: "confirmed",
+							paymentStatus: "paid",
+						},
+					]),
+				})
+				.mockReturnValueOnce({
+					from: vi.fn().mockReturnThis(),
+					where: vi.fn().mockReturnThis(),
+					orderBy: vi.fn().mockReturnThis(),
+					limit: vi
+						.fn()
+						.mockResolvedValue([{ id: "res-1", status: "committed" }]),
+				}),
+			update: vi.fn().mockReturnValueOnce({
+				set: vi.fn().mockReturnThis(),
+				where: vi.fn().mockReturnThis(),
+				returning: vi.fn().mockResolvedValue([updatedOrder]),
+			}),
+			insert: vi.fn().mockReturnValueOnce({
+				values: insertValues,
+			}),
+		};
+		transactionMock.mockImplementationOnce((fn: (t: typeof tx) => unknown) =>
+			fn(tx),
+		);
+
+		const result = await advanceAdminOrderStatus({
+			orderId: "order-1",
+			toStatus: "picking",
+			actorUserId: "admin-1",
+		});
+
+		expect(allocateMock).toHaveBeenCalledWith(tx, "res-1", "admin-1");
+		expect(insertValues).toHaveBeenCalledWith(
+			expect.objectContaining({
+				orderId: "order-1",
+				actorUserId: "admin-1",
+				eventType: "status_changed",
+				fromStatus: "confirmed",
+				toStatus: "picking",
+			}),
+		);
+		expect(result).toEqual(updatedOrder);
+	});
+});
+
+describe("getNextFulfillmentAction", () => {
+	it("returns picking only for confirmed + paid orders", () => {
+		expect(getNextFulfillmentAction("confirmed", "paid")).toEqual({
+			toStatus: "picking",
+			label: "Allouer et préparer",
+		});
+		expect(getNextFulfillmentAction("confirmed", "unpaid")).toBeNull();
+	});
+
+	it("returns sequential fulfillment steps through delivered", () => {
+		expect(getNextFulfillmentAction("picking", "paid")?.toStatus).toBe(
+			"packed",
+		);
+		expect(getNextFulfillmentAction("packed", "paid")?.toStatus).toBe(
+			"shipped",
+		);
+		expect(getNextFulfillmentAction("shipped", "paid")?.toStatus).toBe(
+			"delivered",
+		);
+		expect(getNextFulfillmentAction("delivered", "paid")).toBeNull();
+	});
+});

@@ -4,8 +4,8 @@ import { z } from "zod";
 import { getAuthContext } from "#/lib/auth.functions";
 import { authClient } from "#/lib/auth-client";
 import { formatPrice } from "#/lib/cart";
+import { formatOrderStatus, formatPaymentStatus } from "#/lib/order-display";
 import { listMyOrdersFn } from "#/lib/orders.functions";
-import type { CustomerOrder } from "#/lib/orders.server";
 
 const accountSearchSchema = z.object({
 	payment: z.enum(["success", "cancelled"]).optional().catch(undefined),
@@ -23,6 +23,8 @@ export const Route = createFileRoute("/account")({
 	loader: () => listMyOrdersFn(),
 	component: AccountPage,
 });
+
+export { formatOrderStatus, formatPaymentStatus };
 
 export function getPaymentBanner(payment: "success" | "cancelled" | undefined) {
 	if (payment === "success") {
@@ -42,33 +44,6 @@ export function getPaymentBanner(payment: "success" | "cancelled" | undefined) {
 		};
 	}
 	return null;
-}
-
-const ORDER_STATUS_LABELS: Record<CustomerOrder["status"], string> = {
-	pending_payment: "En attente de paiement",
-	confirmed: "Confirmée",
-	picking: "En préparation",
-	packed: "Emballée",
-	shipped: "Expédiée",
-	delivered: "Livrée",
-	cancelled: "Annulée",
-};
-
-const PAYMENT_STATUS_LABELS: Record<CustomerOrder["paymentStatus"], string> = {
-	unpaid: "Non payée",
-	processing: "Paiement en cours",
-	paid: "Payée",
-	failed: "Échouée",
-	partially_refunded: "Partiellement remboursée",
-	refunded: "Remboursée",
-};
-
-export function formatOrderStatus(status: CustomerOrder["status"]) {
-	return ORDER_STATUS_LABELS[status] ?? status;
-}
-
-export function formatPaymentStatus(status: CustomerOrder["paymentStatus"]) {
-	return PAYMENT_STATUS_LABELS[status] ?? status;
 }
 
 const dateFormatter = new Intl.DateTimeFormat("fr-FR", {

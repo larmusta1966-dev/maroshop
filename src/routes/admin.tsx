@@ -62,6 +62,14 @@ function AdminLayout() {
 							Catégories
 						</Link>
 						<Link
+							activeProps={{ className: "font-semibold text-primary" }}
+							className="text-muted-foreground hover:text-foreground"
+							search={{ page: 1, query: "", status: "all" }}
+							to="/admin/orders"
+						>
+							Commandes
+						</Link>
+						<Link
 							className="text-muted-foreground hover:text-foreground"
 							to="/account"
 						>

@@ -1,7 +1,25 @@
-import { and, count, desc, eq, ilike, isNull, ne, or, sql } from "drizzle-orm";
+import {
+	and,
+	count,
+	desc,
+	eq,
+	ilike,
+	isNull,
+	ne,
+	or,
+	sql,
+	sum,
+} from "drizzle-orm";
 
 import { db } from "#/db";
-import { adminUserAudit, session, user } from "#/db/schema";
+import {
+	adminUserAudit,
+	inventoryLots,
+	orders,
+	products,
+	session,
+	user,
+} from "#/db/schema";
 import { sendMemberStatusEmail } from "#/lib/admin-user-email";
 
 const PAGE_SIZE = 25;
@@ -61,6 +79,60 @@ function assertManageableMember(member: { id: string } | undefined) {
 	if (!member || member.id === getStoreOwnerId()) {
 		throw new AdminUserNotFoundError();
 	}
+}
+
+export async function getAdminDashboardStats() {
+	const ownerId = getStoreOwnerId();
+
+	const [userResult] = await db
+		.select({
+			active: sql<number>`count(*) filter (where ${user.deactivatedAt} is null)::int`,
+			deactivated: sql<number>`count(*) filter (where ${user.deactivatedAt} is not null)::int`,
+		})
+		.from(user)
+		.where(ne(user.id, ownerId));
+
+	const [orderResult] = await db
+		.select({
+			pendingPayment: sql<number>`count(*) filter (where ${orders.status} = 'pending_payment')::int`,
+			toFulfil: sql<number>`count(*) filter (where ${orders.status} in ('confirmed', 'picking', 'packed'))::int`,
+			shipped: sql<number>`count(*) filter (where ${orders.status} in ('shipped', 'delivered'))::int`,
+			revenueCents: sum(orders.totalAmount).as("revenue_cents"),
+		})
+		.from(orders)
+		.where(eq(orders.paymentStatus, "paid"));
+
+	const [productResult] = await db
+		.select({ active: count() })
+		.from(products)
+		.where(eq(products.status, "active"));
+
+	const [inventoryResult] = await db
+		.select({
+			onHand: sql<number>`coalesce(sum(${inventoryLots.onHandQuantity}), 0)::int`,
+			quarantined: sql<number>`count(*) filter (where ${inventoryLots.isQuarantined})::int`,
+		})
+		.from(inventoryLots);
+
+	return {
+		users: {
+			active: userResult?.active ?? 0,
+			deactivated: userResult?.deactivated ?? 0,
+		},
+		orders: {
+			pendingPayment: orderResult?.pendingPayment ?? 0,
+			toFulfil: orderResult?.toFulfil ?? 0,
+			shipped: orderResult?.shipped ?? 0,
+			revenueCents: Number(orderResult?.revenueCents ?? 0),
+		},
+		products: {
+			active: productResult?.active ?? 0,
+		},
+		inventory: {
+			onHand: inventoryResult?.onHand ?? 0,
+			quarantined: inventoryResult?.quarantined ?? 0,
+		},
+	};
 }
 
 export async function getAdminUserSummary() {

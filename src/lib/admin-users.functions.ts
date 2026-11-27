@@ -2,6 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { getRequestHeaders } from "@tanstack/react-start/server";
 import { z } from "zod";
 import {
+	getAdminDashboardStats,
 	getAdminUserDetail,
 	getAdminUserSummary,
 	listAdminUsers,
@@ -24,6 +25,13 @@ export const getAdminUserSummaryFn = createServerFn({ method: "GET" }).handler(
 		return getAdminUserSummary();
 	},
 );
+
+export const getAdminDashboardStatsFn = createServerFn({
+	method: "GET",
+}).handler(async () => {
+	await requireStoreOwnerFromHeaders(getRequestHeaders());
+	return getAdminDashboardStats();
+});
 
 export const listAdminUsersFn = createServerFn({ method: "GET" })
 	.validator(listInput)

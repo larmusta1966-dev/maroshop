@@ -6,7 +6,10 @@ import { Input } from "#/components/ui/input";
 import { Label } from "#/components/ui/label";
 import { getAuthContext } from "#/lib/auth.functions";
 import { formatPrice, useCart } from "#/lib/cart";
-import { checkoutCartFn } from "#/lib/checkout.functions";
+import {
+	checkoutCartFn,
+	getSavedShippingAddressFn,
+} from "#/lib/checkout.functions";
 import {
 	calculateShippingAmount,
 	getAmountToFreeShipping,
@@ -20,6 +23,7 @@ export const Route = createFileRoute("/checkout")({
 		}
 		return authContext;
 	},
+	loader: () => getSavedShippingAddressFn(),
 	component: CheckoutPage,
 });
 
@@ -47,6 +51,7 @@ export function describeCheckoutError(error: unknown) {
 }
 
 function CheckoutPage() {
+	const savedAddress = Route.useLoaderData();
 	const cart = useCart();
 	const [busy, setBusy] = useState(false);
 	const [error, setError] = useState("");
@@ -240,12 +245,20 @@ function CheckoutPage() {
 			</section>
 
 			<form className="mt-8 space-y-4" onSubmit={submit}>
-				<h2 className="text-lg font-semibold">Adresse de livraison</h2>
+				<div>
+					<h2 className="text-lg font-semibold">Adresse de livraison</h2>
+					{savedAddress ? (
+						<p className="mt-1 text-xs text-muted-foreground">
+							Adresse pré-remplie depuis votre dernière commande.
+						</p>
+					) : null}
+				</div>
 
 				<div className="space-y-1.5">
 					<Label htmlFor="recipientName">Nom du destinataire</Label>
 					<Input
 						autoComplete="name"
+						defaultValue={savedAddress?.recipientName ?? ""}
 						id="recipientName"
 						maxLength={100}
 						minLength={2}
@@ -259,6 +272,7 @@ function CheckoutPage() {
 						<Label htmlFor="phone">Téléphone (facultatif)</Label>
 						<Input
 							autoComplete="tel"
+							defaultValue={savedAddress?.phone ?? ""}
 							id="phone"
 							maxLength={30}
 							name="phone"
@@ -269,6 +283,7 @@ function CheckoutPage() {
 						<Label htmlFor="postalCode">Code postal</Label>
 						<Input
 							autoComplete="postal-code"
+							defaultValue={savedAddress?.postalCode ?? ""}
 							id="postalCode"
 							maxLength={20}
 							minLength={3}
@@ -282,6 +297,7 @@ function CheckoutPage() {
 					<Label htmlFor="addressLine1">Adresse</Label>
 					<Input
 						autoComplete="address-line1"
+						defaultValue={savedAddress?.addressLine1 ?? ""}
 						id="addressLine1"
 						maxLength={120}
 						minLength={3}
@@ -296,6 +312,7 @@ function CheckoutPage() {
 					</Label>
 					<Input
 						autoComplete="address-line2"
+						defaultValue={savedAddress?.addressLine2 ?? ""}
 						id="addressLine2"
 						maxLength={120}
 						name="addressLine2"
@@ -307,6 +324,7 @@ function CheckoutPage() {
 						<Label htmlFor="locality">Ville</Label>
 						<Input
 							autoComplete="address-level2"
+							defaultValue={savedAddress?.locality ?? ""}
 							id="locality"
 							maxLength={100}
 							minLength={2}
@@ -318,6 +336,7 @@ function CheckoutPage() {
 						<Label htmlFor="region">Région (facultatif)</Label>
 						<Input
 							autoComplete="address-level1"
+							defaultValue={savedAddress?.region ?? ""}
 							id="region"
 							maxLength={100}
 							name="region"
@@ -329,7 +348,7 @@ function CheckoutPage() {
 					<Label htmlFor="countryCode">Code pays (2 lettres)</Label>
 					<Input
 						autoComplete="country"
-						defaultValue="JP"
+						defaultValue={savedAddress?.countryCode ?? "JP"}
 						id="countryCode"
 						maxLength={2}
 						minLength={2}

@@ -10,7 +10,10 @@ vi.mock("#/db", () => ({
 	},
 }));
 
-import { listCustomerOrders } from "#/lib/orders.server";
+import {
+	getLatestCustomerShippingAddress,
+	listCustomerOrders,
+} from "#/lib/orders.server";
 
 function mockQueryChain(result: unknown) {
 	const chain = {
@@ -173,5 +176,49 @@ describe("listCustomerOrders", () => {
 				],
 			},
 		]);
+	});
+});
+
+describe("getLatestCustomerShippingAddress", () => {
+	beforeEach(() => {
+		selectMock.mockReset();
+	});
+
+	it("returns null when the customer has no previous shipping address", async () => {
+		selectMock.mockReturnValueOnce({
+			from: vi.fn().mockReturnThis(),
+			innerJoin: vi.fn().mockReturnThis(),
+			where: vi.fn().mockReturnThis(),
+			orderBy: vi.fn().mockReturnThis(),
+			limit: vi.fn().mockResolvedValue([]),
+		});
+
+		const result = await getLatestCustomerShippingAddress("user-1");
+
+		expect(result).toBeNull();
+	});
+
+	it("returns the most recent shipping address when present", async () => {
+		const saved = {
+			recipientName: "Amina Benali",
+			phone: "+81 90 1234 5678",
+			addressLine1: "1-2-3 Shibuya",
+			addressLine2: null,
+			locality: "Tokyo",
+			region: "Tokyo",
+			postalCode: "150-0002",
+			countryCode: "JP",
+		};
+		selectMock.mockReturnValueOnce({
+			from: vi.fn().mockReturnThis(),
+			innerJoin: vi.fn().mockReturnThis(),
+			where: vi.fn().mockReturnThis(),
+			orderBy: vi.fn().mockReturnThis(),
+			limit: vi.fn().mockResolvedValue([saved]),
+		});
+
+		const result = await getLatestCustomerShippingAddress("user-1");
+
+		expect(result).toEqual(saved);
 	});
 });

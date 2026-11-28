@@ -1,4 +1,4 @@
-import { asc, desc, eq, inArray } from "drizzle-orm";
+import { and, asc, desc, eq, inArray } from "drizzle-orm";
 
 import { db } from "#/db";
 import { orderAddresses, orderEvents, orderItems, orders } from "#/db/schema";
@@ -23,6 +23,10 @@ export type CustomerOrderAddress = {
 	region: string | null;
 	postalCode: string;
 	countryCode: string;
+};
+
+export type SavedShippingAddress = CustomerOrderAddress & {
+	phone: string | null;
 };
 
 export type CustomerOrderEvent = {
@@ -199,4 +203,32 @@ export async function listCustomerOrders(
 		shippingAddress: addressByOrder.get(order.id) ?? null,
 		events: eventsByOrder.get(order.id) ?? [],
 	}));
+}
+
+export async function getLatestCustomerShippingAddress(
+	customerUserId: string,
+): Promise<SavedShippingAddress | null> {
+	const [row] = await db
+		.select({
+			recipientName: orderAddresses.recipientName,
+			phone: orderAddresses.phone,
+			addressLine1: orderAddresses.addressLine1,
+			addressLine2: orderAddresses.addressLine2,
+			locality: orderAddresses.locality,
+			region: orderAddresses.region,
+			postalCode: orderAddresses.postalCode,
+			countryCode: orderAddresses.countryCode,
+		})
+		.from(orderAddresses)
+		.innerJoin(orders, eq(orderAddresses.orderId, orders.id))
+		.where(
+			and(
+				eq(orders.customerUserId, customerUserId),
+				eq(orderAddresses.type, "shipping"),
+			),
+		)
+		.orderBy(desc(orders.createdAt))
+		.limit(1);
+
+	return row ?? null;
 }

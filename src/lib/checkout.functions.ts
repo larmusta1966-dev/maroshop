@@ -4,6 +4,7 @@ import { z } from "zod";
 
 import { requireMemberFromHeaders } from "#/lib/auth.server";
 import { startCheckout } from "#/lib/checkout.server";
+import { getLatestCustomerShippingAddress } from "#/lib/orders.server";
 import { createPaymentAttempt } from "#/lib/payments.server";
 
 export const addressSchema = z.object({
@@ -62,6 +63,13 @@ export function checkoutErrorResponse(error: unknown): Response | null {
 	if (!status) return null;
 	return new Response(error.message, { status, statusText: error.message });
 }
+
+export const getSavedShippingAddressFn = createServerFn({
+	method: "GET",
+}).handler(async () => {
+	const member = await requireMemberFromHeaders(getRequestHeaders());
+	return getLatestCustomerShippingAddress(member.id);
+});
 
 export const checkoutCartFn = createServerFn({ method: "POST" })
 	.validator(checkoutInputSchema)

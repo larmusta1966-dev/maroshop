@@ -1,6 +1,22 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("Storefront & Cart Drawer E2E", () => {
+	test("displays MarocShop homepage and navigates to shop", async ({ page }) => {
+		await page.goto("/", { waitUntil: "networkidle" });
+
+		await expect(
+			page.getByRole("heading", {
+				name: /Les saveurs authentiques du Maroc/i,
+			}),
+		).toBeVisible();
+
+		await page.getByRole("link", { name: /Découvrir la boutique/i }).click();
+		await expect(page).toHaveURL(/\/shop$/);
+		await expect(
+			page.getByRole("heading", { name: "Boutique en ligne" }),
+		).toBeVisible();
+	});
+
 	test("navigates shop filters, updates cart drawer, and reaches checkout", async ({
 		page,
 	}) => {

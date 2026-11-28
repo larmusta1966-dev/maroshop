@@ -348,6 +348,61 @@ function HomePage() {
 					</div>
 				)}
 			</section>
+
+			{/* Editorial / Brand Story */}
+			<section className="border-t bg-muted/30">
+				<div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 sm:px-6 lg:grid-cols-2 lg:items-center">
+					<div>
+						<p className="text-xs font-semibold uppercase tracking-wide text-primary">
+							Notre savoir-faire
+						</p>
+						<h2 className="mt-1 text-2xl font-bold tracking-tight sm:text-3xl">
+							Du producteur à votre table, en toute transparence
+						</h2>
+						<p className="mt-4 text-sm text-muted-foreground leading-relaxed sm:text-base">
+							Nous travaillons en direct avec des coopératives et domaines
+							familiaux au Maroc — de Meknès à Taliouine — pour sourcer des
+							récoltes en petites séries. Chaque arrivage est enregistré par lot
+							avec sa date de durabilité minimale afin de préserver arômes et
+							qualité nutritionnelle.
+						</p>
+						<div className="mt-6 flex flex-wrap gap-3">
+							<Button asChild variant="default">
+								<Link to="/shop">
+									Explorer tout le catalogue
+									<ArrowRight className="ml-2 h-4 w-4" />
+								</Link>
+							</Button>
+							<Button asChild variant="outline">
+								<Link to="/account">Suivre mes commandes</Link>
+							</Button>
+						</div>
+					</div>
+
+					<div className="grid gap-4 sm:grid-cols-2">
+						<div className="rounded-2xl border bg-card p-5 shadow-2xs">
+							<p className="text-2xl font-extrabold text-primary">FEFO</p>
+							<p className="mt-1 text-sm font-semibold text-foreground">
+								Rotation stricte des lots
+							</p>
+							<p className="mt-1 text-xs text-muted-foreground leading-relaxed">
+								Les lots les plus proches de leur récolte ou DDM optimale sont
+								priorisés à chaque préparation de commande.
+							</p>
+						</div>
+						<div className="rounded-2xl border bg-card p-5 shadow-2xs">
+							<p className="text-2xl font-extrabold text-primary">100%</p>
+							<p className="mt-1 text-sm font-semibold text-foreground">
+								Origine contrôlée
+							</p>
+							<p className="mt-1 text-xs text-muted-foreground leading-relaxed">
+								Sélection rigoureuse d&apos;huiles vierges, d&apos;épices pures
+								et de spécialités artisanales sans intermédiaires superflus.
+							</p>
+						</div>
+					</div>
+				</div>
+			</section>
 		</main>
 	);
 }

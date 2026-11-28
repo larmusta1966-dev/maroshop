@@ -118,6 +118,9 @@ describe("HomePage", () => {
 		expect(screen.getByText("Explorer par catégorie")).toBeInTheDocument();
 		expect(screen.getByText("Huile d'Olive Bio")).toBeInTheDocument();
 		expect(screen.getByText("Safran de Taliouine")).toBeInTheDocument();
+		expect(
+			screen.getByText("Du producteur à votre table, en toute transparence"),
+		).toBeInTheDocument();
 	});
 
 	it("adds the first in-stock variant to the cart on quick add", async () => {

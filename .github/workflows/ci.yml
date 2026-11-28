@@ -26,6 +26,9 @@ jobs:
       - name: Unit & integration tests
         run: bun run test
 
+      - name: Production build
+        run: bun run build
+
   e2e:
     name: Playwright E2E
     runs-on: ubuntu-latest

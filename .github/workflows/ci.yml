@@ -51,6 +51,7 @@ jobs:
       BETTER_AUTH_SECRET: ci_secret_at_least_32_characters_long_for_auth
       BETTER_AUTH_URL: http://localhost:3000
       BETTER_AUTH_TRUSTED_ORIGINS: http://localhost:3000
+      STORE_ADMIN_USER_ID: e2e-admin-user
     steps:
       - uses: actions/checkout@v4
       - uses: oven-sh/setup-bun@v2

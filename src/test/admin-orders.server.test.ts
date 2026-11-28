@@ -1,10 +1,12 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { selectMock, transactionMock, allocateMock } = vi.hoisted(() => ({
-	selectMock: vi.fn(),
-	transactionMock: vi.fn(),
-	allocateMock: vi.fn(),
-}));
+const { selectMock, transactionMock, allocateMock, sendFulfillmentEmailMock } =
+	vi.hoisted(() => ({
+		selectMock: vi.fn(),
+		transactionMock: vi.fn(),
+		allocateMock: vi.fn(),
+		sendFulfillmentEmailMock: vi.fn(),
+	}));
 
 vi.mock("#/db", () => ({
 	db: {
@@ -15,6 +17,10 @@ vi.mock("#/db", () => ({
 
 vi.mock("#/lib/inventory.server", () => ({
 	allocateInventoryReservationInTransaction: allocateMock,
+}));
+
+vi.mock("#/lib/order-email", () => ({
+	sendOrderFulfillmentEmail: sendFulfillmentEmailMock,
 }));
 
 import {
@@ -168,6 +174,61 @@ describe("advanceAdminOrderStatus", () => {
 			}),
 		);
 		expect(result).toEqual(updatedOrder);
+		expect(sendFulfillmentEmailMock).not.toHaveBeenCalled();
+	});
+
+	it("sends fulfillment email on shipped transition and ignores email errors", async () => {
+		const updatedOrder = {
+			id: "order-2",
+			orderNumber: "MS-1002",
+			status: "shipped",
+			paymentStatus: "paid",
+			updatedAt: new Date("2026-11-28T12:00:00.000Z"),
+		};
+		const tx = {
+			select: vi.fn().mockReturnValueOnce({
+				from: vi.fn().mockReturnThis(),
+				where: vi.fn().mockReturnThis(),
+				for: vi.fn().mockResolvedValue([
+					{
+						id: "order-2",
+						orderNumber: "MS-1002",
+						customerEmail: "buyer@example.com",
+						status: "packed",
+						paymentStatus: "paid",
+					},
+				]),
+			}),
+			update: vi.fn().mockReturnValueOnce({
+				set: vi.fn().mockReturnThis(),
+				where: vi.fn().mockReturnThis(),
+				returning: vi.fn().mockResolvedValue([updatedOrder]),
+			}),
+			insert: vi.fn().mockReturnValueOnce({
+				values: vi.fn().mockResolvedValue(undefined),
+			}),
+		};
+		transactionMock.mockImplementationOnce((fn: (t: typeof tx) => unknown) =>
+			fn(tx),
+		);
+		sendFulfillmentEmailMock.mockRejectedValueOnce(new Error("SMTP down"));
+		const consoleSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+
+		const result = await advanceAdminOrderStatus({
+			orderId: "order-2",
+			toStatus: "shipped",
+			actorUserId: "admin-1",
+			note: "Tracking: YT-999",
+		});
+
+		expect(result).toEqual(updatedOrder);
+		expect(sendFulfillmentEmailMock).toHaveBeenCalledWith({
+			email: "buyer@example.com",
+			orderNumber: "MS-1002",
+			status: "shipped",
+			note: "Tracking: YT-999",
+		});
+		consoleSpy.mockRestore();
 	});
 });
 

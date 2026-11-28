@@ -25,6 +25,7 @@ import type {
 	PaymentStatus,
 	ReservationStatus,
 } from "#/lib/order-display";
+import { sendOrderFulfillmentEmail } from "#/lib/order-email";
 import type {
 	CustomerOrderAddress,
 	CustomerOrderItem,
@@ -256,11 +257,12 @@ export async function advanceAdminOrderStatus({
 	actorUserId: string;
 	note?: string;
 }) {
-	return db.transaction(async (tx) => {
+	const result = await db.transaction(async (tx) => {
 		const [order] = await tx
 			.select({
 				id: orders.id,
 				orderNumber: orders.orderNumber,
+				customerEmail: orders.customerEmail,
 				status: orders.status,
 				paymentStatus: orders.paymentStatus,
 			})
@@ -331,6 +333,28 @@ export async function advanceAdminOrderStatus({
 			metadata: {},
 		});
 
-		return updated;
+		return {
+			updated,
+			customerEmail: order.customerEmail,
+			trimmedNote: note?.trim() ? note.trim() : null,
+		};
 	});
+
+	if (
+		(toStatus === "shipped" || toStatus === "delivered") &&
+		result.customerEmail
+	) {
+		try {
+			await sendOrderFulfillmentEmail({
+				email: result.customerEmail,
+				orderNumber: result.updated.orderNumber,
+				status: toStatus,
+				note: result.trimmedNote,
+			});
+		} catch (emailError) {
+			console.error("Order fulfillment email error:", emailError);
+		}
+	}
+
+	return result.updated;
 }

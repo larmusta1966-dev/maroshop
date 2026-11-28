@@ -16,6 +16,7 @@ import {
 	type InventoryTransaction,
 	releaseInventoryReservationInTransaction,
 } from "#/lib/inventory.server";
+import { sendOrderConfirmationEmail } from "#/lib/order-email";
 import { getStripe } from "#/lib/stripe";
 
 const STRIPE_SESSION_IDEMPOTENCY_PREFIX = "checkout_session:";
@@ -249,8 +250,15 @@ export async function handlePaymentWebhookEvent(
 		})
 		.onConflictDoNothing({ target: paymentWebhookEvents.providerEventId });
 
+	let confirmedOrder: {
+		email: string;
+		orderNumber: string;
+		totalAmount: number;
+		currency: string;
+	} | null = null;
+
 	try {
-		return await db.transaction(async (tx) => {
+		const outcome = await db.transaction(async (tx) => {
 			const [existing] = await tx
 				.select()
 				.from(paymentWebhookEvents)
@@ -270,7 +278,14 @@ export async function handlePaymentWebhookEvent(
 				})
 				.where(eq(paymentWebhookEvents.providerEventId, event.id));
 
-			const outcome = await dispatchEvent(tx, event);
+			const outcome = await dispatchEvent(tx, event, (order) => {
+				confirmedOrder = {
+					email: order.customerEmail,
+					orderNumber: order.orderNumber,
+					totalAmount: order.totalAmount,
+					currency: order.currency,
+				};
+			});
 
 			await tx
 				.update(paymentWebhookEvents)
@@ -279,6 +294,16 @@ export async function handlePaymentWebhookEvent(
 
 			return outcome;
 		});
+
+		if (confirmedOrder) {
+			try {
+				await sendOrderConfirmationEmail(confirmedOrder);
+			} catch (emailError) {
+				console.error("Order confirmation email error:", emailError);
+			}
+		}
+
+		return outcome;
 	} catch (error) {
 		// The transaction rolled back; record the failure separately so Stripe's
 		// retry can be traced and the event can be retried.
@@ -301,11 +326,12 @@ export async function handlePaymentWebhookEvent(
 async function dispatchEvent(
 	tx: InventoryTransaction,
 	event: Stripe.Event,
+	onOrderConfirmed?: (order: typeof orders.$inferSelect) => void,
 ): Promise<WebhookOutcome> {
 	switch (event.type) {
 		case "checkout.session.completed":
 		case "checkout.session.async_payment_succeeded":
-			return fulfillCheckoutSession(tx, event);
+			return fulfillCheckoutSession(tx, event, onOrderConfirmed);
 		case "checkout.session.expired":
 		case "checkout.session.async_payment_failed":
 			return releaseCheckoutSession(tx, event);
@@ -443,6 +469,7 @@ async function refundRecoveredPayment(
 async function fulfillCheckoutSession(
 	tx: InventoryTransaction,
 	event: Stripe.Event,
+	onOrderConfirmed?: (order: typeof orders.$inferSelect) => void,
 ): Promise<WebhookOutcome> {
 	const session = event.data.object as Stripe.Checkout.Session;
 	if (session.payment_status !== "paid") return { skipped: true };
@@ -552,6 +579,8 @@ async function fulfillCheckoutSession(
 		note: "Paiement confirmé et réservation de stock engagée",
 		metadata: { stripeEventId: event.id, paymentAttemptId: attempt.id },
 	});
+
+	onOrderConfirmed?.(order);
 
 	return { fulfilled: true };
 }

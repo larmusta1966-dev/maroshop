@@ -99,4 +99,81 @@ test.describe("Storefront & Cart Drawer E2E", () => {
 			await expect(page).toHaveURL(/\/checkout/);
 		}
 	});
+
+	test("switches variants, updates quantity, and renders seeded product image on product detail page", async ({
+		page,
+	}) => {
+		await page.goto("/products/huile-olive-vierge-meknes", {
+			waitUntil: "networkidle",
+		});
+
+		await expect(
+			page.getByRole("heading", {
+				name: "Huile d'Olive Vierge Extra de Meknès",
+			}),
+		).toBeVisible();
+
+		const primaryImg = page.locator('img[src="/images/Mina_EVOO-500mL_01.png"]');
+		await expect(primaryImg.first()).toBeVisible();
+
+		// Switch from 500 ml to 1 L variant
+		await page.getByRole("button", { name: /Bidon 1 L/i }).click();
+		await expect(page.getByText("TTC / Bidon 1 L")).toBeVisible();
+
+		// Increase quantity to 2 and add to cart
+		await page.getByRole("button", { name: "Augmenter la quantité" }).click();
+		await page.getByRole("button", { name: /Ajouter au panier/i }).click();
+
+		await expect(page.getByTestId("header-cart-count")).toHaveText("2");
+
+		await page.getByRole("button", { name: "Ouvrir le panier" }).click();
+		const dialog = page.getByRole("dialog", { name: "Panier" });
+		await expect(dialog).toBeVisible();
+		await expect(dialog.getByText("Bidon 1 L")).toBeVisible();
+	});
+
+	test("filters shop by category pill and updates quantity inside cart drawer", async ({
+		page,
+	}) => {
+		await page.goto("/shop", { waitUntil: "networkidle" });
+
+		await page.getByRole("button", { name: "Épices & Safran" }).click();
+		await expect(page).toHaveURL(/category=epices-safran/);
+		await expect(page.getByText("Safran Pur de Taliouine")).toBeVisible();
+
+		await page.getByRole("button", { name: "Ajouter" }).first().click();
+		await expect(page.getByTestId("header-cart-count")).toHaveText("1");
+
+		await page.getByRole("button", { name: "Ouvrir le panier" }).click();
+		const dialog = page.getByRole("dialog", { name: "Panier" });
+		await expect(dialog).toBeVisible();
+		await dialog.getByRole("button", { name: /^Augmenter / }).click();
+		await expect(page.getByTestId("header-cart-count")).toHaveText("2");
+	});
+
+	test("redirects unauthenticated users from protected routes to sign-in", async ({
+		page,
+	}) => {
+		await page.goto("/account", { waitUntil: "networkidle" });
+		await expect(page).toHaveURL(/\/sign-in/);
+		await expect(
+			page.getByRole("heading", { name: "Connexion ou inscription" }),
+		).toBeVisible();
+
+		await page.goto("/checkout", { waitUntil: "networkidle" });
+		await expect(page).toHaveURL(/\/sign-in\?redirect=%2Fcheckout/);
+
+		await page.goto("/admin", { waitUntil: "networkidle" });
+		await expect(page).toHaveURL(/\/sign-in/);
+	});
+
+	test("renders the contact page", async ({ page }) => {
+		await page.goto("/contact", { waitUntil: "networkidle" });
+		await expect(
+			page.getByRole("heading", { name: "Contactez-nous" }),
+		).toBeVisible();
+		await expect(
+			page.getByRole("link", { name: "contact@marocshop.jp" }),
+		).toBeVisible();
+	});
 });

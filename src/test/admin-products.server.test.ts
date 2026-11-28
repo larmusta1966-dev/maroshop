@@ -19,10 +19,14 @@ vi.mock("#/db", () => ({
 }));
 
 import {
+	AdminProductImageNotFoundError,
 	AdminProductNotFoundError,
+	addAdminProductImage,
 	createAdminProduct,
 	createAdminVariant,
+	deleteAdminProductImage,
 	listAdminProducts,
+	setAdminProductPrimaryImage,
 	slugifyProductName,
 	updateAdminProduct,
 } from "#/lib/admin-products.server";
@@ -109,6 +113,23 @@ describe("listAdminProducts", () => {
 						sortOrder: 0,
 					},
 				]),
+			})
+			.mockReturnValueOnce({
+				from: vi.fn().mockReturnThis(),
+				where: vi.fn().mockReturnThis(),
+				orderBy: vi.fn().mockResolvedValue([
+					{
+						id: "img-1",
+						productId: "prod-1",
+						objectKey: "Mina_EVOO-500mL_01.png",
+						altText: "Huile",
+						mimeType: "image/png",
+						width: 5000,
+						height: 5000,
+						position: 0,
+						isPrimary: true,
+					},
+				]),
 			});
 
 		const result = await listAdminProducts();
@@ -116,6 +137,10 @@ describe("listAdminProducts", () => {
 		expect(result.products).toHaveLength(1);
 		expect(result.products[0]?.variants).toHaveLength(1);
 		expect(result.products[0]?.variants[0]?.sku).toBe("ARG-250");
+		expect(result.products[0]?.images).toHaveLength(1);
+		expect(result.products[0]?.images[0]?.objectKey).toBe(
+			"Mina_EVOO-500mL_01.png",
+		);
 	});
 });
 
@@ -241,5 +266,114 @@ describe("createAdminVariant", () => {
 				currency: "JPY",
 			}),
 		);
+	});
+});
+
+describe("admin product images", () => {
+	beforeEach(() => {
+		transactionMock.mockReset();
+	});
+
+	it("adds the first product image as primary", async () => {
+		const insertValuesMock = vi.fn().mockReturnThis();
+		const tx = {
+			select: vi
+				.fn()
+				.mockReturnValueOnce({
+					from: vi.fn().mockReturnThis(),
+					where: vi.fn().mockReturnThis(),
+					limit: vi.fn().mockResolvedValue([{ id: "prod-1" }]),
+				})
+				.mockReturnValueOnce({
+					from: vi.fn().mockReturnThis(),
+					where: vi.fn().mockReturnThis(),
+					orderBy: vi.fn().mockResolvedValue([]),
+				}),
+			insert: vi.fn().mockReturnValueOnce({
+				values: insertValuesMock,
+				returning: vi.fn().mockResolvedValue([
+					{
+						id: "img-1",
+						objectKey: "Mina_EVOO-500mL_01.png",
+						isPrimary: true,
+					},
+				]),
+			}),
+		};
+		transactionMock.mockImplementationOnce((fn: (t: typeof tx) => unknown) =>
+			fn(tx),
+		);
+
+		const created = await addAdminProductImage({
+			productId: "prod-1",
+			objectKey: "/Mina_EVOO-500mL_01.png",
+			altText: "Huile",
+		});
+
+		expect(created).toEqual({
+			id: "img-1",
+			objectKey: "Mina_EVOO-500mL_01.png",
+			isPrimary: true,
+		});
+		expect(insertValuesMock).toHaveBeenCalledWith(
+			expect.objectContaining({
+				objectKey: "Mina_EVOO-500mL_01.png",
+				isPrimary: true,
+				position: 0,
+			}),
+		);
+	});
+
+	it("throws AdminProductImageNotFoundError when setting primary on a missing image", async () => {
+		const tx = {
+			select: vi.fn().mockReturnValueOnce({
+				from: vi.fn().mockReturnThis(),
+				where: vi.fn().mockReturnThis(),
+				limit: vi.fn().mockResolvedValue([]),
+			}),
+		};
+		transactionMock.mockImplementationOnce((fn: (t: typeof tx) => unknown) =>
+			fn(tx),
+		);
+
+		await expect(
+			setAdminProductPrimaryImage({
+				productId: "prod-1",
+				imageId: "missing-img",
+			}),
+		).rejects.toBeInstanceOf(AdminProductImageNotFoundError);
+	});
+
+	it("promotes the next image when deleting the primary image", async () => {
+		const updateSetMock = vi.fn().mockReturnThis();
+		const tx = {
+			delete: vi.fn().mockReturnValueOnce({
+				where: vi.fn().mockReturnThis(),
+				returning: vi
+					.fn()
+					.mockResolvedValue([{ id: "img-1", isPrimary: true }]),
+			}),
+			select: vi.fn().mockReturnValueOnce({
+				from: vi.fn().mockReturnThis(),
+				where: vi.fn().mockReturnThis(),
+				orderBy: vi.fn().mockReturnThis(),
+				limit: vi.fn().mockResolvedValue([{ id: "img-2" }]),
+			}),
+			update: vi.fn().mockReturnValueOnce({
+				set: updateSetMock,
+				where: vi.fn().mockResolvedValue(undefined),
+			}),
+		};
+		transactionMock.mockImplementationOnce((fn: (t: typeof tx) => unknown) =>
+			fn(tx),
+		);
+
+		const deleted = await deleteAdminProductImage({
+			productId: "prod-1",
+			imageId: "img-1",
+		});
+
+		expect(deleted).toEqual({ id: "img-1" });
+		expect(updateSetMock).toHaveBeenCalledWith({ isPrimary: true });
 	});
 });

@@ -3,6 +3,7 @@ import { and, asc, desc, eq, ilike, inArray, or, type SQL } from "drizzle-orm";
 import { db } from "#/db";
 import {
 	category,
+	productImages,
 	products,
 	productTranslations,
 	productVariants,
@@ -23,6 +24,18 @@ export type AdminVariant = {
 	sortOrder: number;
 };
 
+export type AdminProductImage = {
+	id: string;
+	productId: string;
+	objectKey: string;
+	altText: string;
+	mimeType: string;
+	width: number;
+	height: number;
+	position: number;
+	isPrimary: boolean;
+};
+
 export type AdminProduct = {
 	id: string;
 	categoryId: number | null;
@@ -36,6 +49,7 @@ export type AdminProduct = {
 	description: string | null;
 	createdAt: string;
 	variants: AdminVariant[];
+	images: AdminProductImage[];
 };
 
 export type AdminProductCategoryOption = {
@@ -54,6 +68,13 @@ export class AdminVariantNotFoundError extends Error {
 	constructor(variantId: string) {
 		super(`Variant ${variantId} not found`);
 		this.name = "AdminVariantNotFoundError";
+	}
+}
+
+export class AdminProductImageNotFoundError extends Error {
+	constructor(imageId: string) {
+		super(`Product image ${imageId} not found`);
+		this.name = "AdminProductImageNotFoundError";
 	}
 }
 
@@ -131,27 +152,51 @@ export async function listAdminProducts({
 	}
 
 	const productIds = productRows.map((row) => row.id);
-	const variantRows = await db
-		.select({
-			id: productVariants.id,
-			productId: productVariants.productId,
-			sku: productVariants.sku,
-			packLabel: productVariants.packLabel,
-			packCount: productVariants.packCount,
-			priceAmount: productVariants.priceAmount,
-			currency: productVariants.currency,
-			isActive: productVariants.isActive,
-			sortOrder: productVariants.sortOrder,
-		})
-		.from(productVariants)
-		.where(inArray(productVariants.productId, productIds))
-		.orderBy(asc(productVariants.sortOrder), asc(productVariants.createdAt));
+	const [variantRows, imageRows] = await Promise.all([
+		db
+			.select({
+				id: productVariants.id,
+				productId: productVariants.productId,
+				sku: productVariants.sku,
+				packLabel: productVariants.packLabel,
+				packCount: productVariants.packCount,
+				priceAmount: productVariants.priceAmount,
+				currency: productVariants.currency,
+				isActive: productVariants.isActive,
+				sortOrder: productVariants.sortOrder,
+			})
+			.from(productVariants)
+			.where(inArray(productVariants.productId, productIds))
+			.orderBy(asc(productVariants.sortOrder), asc(productVariants.createdAt)),
+		db
+			.select({
+				id: productImages.id,
+				productId: productImages.productId,
+				objectKey: productImages.objectKey,
+				altText: productImages.altText,
+				mimeType: productImages.mimeType,
+				width: productImages.width,
+				height: productImages.height,
+				position: productImages.position,
+				isPrimary: productImages.isPrimary,
+			})
+			.from(productImages)
+			.where(inArray(productImages.productId, productIds))
+			.orderBy(desc(productImages.isPrimary), asc(productImages.position)),
+	]);
 
 	const variantsByProduct = new Map<string, AdminVariant[]>();
 	for (const variant of variantRows) {
 		const list = variantsByProduct.get(variant.productId) ?? [];
 		list.push(variant);
 		variantsByProduct.set(variant.productId, list);
+	}
+
+	const imagesByProduct = new Map<string, AdminProductImage[]>();
+	for (const image of imageRows) {
+		const list = imagesByProduct.get(image.productId) ?? [];
+		list.push(image);
+		imagesByProduct.set(image.productId, list);
 	}
 
 	return {
@@ -168,6 +213,7 @@ export async function listAdminProducts({
 			description: row.description,
 			createdAt: row.createdAt.toISOString(),
 			variants: variantsByProduct.get(row.id) ?? [],
+			images: imagesByProduct.get(row.id) ?? [],
 		})),
 		categories: categoryRows,
 	};
@@ -356,4 +402,148 @@ export async function updateAdminVariant(input: {
 	}
 
 	return updated;
+}
+
+export async function addAdminProductImage(input: {
+	productId: string;
+	objectKey: string;
+	altText: string;
+	mimeType?: string;
+	width?: number;
+	height?: number;
+	isPrimary?: boolean;
+}) {
+	return db.transaction(async (tx) => {
+		const [product] = await tx
+			.select({ id: products.id })
+			.from(products)
+			.where(eq(products.id, input.productId))
+			.limit(1);
+
+		if (!product) {
+			throw new AdminProductNotFoundError(input.productId);
+		}
+
+		const existing = await tx
+			.select({
+				id: productImages.id,
+				position: productImages.position,
+			})
+			.from(productImages)
+			.where(eq(productImages.productId, input.productId))
+			.orderBy(asc(productImages.position));
+
+		const shouldBePrimary = Boolean(input.isPrimary) || existing.length === 0;
+		if (shouldBePrimary && existing.length > 0) {
+			await tx
+				.update(productImages)
+				.set({ isPrimary: false })
+				.where(eq(productImages.productId, input.productId));
+		}
+
+		const nextPosition =
+			existing.length > 0
+				? (existing[existing.length - 1]?.position ?? 0) + 1
+				: 0;
+
+		const [created] = await tx
+			.insert(productImages)
+			.values({
+				productId: input.productId,
+				objectKey: input.objectKey.trim().replace(/^\/+/, ""),
+				altText: input.altText.trim(),
+				mimeType: input.mimeType?.trim() || "image/png",
+				width: input.width ?? 800,
+				height: input.height ?? 800,
+				position: nextPosition,
+				isPrimary: shouldBePrimary,
+			})
+			.returning({
+				id: productImages.id,
+				objectKey: productImages.objectKey,
+				isPrimary: productImages.isPrimary,
+			});
+
+		return created;
+	});
+}
+
+export async function setAdminProductPrimaryImage(input: {
+	productId: string;
+	imageId: string;
+}) {
+	return db.transaction(async (tx) => {
+		const [existing] = await tx
+			.select({ id: productImages.id })
+			.from(productImages)
+			.where(
+				and(
+					eq(productImages.id, input.imageId),
+					eq(productImages.productId, input.productId),
+				),
+			)
+			.limit(1);
+
+		if (!existing) {
+			throw new AdminProductImageNotFoundError(input.imageId);
+		}
+
+		await tx
+			.update(productImages)
+			.set({ isPrimary: false })
+			.where(eq(productImages.productId, input.productId));
+
+		const [updated] = await tx
+			.update(productImages)
+			.set({ isPrimary: true })
+			.where(eq(productImages.id, input.imageId))
+			.returning({
+				id: productImages.id,
+				isPrimary: productImages.isPrimary,
+			});
+
+		return updated;
+	});
+}
+
+export async function deleteAdminProductImage(input: {
+	productId: string;
+	imageId: string;
+}) {
+	return db.transaction(async (tx) => {
+		const [deleted] = await tx
+			.delete(productImages)
+			.where(
+				and(
+					eq(productImages.id, input.imageId),
+					eq(productImages.productId, input.productId),
+				),
+			)
+			.returning({
+				id: productImages.id,
+				isPrimary: productImages.isPrimary,
+			});
+
+		if (!deleted) {
+			throw new AdminProductImageNotFoundError(input.imageId);
+		}
+
+		if (deleted.isPrimary) {
+			const [nextImage] = await tx
+				.select({ id: productImages.id })
+				.from(productImages)
+				.where(eq(productImages.productId, input.productId))
+				.orderBy(asc(productImages.position))
+				.limit(1);
+
+			if (nextImage) {
+				await tx
+					.update(productImages)
+					.set({ isPrimary: true })
+					.where(eq(productImages.id, nextImage.id));
+			}
+		}
+
+		return { id: deleted.id };
+	});
 }

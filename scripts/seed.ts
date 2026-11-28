@@ -10,6 +10,7 @@ const {
 	category,
 	inventoryLocations,
 	inventoryLots,
+	productImages,
 	products,
 	productTranslations,
 	productVariants,
@@ -23,6 +24,14 @@ type SeedProduct = {
 	description: string;
 	countryOfOrigin: string;
 	originRegion: string;
+	images: Array<{
+		objectKey: string;
+		altText: string;
+		mimeType: string;
+		width: number;
+		height: number;
+		isPrimary: boolean;
+	}>;
 	variants: Array<{
 		sku: string;
 		packLabel: string;
@@ -50,6 +59,24 @@ const SEED_PRODUCTS: SeedProduct[] = [
 			"Produite sur les coteaux de Meknès, cette huile d'olive vierge extra est extraite à froid dans les heures suivant la récolte.",
 		countryOfOrigin: "MA",
 		originRegion: "Meknès",
+		images: [
+			{
+				objectKey: "Mina_EVOO-500mL_01.png",
+				altText: "Huile d'Olive Vierge Extra de Meknès 500 ml",
+				mimeType: "image/png",
+				width: 5000,
+				height: 5000,
+				isPrimary: true,
+			},
+			{
+				objectKey: "Mina_EVOO-1L_01.png",
+				altText: "Huile d'Olive Vierge Extra de Meknès 1 L",
+				mimeType: "image/png",
+				width: 5000,
+				height: 5000,
+				isPrimary: false,
+			},
+		],
 		variants: [
 			{
 				sku: "MS-HO-500",
@@ -78,6 +105,16 @@ const SEED_PRODUCTS: SeedProduct[] = [
 			"Safran rouge intense cultivé sur les plateaux de Taliouine, séché naturellement à l'ombre pour préserver son arôme.",
 		countryOfOrigin: "MA",
 		originRegion: "Taliouine",
+		images: [
+			{
+				objectKey: "Ginger_Saffron_Tagine_Vignette.png",
+				altText: "Safran Pur de Taliouine",
+				mimeType: "image/png",
+				width: 680,
+				height: 465,
+				isPrimary: true,
+			},
+		],
 		variants: [
 			{
 				sku: "MS-SF-002",
@@ -99,6 +136,16 @@ const SEED_PRODUCTS: SeedProduct[] = [
 			"Récolté par des apiculteurs transhumants dans le Haut Atlas, non chauffé et mis en pot artisanalement.",
 		countryOfOrigin: "MA",
 		originRegion: "Haut Atlas",
+		images: [
+			{
+				objectKey: "tagine-resized.png",
+				altText: "Miel d'Euphorbe de l'Atlas",
+				mimeType: "image/png",
+				width: 2805,
+				height: 2295,
+				isPrimary: true,
+			},
+		],
 		variants: [
 			{
 				sku: "MS-ME-250",
@@ -149,6 +196,7 @@ async function seed() {
 
 	let createdProducts = 0;
 	let createdVariants = 0;
+	let createdImages = 0;
 
 	for (const item of SEED_PRODUCTS) {
 		const [existingTranslation] = await db
@@ -236,10 +284,31 @@ async function seed() {
 				createdVariants += 1;
 			}
 		}
+
+		for (const [index, img] of item.images.entries()) {
+			const insertedImage = await db
+				.insert(productImages)
+				.values({
+					productId,
+					objectKey: img.objectKey,
+					altText: img.altText,
+					mimeType: img.mimeType,
+					width: img.width,
+					height: img.height,
+					position: index,
+					isPrimary: img.isPrimary,
+				})
+				.onConflictDoNothing({ target: productImages.objectKey })
+				.returning({ id: productImages.id });
+
+			if (insertedImage.length > 0) {
+				createdImages += 1;
+			}
+		}
 	}
 
 	console.log(
-		`Seed complete: ${createdProducts} new product(s), ${createdVariants} new variant lot(s).`,
+		`Seed complete: ${createdProducts} new product(s), ${createdVariants} new variant lot(s), ${createdImages} new image(s).`,
 	);
 }
 

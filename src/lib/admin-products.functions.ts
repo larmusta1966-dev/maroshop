@@ -3,9 +3,12 @@ import { getRequestHeaders } from "@tanstack/react-start/server";
 import { z } from "zod";
 
 import {
+	addAdminProductImage,
 	createAdminProduct,
 	createAdminVariant,
+	deleteAdminProductImage,
 	listAdminProducts,
+	setAdminProductPrimaryImage,
 	updateAdminProduct,
 	updateAdminVariant,
 } from "#/lib/admin-products.server";
@@ -42,7 +45,8 @@ function mapAdminProductError(error: unknown): Response | null {
 	if (!(error instanceof Error)) return null;
 	if (
 		error.name === "AdminProductNotFoundError" ||
-		error.name === "AdminVariantNotFoundError"
+		error.name === "AdminVariantNotFoundError" ||
+		error.name === "AdminProductImageNotFoundError"
 	) {
 		return new Response(error.message, {
 			status: 404,
@@ -52,9 +56,10 @@ function mapAdminProductError(error: unknown): Response | null {
 	const pgCode =
 		"code" in error && typeof error.code === "string" ? error.code : null;
 	if (pgCode === "23505") {
-		return new Response("Duplicate slug or SKU", {
+		return new Response("Duplicate slug, SKU, or image key", {
 			status: 409,
-			statusText: "Un produit avec ce slug ou ce SKU existe déjà.",
+			statusText:
+				"Un produit avec ce slug, ce SKU ou cette clé d'image existe déjà.",
 		});
 	}
 	return null;
@@ -129,6 +134,70 @@ export const updateAdminVariantFn = createServerFn({ method: "POST" })
 		await requireStoreOwnerFromHeaders(getRequestHeaders());
 		try {
 			return await updateAdminVariant(data);
+		} catch (error) {
+			const mapped = mapAdminProductError(error);
+			if (mapped) throw mapped;
+			throw error;
+		}
+	});
+
+export const addAdminProductImageFn = createServerFn({ method: "POST" })
+	.validator(
+		z.object({
+			productId: z.string().uuid(),
+			objectKey: z
+				.string()
+				.trim()
+				.min(1)
+				.max(255)
+				.refine((value) => !value.includes(".."), "Chemin invalide"),
+			altText: z.string().trim().min(1).max(200),
+			mimeType: z.string().trim().min(3).max(80).default("image/png"),
+			width: z.number().int().positive().max(10000).default(800),
+			height: z.number().int().positive().max(10000).default(800),
+			isPrimary: z.boolean().default(false),
+		}),
+	)
+	.handler(async ({ data }) => {
+		await requireStoreOwnerFromHeaders(getRequestHeaders());
+		try {
+			return await addAdminProductImage(data);
+		} catch (error) {
+			const mapped = mapAdminProductError(error);
+			if (mapped) throw mapped;
+			throw error;
+		}
+	});
+
+export const setAdminProductPrimaryImageFn = createServerFn({ method: "POST" })
+	.validator(
+		z.object({
+			productId: z.string().uuid(),
+			imageId: z.string().uuid(),
+		}),
+	)
+	.handler(async ({ data }) => {
+		await requireStoreOwnerFromHeaders(getRequestHeaders());
+		try {
+			return await setAdminProductPrimaryImage(data);
+		} catch (error) {
+			const mapped = mapAdminProductError(error);
+			if (mapped) throw mapped;
+			throw error;
+		}
+	});
+
+export const deleteAdminProductImageFn = createServerFn({ method: "POST" })
+	.validator(
+		z.object({
+			productId: z.string().uuid(),
+			imageId: z.string().uuid(),
+		}),
+	)
+	.handler(async ({ data }) => {
+		await requireStoreOwnerFromHeaders(getRequestHeaders());
+		try {
+			return await deleteAdminProductImage(data);
 		} catch (error) {
 			const mapped = mapAdminProductError(error);
 			if (mapped) throw mapped;

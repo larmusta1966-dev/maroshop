@@ -7,14 +7,18 @@ import { Label } from "#/components/ui/label";
 import { Switch } from "#/components/ui/switch";
 import { Textarea } from "#/components/ui/textarea";
 import {
+	addAdminProductImageFn,
 	createAdminProductFn,
 	createAdminVariantFn,
+	deleteAdminProductImageFn,
 	listAdminProductsFn,
+	setAdminProductPrimaryImageFn,
 	updateAdminProductFn,
 	updateAdminVariantFn,
 } from "#/lib/admin-products.functions";
 import type {
 	AdminProduct,
+	AdminProductImage,
 	AdminProductStatusFilter,
 	AdminVariant,
 	ProductStatus,
@@ -65,6 +69,11 @@ type VariantEditorState =
 	| { mode: "create"; productId: string; productName: string }
 	| { mode: "edit"; productName: string; variant: AdminVariant };
 
+type ImageEditorState = {
+	productId: string;
+	productName: string;
+};
+
 function formatCaughtError(caught: unknown) {
 	if (caught instanceof Response && caught.statusText) {
 		return caught.statusText;
@@ -88,6 +97,8 @@ function AdminProductsPage() {
 	const [variantEditor, setVariantEditor] = useState<VariantEditorState | null>(
 		null,
 	);
+	const [imageEditor, setImageEditor] = useState<ImageEditorState | null>(null);
+	const [imagePrimary, setImagePrimary] = useState(false);
 	const [variantActive, setVariantActive] = useState(true);
 	const [busy, setBusy] = useState(false);
 	const [notice, setNotice] = useState("");
@@ -197,6 +208,70 @@ function AdminProductsPage() {
 				setNotice("La variante a été mise à jour.");
 			}
 			setVariantEditor(null);
+			await router.invalidate();
+		} catch (caught) {
+			setError(formatCaughtError(caught));
+		} finally {
+			setBusy(false);
+		}
+	}
+
+	async function saveImage(event: FormEvent<HTMLFormElement>) {
+		event.preventDefault();
+		if (!imageEditor) return;
+
+		const data = new FormData(event.currentTarget);
+		setBusy(true);
+		setError("");
+		setNotice("");
+		try {
+			await addAdminProductImageFn({
+				data: {
+					productId: imageEditor.productId,
+					objectKey: String(data.get("objectKey") ?? "").trim(),
+					altText: String(data.get("altText") ?? "").trim(),
+					mimeType: String(data.get("mimeType") ?? "image/png").trim(),
+					width: Number(data.get("width") ?? 800),
+					height: Number(data.get("height") ?? 800),
+					isPrimary: imagePrimary,
+				},
+			});
+			setImageEditor(null);
+			setNotice("L'image a été ajoutée.");
+			await router.invalidate();
+		} catch (caught) {
+			setError(formatCaughtError(caught));
+		} finally {
+			setBusy(false);
+		}
+	}
+
+	async function setPrimaryImage(productId: string, image: AdminProductImage) {
+		setBusy(true);
+		setError("");
+		setNotice("");
+		try {
+			await setAdminProductPrimaryImageFn({
+				data: { productId, imageId: image.id },
+			});
+			setNotice("L'image principale a été mise à jour.");
+			await router.invalidate();
+		} catch (caught) {
+			setError(formatCaughtError(caught));
+		} finally {
+			setBusy(false);
+		}
+	}
+
+	async function removeImage(productId: string, image: AdminProductImage) {
+		setBusy(true);
+		setError("");
+		setNotice("");
+		try {
+			await deleteAdminProductImageFn({
+				data: { productId, imageId: image.id },
+			});
+			setNotice("L'image a été supprimée.");
 			await router.invalidate();
 		} catch (caught) {
 			setError(formatCaughtError(caught));
@@ -503,6 +578,90 @@ function AdminProductsPage() {
 				</section>
 			) : null}
 
+			{imageEditor ? (
+				<section className="rounded-xl border bg-card p-6 shadow-sm">
+					<h2 className="text-lg font-semibold">
+						Ajouter une image — {imageEditor.productName}
+					</h2>
+					<form className="mt-4 grid gap-4 sm:grid-cols-2" onSubmit={saveImage}>
+						<div className="space-y-1.5">
+							<Label htmlFor="img-key">Fichier (dans /images/)</Label>
+							<Input
+								id="img-key"
+								name="objectKey"
+								placeholder="Mina_EVOO-500mL_01.png"
+								required
+							/>
+						</div>
+						<div className="space-y-1.5">
+							<Label htmlFor="img-alt">Texte alternatif</Label>
+							<Input
+								id="img-alt"
+								name="altText"
+								placeholder="Huile d'olive de Meknès"
+								required
+							/>
+						</div>
+						<div className="space-y-1.5">
+							<Label htmlFor="img-mime">Type MIME</Label>
+							<Input
+								defaultValue="image/png"
+								id="img-mime"
+								name="mimeType"
+								required
+							/>
+						</div>
+						<div className="grid grid-cols-2 gap-3">
+							<div className="space-y-1.5">
+								<Label htmlFor="img-width">Largeur (px)</Label>
+								<Input
+									defaultValue={800}
+									id="img-width"
+									min={1}
+									name="width"
+									required
+									type="number"
+								/>
+							</div>
+							<div className="space-y-1.5">
+								<Label htmlFor="img-height">Hauteur (px)</Label>
+								<Input
+									defaultValue={800}
+									id="img-height"
+									min={1}
+									name="height"
+									required
+									type="number"
+								/>
+							</div>
+						</div>
+						<div className="flex items-center gap-2 sm:col-span-2">
+							<Switch
+								checked={imagePrimary}
+								id="img-primary"
+								onCheckedChange={setImagePrimary}
+							/>
+							<Label htmlFor="img-primary">
+								Définir comme image principale
+							</Label>
+						</div>
+						<div className="flex gap-2 sm:col-span-2">
+							<Button disabled={busy} type="submit">
+								{busy ? "Enregistrement…" : "Ajouter"}
+							</Button>
+							<Button
+								disabled={busy}
+								onClick={() => setImageEditor(null)}
+								type="button"
+								variant="outline"
+							>
+								Annuler
+							</Button>
+						</div>
+					</form>
+				</section>
+			) : null}
+
 			<div className="flex flex-wrap items-center justify-between gap-4">
 				<form className="flex w-full max-w-md gap-2" onSubmit={submitSearch}>
 					<Input
@@ -570,6 +729,20 @@ function AdminProductsPage() {
 
 								<div className="flex flex-wrap gap-2">
 									<Button
+										onClick={() => {
+											setImagePrimary(product.images.length === 0);
+											setImageEditor({
+												productId: product.id,
+												productName: product.name,
+											});
+										}}
+										size="sm"
+										type="button"
+										variant="outline"
+									>
+										Ajouter une image
+									</Button>
+									<Button
 										onClick={() => openCreateVariant(product)}
 										size="sm"
 										type="button"
@@ -587,6 +760,52 @@ function AdminProductsPage() {
 									</Button>
 								</div>
 							</div>
+
+							{product.images.length > 0 ? (
+								<div className="mt-4 flex flex-wrap gap-3 border-b pb-4">
+									{product.images.map((image) => (
+										<div
+											className="flex items-center gap-3 rounded-lg border bg-background p-2 text-xs"
+											key={image.id}
+										>
+											<img
+												alt={image.altText}
+												className="size-12 rounded object-cover"
+												src={`/images/${image.objectKey}`}
+											/>
+											<div className="space-y-1">
+												<p className="max-w-44 truncate font-medium">
+													{image.objectKey}
+												</p>
+												<div className="flex items-center gap-2">
+													{image.isPrimary ? (
+														<span className="rounded bg-emerald-500/15 px-1.5 py-0.5 font-medium text-emerald-700 dark:text-emerald-300">
+															Principale
+														</span>
+													) : (
+														<button
+															className="text-muted-foreground underline hover:text-foreground"
+															disabled={busy}
+															onClick={() => setPrimaryImage(product.id, image)}
+															type="button"
+														>
+															Principale
+														</button>
+													)}
+													<button
+														className="text-destructive underline hover:opacity-80"
+														disabled={busy}
+														onClick={() => removeImage(product.id, image)}
+														type="button"
+													>
+														Supprimer
+													</button>
+												</div>
+											</div>
+										</div>
+									))}
+								</div>
+							) : null}
 
 							{product.variants.length === 0 ? (
 								<p className="mt-4 text-sm text-muted-foreground">

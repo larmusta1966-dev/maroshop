@@ -7,6 +7,7 @@ const {
 	releaseMock,
 	refundsCreateMock,
 	sendFulfillmentEmailMock,
+	sendCancellationEmailMock,
 } = vi.hoisted(() => ({
 	selectMock: vi.fn(),
 	transactionMock: vi.fn(),
@@ -14,6 +15,7 @@ const {
 	releaseMock: vi.fn(),
 	refundsCreateMock: vi.fn(),
 	sendFulfillmentEmailMock: vi.fn(),
+	sendCancellationEmailMock: vi.fn(),
 }));
 
 vi.mock("#/db", () => ({
@@ -36,6 +38,7 @@ vi.mock("#/lib/stripe", () => ({
 
 vi.mock("#/lib/order-email", () => ({
 	sendOrderFulfillmentEmail: sendFulfillmentEmailMock,
+	sendOrderCancellationEmail: sendCancellationEmailMock,
 }));
 
 import {
@@ -320,6 +323,7 @@ describe("cancelAdminOrder", () => {
 						{
 							id: "o1",
 							orderNumber: "MS-1003",
+							customerEmail: "buyer@example.com",
 							status: "confirmed",
 							paymentStatus: "paid",
 						},
@@ -379,6 +383,12 @@ describe("cancelAdminOrder", () => {
 			},
 			{ idempotencyKey: "admin_cancel_refund:o1" },
 		);
+		expect(sendCancellationEmailMock).toHaveBeenCalledWith({
+			email: "buyer@example.com",
+			orderNumber: "MS-1003",
+			refunded: true,
+			note: "Client request",
+		});
 		expect(result).toEqual(updatedOrder);
 	});
 });

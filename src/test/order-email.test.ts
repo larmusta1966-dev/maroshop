@@ -13,6 +13,7 @@ vi.mock("resend", () => ({
 }));
 
 import {
+	sendOrderCancellationEmail,
 	sendOrderConfirmationEmail,
 	sendOrderFulfillmentEmail,
 } from "#/lib/order-email";
@@ -77,5 +78,23 @@ describe("order-email", () => {
 				status: "delivered",
 			}),
 		).rejects.toThrow("Failed to send order fulfillment email: Resend down");
+	});
+
+	it("sends cancellation email with refund notice and escaped note", async () => {
+		sendMock.mockResolvedValueOnce({ data: { id: "email-4" }, error: null });
+
+		await sendOrderCancellationEmail({
+			email: "client@example.com",
+			orderNumber: "MS-2026-004",
+			refunded: true,
+			note: "Rupture de stock <b>lot</b>",
+		});
+
+		const payload = sendMock.mock.calls[0][0];
+		expect(payload.subject).toBe(
+			"Annulation de votre commande MS-2026-004 — MarocShop",
+		);
+		expect(payload.html).toContain("remboursement intégral");
+		expect(payload.html).toContain("Rupture de stock &lt;b&gt;lot&lt;/b&gt;");
 	});
 });

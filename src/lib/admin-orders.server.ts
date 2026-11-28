@@ -29,7 +29,10 @@ import type {
 	PaymentStatus,
 	ReservationStatus,
 } from "#/lib/order-display";
-import { sendOrderFulfillmentEmail } from "#/lib/order-email";
+import {
+	sendOrderCancellationEmail,
+	sendOrderFulfillmentEmail,
+} from "#/lib/order-email";
 import type {
 	CustomerOrderAddress,
 	CustomerOrderItem,
@@ -380,11 +383,12 @@ export async function cancelAdminOrder({
 	actorUserId: string;
 	note?: string;
 }) {
-	return db.transaction(async (tx) => {
+	const result = await db.transaction(async (tx) => {
 		const [order] = await tx
 			.select({
 				id: orders.id,
 				orderNumber: orders.orderNumber,
+				customerEmail: orders.customerEmail,
 				status: orders.status,
 				paymentStatus: orders.paymentStatus,
 			})
@@ -456,6 +460,8 @@ export async function cancelAdminOrder({
 			}
 		}
 
+		const trimmedNote = note?.trim() ? note.trim() : null;
+
 		const [updated] = await tx
 			.update(orders)
 			.set({
@@ -478,10 +484,30 @@ export async function cancelAdminOrder({
 			eventType: "status_changed",
 			fromStatus: order.status,
 			toStatus: "cancelled",
-			note: note?.trim() ? note.trim() : null,
+			note: trimmedNote,
 			metadata: { refunded },
 		});
 
-		return updated;
+		return {
+			updated,
+			customerEmail: order.customerEmail,
+			refunded,
+			trimmedNote,
+		};
 	});
+
+	if (result.customerEmail) {
+		try {
+			await sendOrderCancellationEmail({
+				email: result.customerEmail,
+				orderNumber: result.updated.orderNumber,
+				refunded: result.refunded,
+				note: result.trimmedNote,
+			});
+		} catch (emailError) {
+			console.error("Order cancellation email error:", emailError);
+		}
+	}
+
+	return result.updated;
 }

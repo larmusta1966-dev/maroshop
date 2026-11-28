@@ -70,6 +70,9 @@ function AdminOrdersPage() {
 	const router = useRouter();
 	const [query, setQuery] = useState(search.query);
 	const [busyOrderId, setBusyOrderId] = useState<string | null>(null);
+	const [notesByOrderId, setNotesByOrderId] = useState<Record<string, string>>(
+		{},
+	);
 	const [notice, setNotice] = useState("");
 	const [error, setError] = useState("");
 
@@ -93,9 +96,11 @@ function AdminOrdersPage() {
 		setError("");
 		setNotice("");
 		try {
+			const note = notesByOrderId[orderId]?.trim() || undefined;
 			await advanceAdminOrderStatusFn({
-				data: { orderId, toStatus },
+				data: { orderId, toStatus, note },
 			});
+			setNotesByOrderId((prev) => ({ ...prev, [orderId]: "" }));
 			setNotice(
 				`La commande ${orderNumber} est passée à « ${formatOrderStatus(toStatus)} ».`,
 			);
@@ -127,7 +132,9 @@ function AdminOrdersPage() {
 		setError("");
 		setNotice("");
 		try {
-			const updated = await cancelAdminOrderFn({ data: { orderId } });
+			const note = notesByOrderId[orderId]?.trim() || undefined;
+			const updated = await cancelAdminOrderFn({ data: { orderId, note } });
+			setNotesByOrderId((prev) => ({ ...prev, [orderId]: "" }));
 			setNotice(
 				updated.paymentStatus === "refunded"
 					? `La commande ${orderNumber} a été annulée et remboursée.`
@@ -303,6 +310,26 @@ function AdminOrdersPage() {
 												{formatPrice(order.totalAmount, order.currency)}
 											</p>
 										</div>
+										{nextAction ||
+										order.status === "pending_payment" ||
+										order.status === "confirmed" ||
+										order.status === "picking" ||
+										order.status === "packed" ? (
+											<Input
+												aria-label={`Note ou suivi pour ${order.orderNumber}`}
+												className="w-56"
+												disabled={isBusy}
+												maxLength={300}
+												onChange={(event) =>
+													setNotesByOrderId((prev) => ({
+														...prev,
+														[order.id]: event.target.value,
+													}))
+												}
+												placeholder="Note ou n° de suivi (facultatif)"
+												value={notesByOrderId[order.id] ?? ""}
+											/>
+										) : null}
 										{nextAction ? (
 											<Button
 												disabled={isBusy}

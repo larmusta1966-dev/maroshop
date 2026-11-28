@@ -185,3 +185,76 @@ export async function sendOrderFulfillmentEmail({
 
 	return data;
 }
+
+export async function sendOrderCancellationEmail({
+	email,
+	orderNumber,
+	refunded,
+	note,
+}: {
+	email: string;
+	orderNumber: string;
+	refunded: boolean;
+	note?: string | null;
+}) {
+	const fromAddress =
+		process.env.RESEND_FROM_EMAIL?.trim() || DEFAULT_FROM_ADDRESS;
+	const accountUrl = getAccountUrl();
+	const safeOrderNumber = escapeHtml(orderNumber);
+	const trimmedNote = note?.trim() ? note.trim() : null;
+
+	const subject = `Annulation de votre commande ${orderNumber} — MarocShop`;
+	const heading = "Votre commande a été annulée";
+	const bodyText = refunded
+		? `Votre commande ${orderNumber} a été annulée et un remboursement intégral vient d'être émis sur votre moyen de paiement.`
+		: `Votre commande ${orderNumber} a été annulée. Aucun montant n'a été débité.`;
+
+	const noteHtml = trimmedNote
+		? `<p style="background: #f5f5f5; border-left: 3px solid #f97316; padding: 10px 14px; margin: 16px 0; font-size: 14px;"><strong>Motif / note :</strong><br />${escapeHtml(trimmedNote)}</p>`
+		: "";
+	const noteText = trimmedNote ? `\nMotif / note : ${trimmedNote}\n` : "";
+
+	const { data, error } = await getResend().emails.send({
+		from: formatFrom(fromAddress),
+		to: [email],
+		subject,
+		html: `
+      <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; color: #1a1a1a;">
+        <h2 style="color: #1a1a1a; border-bottom: 2px solid #f97316; padding-bottom: 10px;">
+          ${heading}
+        </h2>
+        <p>Bonjour,</p>
+        <p>${escapeHtml(bodyText).replace(safeOrderNumber, `<strong>${safeOrderNumber}</strong>`)}</p>
+        ${noteHtml}
+        <p style="margin: 24px 0;">
+          <a href="${escapeHtml(accountUrl)}" style="display: inline-block; background: #1a1a1a; color: #ffffff; text-decoration: none; padding: 10px 18px; border-radius: 6px; font-weight: bold;">
+            Voir mon compte
+          </a>
+        </p>
+        <hr style="margin: 28px 0; border: none; border-top: 1px solid #e5e5e5;" />
+        <p style="font-size: 12px; color: #888;">
+          MarocShop — Épicerie fine &amp; terroir marocain
+        </p>
+      </div>
+    `,
+		text: [
+			heading,
+			"",
+			bodyText,
+			noteText,
+			`Voir mon compte : ${accountUrl}`,
+			"",
+			"MarocShop",
+		]
+			.filter((line) => line !== "")
+			.join("\n"),
+	});
+
+	if (error) {
+		throw new Error(
+			`Failed to send order cancellation email: ${error.message}`,
+		);
+	}
+
+	return data;
+}

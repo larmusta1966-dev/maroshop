@@ -11,6 +11,7 @@ export type CartLine = {
 };
 
 const STORAGE_KEY = "maroshop:cart:v1";
+const CART_EVENT = "maroshop:cart-updated";
 export const MAX_CART_QUANTITY = 99;
 
 function isCartLine(value: unknown): value is CartLine {
@@ -48,6 +49,7 @@ export function writeCart(lines: CartLine[]) {
 	} catch {
 		// Storage can be full or blocked; the in-memory cart still works.
 	}
+	window.dispatchEvent(new Event(CART_EVENT));
 }
 
 export function cartCount(lines: CartLine[]) {
@@ -78,8 +80,18 @@ export function useCart() {
 	const [ready, setReady] = useState(false);
 
 	useEffect(() => {
-		setLines(readCart());
+		const sync = () => {
+			setLines(readCart());
+		};
+		sync();
 		setReady(true);
+
+		window.addEventListener(CART_EVENT, sync);
+		window.addEventListener("storage", sync);
+		return () => {
+			window.removeEventListener(CART_EVENT, sync);
+			window.removeEventListener("storage", sync);
+		};
 	}, []);
 
 	function commit(next: CartLine[]) {

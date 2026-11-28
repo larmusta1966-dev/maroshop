@@ -4,8 +4,10 @@ import {
 	createRootRouteWithContext,
 	HeadContent,
 	Scripts,
+	useRouterState,
 } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
+import { StorefrontHeader } from "#/components/StorefrontHeader";
 import TanStackQueryDevtools from "../integrations/tanstack-query/devtools";
 import appCss from "../styles.css?url";
 
@@ -38,12 +40,18 @@ export const Route = createRootRouteWithContext<MyRouterContext>()({
 });
 
 function RootDocument({ children }: { children: React.ReactNode }) {
+	const pathname = useRouterState({
+		select: (state) => state.location.pathname,
+	});
+	const isAdminRoute = pathname.startsWith("/admin");
+
 	return (
 		<html lang="fr">
 			<head>
 				<HeadContent />
 			</head>
 			<body>
+				{!isAdminRoute ? <StorefrontHeader /> : null}
 				{children}
 				<TanStackDevtools
 					config={{

@@ -150,6 +150,7 @@ export async function listAdminOrders({
 				id: orderItems.id,
 				orderId: orderItems.orderId,
 				lineNumber: orderItems.lineNumber,
+				productId: orderItems.productId,
 				productNameSnapshot: orderItems.productNameSnapshot,
 				variantLabelSnapshot: orderItems.variantLabelSnapshot,
 				skuSnapshot: orderItems.skuSnapshot,
@@ -191,6 +192,7 @@ export async function listAdminOrders({
 		list.push({
 			id: item.id,
 			lineNumber: item.lineNumber,
+			productId: item.productId,
 			productName: item.productNameSnapshot,
 			variantLabel: item.variantLabelSnapshot,
 			sku: item.skuSnapshot,

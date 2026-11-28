@@ -14,7 +14,6 @@ import { Route as AccountRouteImport } from './routes/account'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ContactRouteImport } from './routes/contact'
-import { Route as McpRouteImport } from './routes/mcp'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
@@ -53,11 +52,6 @@ const CheckoutRoute = CheckoutRouteImport.update({
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const McpRoute = McpRouteImport.update({
-  id: '/mcp',
-  path: '/mcp',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ShopRoute = ShopRouteImport.update({
@@ -137,7 +131,6 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRouteWithChildren
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
-  '/mcp': typeof McpRoute
   '/shop': typeof ShopRoute
   '/sign-in': typeof SignInRoute
   '/admin/categories': typeof AdminCategoriesRoute
@@ -158,7 +151,6 @@ export interface FileRoutesByTo {
   '/account': typeof AccountRoute
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
-  '/mcp': typeof McpRoute
   '/shop': typeof ShopRoute
   '/sign-in': typeof SignInRoute
   '/admin/categories': typeof AdminCategoriesRoute
@@ -180,7 +172,6 @@ export interface FileRoutesById {
   '/admin': typeof AdminRouteWithChildren
   '/checkout': typeof CheckoutRoute
   '/contact': typeof ContactRoute
-  '/mcp': typeof McpRoute
   '/shop': typeof ShopRoute
   '/sign-in': typeof SignInRoute
   '/admin/categories': typeof AdminCategoriesRoute
@@ -204,7 +195,6 @@ export interface FileRouteTypes {
     | '/admin'
     | '/checkout'
     | '/contact'
-    | '/mcp'
     | '/shop'
     | '/sign-in'
     | '/admin/categories'
@@ -225,7 +215,6 @@ export interface FileRouteTypes {
     | '/account'
     | '/checkout'
     | '/contact'
-    | '/mcp'
     | '/shop'
     | '/sign-in'
     | '/admin/categories'
@@ -246,7 +235,6 @@ export interface FileRouteTypes {
     | '/admin'
     | '/checkout'
     | '/contact'
-    | '/mcp'
     | '/shop'
     | '/sign-in'
     | '/admin/categories'
@@ -269,7 +257,6 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRouteWithChildren
   CheckoutRoute: typeof CheckoutRoute
   ContactRoute: typeof ContactRoute
-  McpRoute: typeof McpRoute
   ShopRoute: typeof ShopRoute
   SignInRoute: typeof SignInRoute
   ApiContactRoute: typeof ApiContactRoute
@@ -313,13 +300,6 @@ declare module '@tanstack/react-router' {
       path: '/contact'
       fullPath: '/contact'
       preLoaderRoute: typeof ContactRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/mcp': {
-      id: '/mcp'
-      path: '/mcp'
-      fullPath: '/mcp'
-      preLoaderRoute: typeof McpRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/shop': {
@@ -463,7 +443,6 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRouteWithChildren,
   CheckoutRoute: CheckoutRoute,
   ContactRoute: ContactRoute,
-  McpRoute: McpRoute,
   ShopRoute: ShopRoute,
   SignInRoute: SignInRoute,
   ApiContactRoute: ApiContactRoute,

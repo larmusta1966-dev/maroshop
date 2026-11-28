@@ -167,7 +167,27 @@ test.describe("Storefront & Cart Drawer E2E", () => {
 		await expect(page).toHaveURL(/\/sign-in/);
 	});
 
-	test("renders the contact page", async ({ page }) => {
+	test("renders the contact page and submits the contact form", async ({
+		page,
+	}) => {
+		await page.route("**/api/contact", async (route) => {
+			const payload = route.request().postDataJSON() as {
+				name?: string;
+				email?: string;
+				message?: string;
+			};
+			expect(payload.name).toBe("Amina Benali");
+			expect(payload.email).toBe("amina@example.com");
+			expect(payload.message).toBe(
+				"Bonjour, avez-vous du safran en coffret cadeau ?",
+			);
+			await route.fulfill({
+				status: 200,
+				contentType: "application/json",
+				body: JSON.stringify({ success: true, id: "e2e-msg-1" }),
+			});
+		});
+
 		await page.goto("/contact", { waitUntil: "networkidle" });
 		await expect(
 			page.getByRole("heading", { name: "Contactez-nous" }),
@@ -175,5 +195,17 @@ test.describe("Storefront & Cart Drawer E2E", () => {
 		await expect(
 			page.getByRole("link", { name: "contact@marocshop.jp" }),
 		).toBeVisible();
+
+		await page.getByLabel("Nom complet *").fill("Amina Benali");
+		await page.getByLabel("Email *").fill("amina@example.com");
+		await page
+			.getByLabel("Message *")
+			.fill("Bonjour, avez-vous du safran en coffret cadeau ?");
+		await page.getByRole("button", { name: "Envoyer le message" }).click();
+
+		await expect(page.getByRole("status")).toContainText(
+			"Merci ! Votre message a été envoyé avec succès.",
+		);
+		await expect(page.getByLabel("Nom complet *")).toHaveValue("");
 	});
 });

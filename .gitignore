@@ -13,3 +13,5 @@ __unconfig*
 todos.json
 mcp-todos.json
 /public/images/
+playwright-report/
+test-results/

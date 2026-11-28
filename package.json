@@ -16,6 +16,7 @@
     "check": "biome check",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:e2e": "playwright test",
     "email:test": "tsx scripts/test-email.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
@@ -63,6 +64,7 @@
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.8",
+    "@playwright/test": "^1.65.1",
     "@rolldown/plugin-babel": "^0.3.1",
     "@tailwindcss/typography": "^0.5.20",
     "@tanstack/devtools-event-client": "0.5.1",

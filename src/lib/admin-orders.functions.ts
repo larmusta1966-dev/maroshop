@@ -4,6 +4,7 @@ import { z } from "zod";
 
 import {
 	advanceAdminOrderStatus,
+	cancelAdminOrder,
 	listAdminOrders,
 } from "#/lib/admin-orders.server";
 import { requireStoreOwnerFromHeaders } from "#/lib/auth.server";
@@ -63,6 +64,28 @@ export const advanceAdminOrderStatusFn = createServerFn({ method: "POST" })
 			return await advanceAdminOrderStatus({
 				orderId: data.orderId,
 				toStatus: data.toStatus,
+				actorUserId: owner.id,
+				note: data.note,
+			});
+		} catch (error) {
+			const response = adminOrderErrorResponse(error);
+			if (response) throw response;
+			throw error;
+		}
+	});
+
+export const cancelAdminOrderFn = createServerFn({ method: "POST" })
+	.validator(
+		z.object({
+			orderId: z.string().uuid(),
+			note: z.string().trim().max(300).optional(),
+		}),
+	)
+	.handler(async ({ data }) => {
+		const owner = await requireStoreOwnerFromHeaders(getRequestHeaders());
+		try {
+			return await cancelAdminOrder({
+				orderId: data.orderId,
 				actorUserId: owner.id,
 				note: data.note,
 			});

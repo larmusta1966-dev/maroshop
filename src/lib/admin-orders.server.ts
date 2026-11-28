@@ -17,8 +17,12 @@ import {
 	orderEvents,
 	orderItems,
 	orders,
+	paymentAttempts,
 } from "#/db/schema";
-import { allocateInventoryReservationInTransaction } from "#/lib/inventory.server";
+import {
+	allocateInventoryReservationInTransaction,
+	releaseInventoryReservationInTransaction,
+} from "#/lib/inventory.server";
 import type {
 	FulfillmentTargetStatus,
 	OrderStatus,
@@ -30,6 +34,7 @@ import type {
 	CustomerOrderAddress,
 	CustomerOrderItem,
 } from "#/lib/orders.server";
+import { getStripe } from "#/lib/stripe";
 
 export type AdminOrderStatusFilter = "all" | OrderStatus;
 
@@ -357,4 +362,126 @@ export async function advanceAdminOrderStatus({
 	}
 
 	return result.updated;
+}
+
+const CANCELLABLE_STATUSES: ReadonlySet<OrderStatus> = new Set([
+	"pending_payment",
+	"confirmed",
+	"picking",
+	"packed",
+]);
+
+export async function cancelAdminOrder({
+	orderId,
+	actorUserId,
+	note,
+}: {
+	orderId: string;
+	actorUserId: string;
+	note?: string;
+}) {
+	return db.transaction(async (tx) => {
+		const [order] = await tx
+			.select({
+				id: orders.id,
+				orderNumber: orders.orderNumber,
+				status: orders.status,
+				paymentStatus: orders.paymentStatus,
+			})
+			.from(orders)
+			.where(eq(orders.id, orderId))
+			.for("update");
+
+		if (!order) {
+			throw new AdminOrderNotFoundError(orderId);
+		}
+
+		if (!CANCELLABLE_STATUSES.has(order.status)) {
+			throw new InvalidOrderTransitionError(order.status, "cancelled");
+		}
+
+		const [reservation] = await tx
+			.select({
+				id: inventoryReservations.id,
+				status: inventoryReservations.status,
+			})
+			.from(inventoryReservations)
+			.where(eq(inventoryReservations.orderId, order.id))
+			.orderBy(desc(inventoryReservations.createdAt))
+			.limit(1);
+
+		if (
+			reservation &&
+			reservation.status !== "released" &&
+			reservation.status !== "expired"
+		) {
+			await releaseInventoryReservationInTransaction(tx, reservation.id, {
+				reason: "released",
+				actorUserId,
+			});
+		}
+
+		const now = new Date();
+		let refunded = false;
+
+		if (order.paymentStatus === "paid") {
+			const [succeededAttempt] = await tx
+				.select({
+					id: paymentAttempts.id,
+					stripePaymentIntentId: paymentAttempts.stripePaymentIntentId,
+				})
+				.from(paymentAttempts)
+				.where(
+					and(
+						eq(paymentAttempts.orderId, order.id),
+						eq(paymentAttempts.status, "succeeded"),
+					),
+				)
+				.orderBy(desc(paymentAttempts.createdAt))
+				.limit(1);
+
+			if (succeededAttempt?.stripePaymentIntentId) {
+				await getStripe().refunds.create(
+					{
+						payment_intent: succeededAttempt.stripePaymentIntentId,
+						metadata: { orderId: order.id, reason: "admin_cancelled" },
+					},
+					{ idempotencyKey: `admin_cancel_refund:${order.id}` },
+				);
+				await tx
+					.update(paymentAttempts)
+					.set({ status: "refunded", updatedAt: now })
+					.where(eq(paymentAttempts.id, succeededAttempt.id));
+				refunded = true;
+			}
+		}
+
+		const [updated] = await tx
+			.update(orders)
+			.set({
+				status: "cancelled",
+				paymentStatus: refunded ? "refunded" : order.paymentStatus,
+				updatedAt: now,
+			})
+			.where(eq(orders.id, order.id))
+			.returning({
+				id: orders.id,
+				orderNumber: orders.orderNumber,
+				status: orders.status,
+				paymentStatus: orders.paymentStatus,
+				updatedAt: orders.updatedAt,
+			});
+
+		await tx.insert(orderEvents).values({
+			orderId: order.id,
+			actorUserId,
+			eventType: "status_changed",
+			fromStatus: order.status,
+			toStatus: "cancelled",
+			note: note?.trim() ? note.trim() : null,
+			metadata: { refunded },
+		});
+
+		return updated;
+	});
 }

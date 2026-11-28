@@ -5,6 +5,7 @@ import { Button } from "#/components/ui/button";
 import { Input } from "#/components/ui/input";
 import {
 	advanceAdminOrderStatusFn,
+	cancelAdminOrderFn,
 	listAdminOrdersFn,
 } from "#/lib/admin-orders.functions";
 import type { AdminOrderStatusFilter } from "#/lib/admin-orders.server";
@@ -106,6 +107,40 @@ function AdminOrdersPage() {
 					: caught instanceof Error && caught.message
 						? caught.message
 						: "Impossible de mettre à jour la commande.";
+			setError(message);
+		} finally {
+			setBusyOrderId(null);
+		}
+	}
+
+	async function handleCancel(
+		orderId: string,
+		orderNumber: string,
+		isPaid: boolean,
+	) {
+		const promptMessage = isPaid
+			? `Annuler la commande ${orderNumber}, libérer le stock et émettre un remboursement Stripe ?`
+			: `Annuler la commande ${orderNumber} et libérer le stock réservé ?`;
+		if (!window.confirm(promptMessage)) return;
+
+		setBusyOrderId(orderId);
+		setError("");
+		setNotice("");
+		try {
+			const updated = await cancelAdminOrderFn({ data: { orderId } });
+			setNotice(
+				updated.paymentStatus === "refunded"
+					? `La commande ${orderNumber} a été annulée et remboursée.`
+					: `La commande ${orderNumber} a été annulée.`,
+			);
+			await router.invalidate();
+		} catch (caught) {
+			const message =
+				caught instanceof Response && caught.statusText
+					? caught.statusText
+					: caught instanceof Error && caught.message
+						? caught.message
+						: "Impossible d'annuler la commande.";
 			setError(message);
 		} finally {
 			setBusyOrderId(null);
@@ -281,6 +316,27 @@ function AdminOrdersPage() {
 												type="button"
 											>
 												{isBusy ? "Mise à jour…" : nextAction.label}
+											</Button>
+										) : null}
+										{order.status === "pending_payment" ||
+										order.status === "confirmed" ||
+										order.status === "picking" ||
+										order.status === "packed" ? (
+											<Button
+												disabled={isBusy}
+												onClick={() =>
+													handleCancel(
+														order.id,
+														order.orderNumber,
+														order.paymentStatus === "paid",
+													)
+												}
+												type="button"
+												variant="destructive"
+											>
+												{order.paymentStatus === "paid"
+													? "Annuler & rembourser"
+													: "Annuler"}
 											</Button>
 										) : null}
 									</div>

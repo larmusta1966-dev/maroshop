@@ -12,6 +12,7 @@ import {
 	productVariants,
 } from "#/db/schema";
 import { reserveOrderInventoryInTransaction } from "#/lib/inventory.server";
+import { calculateShippingAmount } from "#/lib/shipping";
 
 const RESERVATION_TTL_MS = 15 * 60 * 1000;
 
@@ -170,6 +171,11 @@ export async function startCheckout(
 			if (!variant) throw new VariantUnavailableError([item.variantId]);
 			return sum + variant.priceAmount * item.quantity;
 		}, 0);
+		const shippingAmount = calculateShippingAmount(
+			subtotalAmount,
+			input.address.countryCode,
+		);
+		const totalAmount = subtotalAmount + shippingAmount;
 
 		const [order] = await tx
 			.insert(orders)
@@ -182,9 +188,9 @@ export async function startCheckout(
 				currency,
 				subtotalAmount,
 				discountAmount: 0,
-				shippingAmount: 0,
+				shippingAmount,
 				taxAmount: 0,
-				totalAmount: subtotalAmount,
+				totalAmount,
 				checkoutIdempotencyKey: scopedIdempotencyKey,
 				placedAt: null,
 			})

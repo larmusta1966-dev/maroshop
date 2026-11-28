@@ -1,12 +1,20 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { selectMock, transactionMock, allocateMock, sendFulfillmentEmailMock } =
-	vi.hoisted(() => ({
-		selectMock: vi.fn(),
-		transactionMock: vi.fn(),
-		allocateMock: vi.fn(),
-		sendFulfillmentEmailMock: vi.fn(),
-	}));
+const {
+	selectMock,
+	transactionMock,
+	allocateMock,
+	releaseMock,
+	refundsCreateMock,
+	sendFulfillmentEmailMock,
+} = vi.hoisted(() => ({
+	selectMock: vi.fn(),
+	transactionMock: vi.fn(),
+	allocateMock: vi.fn(),
+	releaseMock: vi.fn(),
+	refundsCreateMock: vi.fn(),
+	sendFulfillmentEmailMock: vi.fn(),
+}));
 
 vi.mock("#/db", () => ({
 	db: {
@@ -17,6 +25,13 @@ vi.mock("#/db", () => ({
 
 vi.mock("#/lib/inventory.server", () => ({
 	allocateInventoryReservationInTransaction: allocateMock,
+	releaseInventoryReservationInTransaction: releaseMock,
+}));
+
+vi.mock("#/lib/stripe", () => ({
+	getStripe: () => ({
+		refunds: { create: refundsCreateMock },
+	}),
 }));
 
 vi.mock("#/lib/order-email", () => ({
@@ -26,6 +41,7 @@ vi.mock("#/lib/order-email", () => ({
 import {
 	AdminOrderNotFoundError,
 	advanceAdminOrderStatus,
+	cancelAdminOrder,
 	InvalidOrderTransitionError,
 	listAdminOrders,
 } from "#/lib/admin-orders.server";
@@ -252,5 +268,117 @@ describe("getNextFulfillmentAction", () => {
 			"delivered",
 		);
 		expect(getNextFulfillmentAction("delivered", "paid")).toBeNull();
+	});
+});
+
+describe("cancelAdminOrder", () => {
+	beforeEach(() => {
+		selectMock.mockReset();
+		transactionMock.mockReset();
+		allocateMock.mockReset();
+		releaseMock.mockReset();
+		refundsCreateMock.mockReset();
+	});
+
+	it("rejects cancellation for shipped orders", async () => {
+		const tx = {
+			select: vi.fn().mockReturnValueOnce({
+				from: vi.fn().mockReturnThis(),
+				where: vi.fn().mockReturnThis(),
+				for: vi
+					.fn()
+					.mockResolvedValue([
+						{ id: "o1", status: "shipped", paymentStatus: "paid" },
+					]),
+			}),
+		};
+		transactionMock.mockImplementationOnce((fn: (t: typeof tx) => unknown) =>
+			fn(tx),
+		);
+
+		await expect(
+			cancelAdminOrder({ orderId: "o1", actorUserId: "admin-1" }),
+		).rejects.toBeInstanceOf(InvalidOrderTransitionError);
+	});
+
+	it("releases inventory and issues a Stripe refund for paid orders", async () => {
+		const updatedOrder = {
+			id: "o1",
+			orderNumber: "MS-1003",
+			status: "cancelled",
+			paymentStatus: "refunded",
+			updatedAt: new Date(),
+		};
+
+		const tx = {
+			select: vi
+				.fn()
+				.mockReturnValueOnce({
+					from: vi.fn().mockReturnThis(),
+					where: vi.fn().mockReturnThis(),
+					for: vi.fn().mockResolvedValue([
+						{
+							id: "o1",
+							orderNumber: "MS-1003",
+							status: "confirmed",
+							paymentStatus: "paid",
+						},
+					]),
+				})
+				.mockReturnValueOnce({
+					from: vi.fn().mockReturnThis(),
+					where: vi.fn().mockReturnThis(),
+					orderBy: vi.fn().mockReturnThis(),
+					limit: vi
+						.fn()
+						.mockResolvedValue([{ id: "res-1", status: "committed" }]),
+				})
+				.mockReturnValueOnce({
+					from: vi.fn().mockReturnThis(),
+					where: vi.fn().mockReturnThis(),
+					orderBy: vi.fn().mockReturnThis(),
+					limit: vi
+						.fn()
+						.mockResolvedValue([
+							{ id: "pa-1", stripePaymentIntentId: "pi_123" },
+						]),
+				}),
+			update: vi
+				.fn()
+				.mockReturnValueOnce({
+					set: vi.fn().mockReturnThis(),
+					where: vi.fn().mockResolvedValue([]),
+				})
+				.mockReturnValueOnce({
+					set: vi.fn().mockReturnThis(),
+					where: vi.fn().mockReturnThis(),
+					returning: vi.fn().mockResolvedValue([updatedOrder]),
+				}),
+			insert: vi.fn().mockReturnValueOnce({
+				values: vi.fn().mockResolvedValue([]),
+			}),
+		};
+		transactionMock.mockImplementationOnce((fn: (t: typeof tx) => unknown) =>
+			fn(tx),
+		);
+
+		const result = await cancelAdminOrder({
+			orderId: "o1",
+			actorUserId: "admin-1",
+			note: "Client request",
+		});
+
+		expect(releaseMock).toHaveBeenCalledWith(tx, "res-1", {
+			reason: "released",
+			actorUserId: "admin-1",
+		});
+		expect(refundsCreateMock).toHaveBeenCalledWith(
+			{
+				payment_intent: "pi_123",
+				metadata: { orderId: "o1", reason: "admin_cancelled" },
+			},
+			{ idempotencyKey: "admin_cancel_refund:o1" },
+		);
+		expect(result).toEqual(updatedOrder);
 	});
 });

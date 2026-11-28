@@ -4,6 +4,10 @@ import { useEffect, useState } from "react";
 
 import { Button } from "#/components/ui/button";
 import { formatPrice, MAX_CART_QUANTITY, useCart } from "#/lib/cart";
+import {
+	calculateShippingAmount,
+	getAmountToFreeShipping,
+} from "#/lib/shipping";
 
 export function StorefrontHeader() {
 	const cart = useCart();
@@ -208,11 +212,34 @@ export function StorefrontHeader() {
 								</ul>
 
 								<div className="border-t bg-muted/20 p-5 space-y-4">
-									<div className="flex items-center justify-between text-base font-bold">
-										<span>Sous-total</span>
-										<span className="tabular-nums">
-											{formatPrice(cart.total, currency)}
-										</span>
+									<div className="space-y-1.5">
+										<div className="flex items-center justify-between text-base font-bold">
+											<span>Sous-total</span>
+											<span className="tabular-nums">
+												{formatPrice(cart.total, currency)}
+											</span>
+										</div>
+										<div className="flex items-center justify-between text-xs text-muted-foreground">
+											<span>Livraison estimée</span>
+											<span className="tabular-nums">
+												{calculateShippingAmount(cart.total) === 0
+													? "Gratuite"
+													: formatPrice(
+															calculateShippingAmount(cart.total),
+															currency,
+														)}
+											</span>
+										</div>
+										{getAmountToFreeShipping(cart.total) > 0 ? (
+											<p className="text-[11px] text-muted-foreground">
+												Plus que{" "}
+												{formatPrice(
+													getAmountToFreeShipping(cart.total),
+													currency,
+												)}{" "}
+												pour la livraison gratuite.
+											</p>
+										) : null}
 									</div>
 
 									<div className="flex flex-col gap-2">

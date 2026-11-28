@@ -7,6 +7,10 @@ import { Label } from "#/components/ui/label";
 import { getAuthContext } from "#/lib/auth.functions";
 import { formatPrice, useCart } from "#/lib/cart";
 import { checkoutCartFn } from "#/lib/checkout.functions";
+import {
+	calculateShippingAmount,
+	getAmountToFreeShipping,
+} from "#/lib/shipping";
 
 export const Route = createFileRoute("/checkout")({
 	beforeLoad: async () => {
@@ -201,11 +205,37 @@ function CheckoutPage() {
 						</li>
 					))}
 				</ul>
-				<div className="flex items-center justify-between border-t p-4">
-					<span className="font-medium">Total</span>
-					<span className="text-lg font-semibold">
-						{formatPrice(cart.total, currency)}
-					</span>
+				<div className="space-y-2 border-t p-4 text-sm">
+					<div className="flex items-center justify-between text-muted-foreground">
+						<span>Sous-total</span>
+						<span className="tabular-nums">
+							{formatPrice(cart.total, currency)}
+						</span>
+					</div>
+					<div className="flex items-center justify-between text-muted-foreground">
+						<span>Livraison</span>
+						<span className="tabular-nums">
+							{calculateShippingAmount(cart.total) === 0
+								? "Gratuite"
+								: formatPrice(calculateShippingAmount(cart.total), currency)}
+						</span>
+					</div>
+					{getAmountToFreeShipping(cart.total) > 0 ? (
+						<p className="text-xs text-muted-foreground">
+							Plus que{" "}
+							{formatPrice(getAmountToFreeShipping(cart.total), currency)} pour
+							bénéficier de la livraison gratuite.
+						</p>
+					) : null}
+					<div className="flex items-center justify-between border-t pt-2 text-base">
+						<span className="font-semibold">Total</span>
+						<span className="text-lg font-semibold tabular-nums">
+							{formatPrice(
+								cart.total + calculateShippingAmount(cart.total),
+								currency,
+							)}
+						</span>
+					</div>
 				</div>
 			</section>
 

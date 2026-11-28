@@ -4,7 +4,6 @@ import {
 	Check,
 	Package,
 	Search,
-	ShoppingBag,
 	SlidersHorizontal,
 	X,
 } from "lucide-react";
@@ -153,31 +152,17 @@ function ShopPage() {
 	return (
 		<main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-10">
 			{/* Page Header */}
-			<div className="flex flex-wrap items-end justify-between gap-4 border-b pb-6">
-				<div>
-					<p className="text-sm font-semibold tracking-wide text-primary uppercase">
-						Terroir & Épicerie Fine Marocaine
-					</p>
-					<h1 className="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">
-						Boutique en ligne
-					</h1>
-					<p className="mt-2 text-muted-foreground text-sm sm:text-base">
-						Découvrez notre sélection de produits d'exception livrés directement
-						chez vous.
-					</p>
-				</div>
-				<Link
-					className="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-semibold text-primary-foreground shadow-sm hover:bg-primary/90 transition-colors"
-					to="/checkout"
-				>
-					<ShoppingBag className="h-4 w-4" />
-					<span>Panier</span>
-					{cart.ready && cart.count > 0 ? (
-						<span className="rounded-full bg-primary-foreground/20 px-2 py-0.5 text-xs font-bold">
-							{cart.count}
-						</span>
-					) : null}
-				</Link>
+			<div className="border-b pb-6">
+				<p className="text-sm font-semibold tracking-wide text-primary uppercase">
+					Terroir & Épicerie Fine Marocaine
+				</p>
+				<h1 className="mt-1 text-3xl font-extrabold tracking-tight sm:text-4xl">
+					Boutique en ligne
+				</h1>
+				<p className="mt-2 text-muted-foreground text-sm sm:text-base">
+					Découvrez notre sélection de produits d'exception livrés directement
+					chez vous.
+				</p>
 			</div>
 
 			{/* Filter & Controls Bar */}

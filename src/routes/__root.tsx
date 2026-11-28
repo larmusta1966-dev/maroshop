@@ -7,6 +7,7 @@ import {
 	useRouterState,
 } from "@tanstack/react-router";
 import { TanStackRouterDevtoolsPanel } from "@tanstack/react-router-devtools";
+import { StorefrontFooter } from "#/components/StorefrontFooter";
 import { StorefrontHeader } from "#/components/StorefrontHeader";
 import TanStackQueryDevtools from "../integrations/tanstack-query/devtools";
 import appCss from "../styles.css?url";
@@ -50,9 +51,10 @@ function RootDocument({ children }: { children: React.ReactNode }) {
 			<head>
 				<HeadContent />
 			</head>
-			<body>
+			<body className="min-h-screen flex flex-col">
 				{!isAdminRoute ? <StorefrontHeader /> : null}
-				{children}
+				<div className="flex-1">{children}</div>
+				{!isAdminRoute ? <StorefrontFooter /> : null}
 				<TanStackDevtools
 					config={{
 						position: "bottom-right",

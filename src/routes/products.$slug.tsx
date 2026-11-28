@@ -121,8 +121,8 @@ function ProductDetailView({ product }: { product: StorefrontProductDetail }) {
 
 	return (
 		<main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 sm:py-12">
-			{/* Breadcrumbs & Cart Status */}
-			<div className="flex flex-wrap items-center justify-between gap-4 border-b pb-4">
+			{/* Breadcrumbs */}
+			<div className="border-b pb-4">
 				<nav
 					aria-label="Fil d'Ariane"
 					className="flex items-center gap-2 text-sm text-muted-foreground"
@@ -147,19 +147,6 @@ function ProductDetailView({ product }: { product: StorefrontProductDetail }) {
 						{product.name}
 					</span>
 				</nav>
-
-				<Link
-					className="inline-flex h-9 items-center gap-2 rounded-md bg-secondary px-3 text-sm font-medium text-secondary-foreground hover:bg-secondary/80"
-					to="/checkout"
-				>
-					<ShoppingBag className="h-4 w-4" />
-					<span>Panier</span>
-					{cart.ready && cart.count > 0 ? (
-						<span className="rounded-full bg-primary px-2 py-0.5 text-xs text-primary-foreground font-semibold">
-							{cart.count}
-						</span>
-					) : null}
-				</Link>
 			</div>
 
 			{/* Main Product Layout */}

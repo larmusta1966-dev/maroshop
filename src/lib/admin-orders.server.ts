@@ -19,6 +19,7 @@ import {
 	orders,
 	paymentAttempts,
 } from "#/db/schema";
+import { invalidateCatalogCache } from "#/lib/cache.server";
 import {
 	allocateInventoryReservationInTransaction,
 	releaseInventoryReservationInTransaction,
@@ -508,6 +509,8 @@ export async function cancelAdminOrder({
 			console.error("Order cancellation email error:", emailError);
 		}
 	}
+
+	await invalidateCatalogCache();
 
 	return result.updated;
 }

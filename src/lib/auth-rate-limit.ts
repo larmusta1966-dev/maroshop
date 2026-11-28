@@ -1,5 +1,6 @@
 import type { BetterAuthRateLimitStorage } from "better-auth";
-import { createClient } from "redis";
+
+import { getConnectedRedis } from "#/lib/redis.server";
 
 const consumeScript = `
 local now = tonumber(ARGV[1])
@@ -25,7 +26,6 @@ return { 1, 0 }
 `;
 
 const redisPrefix = "maroshop:better-auth:rate-limit:";
-const redisClient = createClient({ url: process.env.REDIS_URL });
 
 export type RateLimitRule = {
 	window: number;
@@ -36,12 +36,6 @@ export type RateLimitResult = {
 	allowed: boolean;
 	retryAfter: number | null;
 };
-
-redisClient.on("error", (error) => {
-	console.error("Redis rate-limit storage error:", error);
-});
-
-let connection: Promise<void> | undefined;
 
 function validateRule(rule: RateLimitRule) {
 	if (
@@ -56,31 +50,21 @@ function validateRule(rule: RateLimitRule) {
 	}
 }
 
-async function getConnectedRedis() {
-	if (!process.env.REDIS_URL) {
-		throw new Error(
-			"REDIS_URL must be configured for Better Auth rate limiting.",
-		);
-	}
-
-	if (!redisClient.isOpen) {
-		connection ??= redisClient.connect().then(() => undefined);
-		try {
-			await connection;
-		} finally {
-			connection = undefined;
-		}
-	}
-
-	return redisClient;
-}
-
 export async function consumeRateLimit(
 	key: string,
 	rule: RateLimitRule,
 ): Promise<RateLimitResult> {
 	validateRule(rule);
-	const client = await getConnectedRedis();
+	const client = await getConnectedRedis({
+		required: true,
+		missingUrlMessage:
+			"REDIS_URL must be configured for Better Auth rate limiting.",
+	});
+	if (!client) {
+		throw new Error(
+			"REDIS_URL must be configured for Better Auth rate limiting.",
+		);
+	}
 	const result = await client.eval(consumeScript, {
 		keys: [key],
 		arguments: [String(Date.now()), String(rule.window), String(rule.max)],

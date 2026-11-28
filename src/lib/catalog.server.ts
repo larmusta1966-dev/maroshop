@@ -20,6 +20,12 @@ import {
 	productTranslations,
 	productVariants,
 } from "#/db/schema";
+import {
+	CATALOG_CACHE_TTL_SECONDS,
+	getCachedCatalogValue,
+	getCatalogProductDetailCacheKey,
+	getCatalogProductsCacheKey,
+} from "#/lib/cache.server";
 
 const STORE_TIME_ZONE = "Asia/Tokyo";
 
@@ -113,6 +119,14 @@ export type StorefrontProductDetail = {
 };
 
 export async function listStorefrontProducts(): Promise<StorefrontProduct[]> {
+	return getCachedCatalogValue(
+		getCatalogProductsCacheKey,
+		CATALOG_CACHE_TTL_SECONDS,
+		loadStorefrontProductsFromDb,
+	);
+}
+
+async function loadStorefrontProductsFromDb(): Promise<StorefrontProduct[]> {
 	const translationRows = await db
 		.select({
 			productId: productTranslations.productId,
@@ -262,6 +276,16 @@ export async function listStorefrontProducts(): Promise<StorefrontProduct[]> {
 }
 
 export async function getProductDetailBySlug(
+	slug: string,
+): Promise<StorefrontProductDetail | null> {
+	return getCachedCatalogValue(
+		(version) => getCatalogProductDetailCacheKey(version, slug),
+		CATALOG_CACHE_TTL_SECONDS,
+		() => loadProductDetailBySlugFromDb(slug),
+	);
+}
+
+async function loadProductDetailBySlugFromDb(
 	slug: string,
 ): Promise<StorefrontProductDetail | null> {
 	const translationRows = await db

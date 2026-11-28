@@ -1,0 +1,148 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e4]:
+        - link "MarocShop" [ref=e5] [cursor=pointer]:
+          - /url: /
+        - navigation "Navigation principale" [ref=e6]:
+          - link "Boutique" [ref=e7] [cursor=pointer]:
+            - /url: /shop
+          - link "Mon compte" [ref=e8] [cursor=pointer]:
+            - /url: /account
+          - link "Contact" [ref=e9] [cursor=pointer]:
+            - /url: /contact
+      - button "Ouvrir le panier" [ref=e11]:
+        - generic [ref=e15]: Panier
+  - main [ref=e17]:
+    - generic [ref=e20]:
+      - paragraph [ref=e21]: Épicerie fine & terroir marocain
+      - heading "Les saveurs authentiques du Maroc, livrées chez vous" [level=1] [ref=e25]
+      - paragraph [ref=e26]: Huiles d'olive et d'argan artisanales, épices rares, miels de montagne et gourmandises du terroir — sélectionnés en petits lots avec une traçabilité rigoureuse.
+      - generic [ref=e27]:
+        - link "Découvrir la boutique" [ref=e28] [cursor=pointer]:
+          - /url: /shop
+        - link "Nous contacter" [ref=e29] [cursor=pointer]:
+          - /url: /contact
+    - generic [ref=e31]:
+      - generic [ref=e37]:
+        - heading "Terroir authentique" [level=2] [ref=e38]
+        - paragraph [ref=e39]: Huiles pressées à froid, safran de Taliouine, miels et épices sélectionnés auprès de producteurs marocains.
+      - generic [ref=e45]:
+        - heading "Fraîcheur & traçabilité par lot" [level=2] [ref=e46]
+        - paragraph [ref=e47]: Chaque lot est suivi par date de durabilité minimale (FEFO) pour garantir une fraîcheur optimale.
+      - generic [ref=e55]:
+        - heading "Commande & paiement sécurisés" [level=2] [ref=e56]
+        - paragraph [ref=e57]: Réservation instantanée du stock, paiement sécurisé par carte et suivi de livraison depuis votre espace.
+    - generic [ref=e58]:
+      - generic [ref=e59]:
+        - generic [ref=e60]:
+          - paragraph [ref=e61]: Rayons
+          - heading "Explorer par catégorie" [level=2] [ref=e62]
+        - link "Tout voir" [ref=e63] [cursor=pointer]:
+          - /url: /shop
+      - generic [ref=e66]:
+        - link [ref=e67] [cursor=pointer]:
+          - /url: /shop?category=epices-safran
+          - generic [ref=e68]:
+            - paragraph [ref=e69]: Épices & Safran
+            - paragraph [ref=e70]: 1 produit
+        - link [ref=e73] [cursor=pointer]:
+          - /url: /shop?category=huiles-condiments
+          - generic [ref=e74]:
+            - paragraph [ref=e75]: Huiles & Condiments
+            - paragraph [ref=e76]: 1 produit
+        - link [ref=e79] [cursor=pointer]:
+          - /url: /shop?category=miels-douceurs
+          - generic [ref=e80]:
+            - paragraph [ref=e81]: Miels & Douceurs
+            - paragraph [ref=e82]: 1 produit
+    - generic [ref=e85]:
+      - generic [ref=e86]:
+        - generic [ref=e87]:
+          - paragraph [ref=e88]: Sélection du moment
+          - heading "Nos produits phares" [level=2] [ref=e89]
+        - link "Voir le catalogue" [ref=e90] [cursor=pointer]:
+          - /url: /shop
+      - generic [ref=e93]:
+        - article [ref=e94]:
+          - link "Huile d'Olive Vierge Extra de Meknès 500 ml Huiles & Condiments En stock" [ref=e95] [cursor=pointer]:
+            - /url: /products/huile-olive-vierge-meknes
+            - img "Huile d'Olive Vierge Extra de Meknès 500 ml" [ref=e96]
+            - generic [ref=e97]: Huiles & Condiments
+            - generic [ref=e98]: En stock
+          - generic [ref=e99]:
+            - generic [ref=e100]:
+              - link [ref=e101] [cursor=pointer]:
+                - /url: /products/huile-olive-vierge-meknes
+                - heading "Huile d'Olive Vierge Extra de Meknès" [level=3] [ref=e102]
+              - paragraph [ref=e103]: Première pression à froid, récolte précoce aux notes herbacées.
+            - generic [ref=e104]:
+              - generic [ref=e105]:
+                - generic [ref=e106]: À partir de
+                - text: 2 200 JPY
+              - button "Ajouter" [ref=e107]
+        - article [ref=e108]:
+          - link "Safran Pur de Taliouine Épices & Safran En stock" [ref=e109] [cursor=pointer]:
+            - /url: /products/safran-taliouine-aop
+            - img "Safran Pur de Taliouine" [ref=e110]
+            - generic [ref=e111]: Épices & Safran
+            - generic [ref=e112]: En stock
+          - generic [ref=e113]:
+            - generic [ref=e114]:
+              - link [ref=e115] [cursor=pointer]:
+                - /url: /products/safran-taliouine-aop
+                - heading "Safran Pur de Taliouine" [level=3] [ref=e116]
+              - paragraph [ref=e117]: Pistils entiers récoltés à la main en haute altitude.
+            - generic [ref=e118]:
+              - generic [ref=e119]:
+                - generic [ref=e120]: À partir de
+                - text: 2 800 JPY
+              - button "Ajouter" [ref=e121]
+        - article [ref=e122]:
+          - link "Miel d'Euphorbe de l'Atlas Miels & Douceurs En stock" [ref=e123] [cursor=pointer]:
+            - /url: /products/miel-euphorbe-atlas
+            - img "Miel d'Euphorbe de l'Atlas" [ref=e124]
+            - generic [ref=e125]: Miels & Douceurs
+            - generic [ref=e126]: En stock
+          - generic [ref=e127]:
+            - generic [ref=e128]:
+              - link [ref=e129] [cursor=pointer]:
+                - /url: /products/miel-euphorbe-atlas
+                - heading "Miel d'Euphorbe de l'Atlas" [level=3] [ref=e130]
+              - paragraph [ref=e131]: Miel brut de montagne à la texture ambrée et finale poivrée.
+            - generic [ref=e132]:
+              - generic [ref=e133]:
+                - generic [ref=e134]: À partir de
+                - text: 2 600 JPY
+              - button "Ajouter" [ref=e135]
+    - generic [ref=e137]:
+      - generic [ref=e138]:
+        - paragraph [ref=e139]: Notre savoir-faire
+        - heading "Du producteur à votre table, en toute transparence" [level=2] [ref=e140]
+        - paragraph [ref=e141]: Nous travaillons en direct avec des coopératives et domaines familiaux au Maroc — de Meknès à Taliouine — pour sourcer des récoltes en petites séries. Chaque arrivage est enregistré par lot avec sa date de durabilité minimale afin de préserver arômes et qualité nutritionnelle.
+        - generic [ref=e142]:
+          - link "Explorer tout le catalogue" [ref=e143] [cursor=pointer]:
+            - /url: /shop
+          - link "Suivre mes commandes" [ref=e144] [cursor=pointer]:
+            - /url: /account
+      - generic [ref=e145]:
+        - generic [ref=e146]:
+          - paragraph [ref=e147]: FEFO
+          - paragraph [ref=e148]: Rotation stricte des lots
+          - paragraph [ref=e149]: Les lots les plus proches de leur récolte ou DDM optimale sont priorisés à chaque préparation de commande.
+        - generic [ref=e150]:
+          - paragraph [ref=e151]: 100%
+          - paragraph [ref=e152]: Origine contrôlée
+          - paragraph [ref=e153]: Sélection rigoureuse d'huiles vierges, d'épices pures et de spécialités artisanales sans intermédiaires superflus.
+  - contentinfo [ref=e154]:
+    - generic [ref=e155]:
+      - generic [ref=e156]:
+        - paragraph [ref=e157]: MarocShop
+        - paragraph [ref=e158]: Épicerie fine & spécialités du terroir marocain.
+      - navigation "Liens de pied de page" [ref=e159]:
+        - link "Boutique" [ref=e160] [cursor=pointer]:
+          - /url: /shop
+        - link "Mon compte" [ref=e161] [cursor=pointer]:
+          - /url: /account
+        - link "Contact" [ref=e162] [cursor=pointer]:
+          - /url: /contact

@@ -7,6 +7,7 @@ import {
 	orders,
 	paymentAttempts,
 } from "#/db/schema";
+import { invalidateCatalogCache } from "#/lib/cache.server";
 import {
 	expireInventoryReservationInTransaction,
 	InventoryOrderNotReservableError,
@@ -122,6 +123,10 @@ export async function expireUnpaidReservations(
 				failed,
 			},
 		);
+	}
+
+	if (expired > 0) {
+		await invalidateCatalogCache();
 	}
 
 	return { scanned: candidates.length, expired, skipped, failed };

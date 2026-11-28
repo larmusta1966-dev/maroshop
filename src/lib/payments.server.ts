@@ -10,6 +10,7 @@ import {
 	paymentAttempts,
 	paymentWebhookEvents,
 } from "#/db/schema";
+import { invalidateCatalogCache } from "#/lib/cache.server";
 import { OrderNotFoundError } from "#/lib/checkout.server";
 import {
 	commitInventoryReservationInTransaction,
@@ -301,6 +302,10 @@ export async function handlePaymentWebhookEvent(
 			} catch (emailError) {
 				console.error("Order confirmation email error:", emailError);
 			}
+		}
+
+		if ("released" in outcome && outcome.released) {
+			await invalidateCatalogCache();
 		}
 
 		return outcome;

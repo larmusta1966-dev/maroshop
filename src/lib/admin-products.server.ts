@@ -8,6 +8,7 @@ import {
 	productTranslations,
 	productVariants,
 } from "#/db/schema";
+import { invalidateCatalogCache } from "#/lib/cache.server";
 
 export type ProductStatus = "draft" | "active" | "archived";
 export type AdminProductStatusFilter = "all" | ProductStatus;
@@ -234,7 +235,7 @@ export async function createAdminProduct(input: {
 		? slugifyProductName(input.slug)
 		: slugifyProductName(name);
 
-	return db.transaction(async (tx) => {
+	const result = await db.transaction(async (tx) => {
 		const [created] = await tx
 			.insert(products)
 			.values({
@@ -256,6 +257,9 @@ export async function createAdminProduct(input: {
 
 		return { id: created.id, slug, status: created.status };
 	});
+
+	await invalidateCatalogCache();
+	return result;
 }
 
 export async function updateAdminProduct(input: {
@@ -274,7 +278,7 @@ export async function updateAdminProduct(input: {
 		? slugifyProductName(input.slug)
 		: slugifyProductName(name);
 
-	return db.transaction(async (tx) => {
+	const result = await db.transaction(async (tx) => {
 		const now = new Date();
 		const [updated] = await tx
 			.update(products)
@@ -327,6 +331,9 @@ export async function updateAdminProduct(input: {
 
 		return { id: updated.id, slug, status: updated.status };
 	});
+
+	await invalidateCatalogCache();
+	return result;
 }
 
 export async function createAdminVariant(input: {
@@ -366,6 +373,7 @@ export async function createAdminVariant(input: {
 			sku: productVariants.sku,
 		});
 
+	await invalidateCatalogCache();
 	return created;
 }
 
@@ -401,6 +409,7 @@ export async function updateAdminVariant(input: {
 		throw new AdminVariantNotFoundError(input.id);
 	}
 
+	await invalidateCatalogCache();
 	return updated;
 }
 
@@ -413,7 +422,7 @@ export async function addAdminProductImage(input: {
 	height?: number;
 	isPrimary?: boolean;
 }) {
-	return db.transaction(async (tx) => {
+	const created = await db.transaction(async (tx) => {
 		const [product] = await tx
 			.select({ id: products.id })
 			.from(products)
@@ -466,13 +475,16 @@ export async function addAdminProductImage(input: {
 
 		return created;
 	});
+
+	await invalidateCatalogCache();
+	return created;
 }
 
 export async function setAdminProductPrimaryImage(input: {
 	productId: string;
 	imageId: string;
 }) {
-	return db.transaction(async (tx) => {
+	const updated = await db.transaction(async (tx) => {
 		const [existing] = await tx
 			.select({ id: productImages.id })
 			.from(productImages)
@@ -504,13 +516,16 @@ export async function setAdminProductPrimaryImage(input: {
 
 		return updated;
 	});
+
+	await invalidateCatalogCache();
+	return updated;
 }
 
 export async function deleteAdminProductImage(input: {
 	productId: string;
 	imageId: string;
 }) {
-	return db.transaction(async (tx) => {
+	const result = await db.transaction(async (tx) => {
 		const [deleted] = await tx
 			.delete(productImages)
 			.where(
@@ -546,4 +561,7 @@ export async function deleteAdminProductImage(input: {
 
 		return { id: deleted.id };
 	});
+
+	await invalidateCatalogCache();
+	return result;
 }

@@ -2,6 +2,7 @@ import { asc, eq } from "drizzle-orm";
 
 import { db } from "#/db";
 import { category } from "#/db/schema";
+import { invalidateCatalogCache } from "#/lib/cache.server";
 
 export type CategoryStatusFilter = "all" | "active" | "inactive";
 export type CategoryRecord = typeof category.$inferSelect;
@@ -119,6 +120,7 @@ export async function createAdminCategory({
 		.insert(category)
 		.values({ name, slug, parentId: parentId ?? null })
 		.returning();
+	await invalidateCatalogCache();
 	return created;
 }
 
@@ -155,6 +157,7 @@ export async function updateAdminCategory({
 		.set(values)
 		.where(eq(category.id, id))
 		.returning();
+	await invalidateCatalogCache();
 	return updated;
 }
 
@@ -172,5 +175,6 @@ export async function deleteAdminCategory(id: number) {
 		.limit(1);
 	if (child) throw new CategoryHasChildrenError();
 	await db.delete(category).where(eq(category.id, id));
+	await invalidateCatalogCache();
 	return { deleted: true };
 }

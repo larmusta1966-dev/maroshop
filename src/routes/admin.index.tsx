@@ -113,6 +113,9 @@ function AdminDashboard() {
 					<NavLink search={{ query: "", status: "all" }} to="/admin/categories">
 						Catégories
 					</NavLink>
+					<NavLink search={{}} to="/admin/cache">
+						Cache
+					</NavLink>
 					<NavLink
 						primary
 						search={{ page: 1, query: "", status: "all" }}

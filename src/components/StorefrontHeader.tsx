@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
+import { MarocShopLogo } from "#/components/MarocShopLogo";
 import { Button } from "#/components/ui/button";
 import { formatPrice, MAX_CART_QUANTITY, useCart } from "#/lib/cart";
 import {
@@ -32,10 +33,11 @@ export function StorefrontHeader() {
 				<div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
 					<div className="flex items-center gap-6">
 						<Link
-							className="text-lg font-extrabold tracking-tight text-foreground hover:text-primary transition-colors"
+							aria-label="MarocShop"
+							className="inline-flex items-center transition-opacity hover:opacity-85"
 							to="/"
 						>
-							MarocShop
+							<MarocShopLogo className="h-8 w-auto" />
 						</Link>
 						<nav
 							aria-label="Navigation principale"

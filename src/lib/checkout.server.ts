@@ -11,6 +11,7 @@ import {
 	productTranslations,
 	productVariants,
 } from "#/db/schema";
+import { invalidateCatalogCache } from "#/lib/cache.server";
 import { reserveOrderInventoryInTransaction } from "#/lib/inventory.server";
 import { calculateShippingAmount } from "#/lib/shipping";
 
@@ -95,7 +96,7 @@ export async function startCheckout(
 		idempotencyKey,
 	);
 
-	return db.transaction(async (tx) => {
+	const result = await db.transaction(async (tx) => {
 		const [existing] = await tx
 			.select()
 			.from(orders)
@@ -253,4 +254,10 @@ export async function startCheckout(
 			replayed: false,
 		};
 	});
+
+	if (!result.replayed) {
+		await invalidateCatalogCache();
+	}
+
+	return result;
 }

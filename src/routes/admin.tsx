@@ -5,6 +5,7 @@ import {
 	redirect,
 } from "@tanstack/react-router";
 
+import { MarocShopLogo } from "#/components/MarocShopLogo";
 import { getAuthContext } from "#/lib/auth.functions";
 
 export const Route = createFileRoute("/admin")({
@@ -27,9 +28,13 @@ function AdminLayout() {
 			<header className="border-b bg-background">
 				<div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
 					<div>
-						<Link className="text-lg font-semibold" to="/admin">
-							MarocShop{" "}
-							<span className="font-normal text-muted-foreground">
+						<Link
+							aria-label="MarocShop Administration"
+							className="inline-flex items-center gap-2.5 text-lg font-semibold"
+							to="/admin"
+						>
+							<MarocShopLogo className="h-7 w-auto" />
+							<span className="text-sm font-normal text-muted-foreground">
 								Administration
 							</span>
 						</Link>
@@ -84,6 +89,13 @@ function AdminLayout() {
 							to="/admin/inventory"
 						>
 							Stock
+						</Link>
+						<Link
+							activeProps={{ className: "font-semibold text-primary" }}
+							className="text-muted-foreground hover:text-foreground"
+							to="/admin/cache"
+						>
+							Cache
 						</Link>
 						<Link
 							className="text-muted-foreground hover:text-foreground"

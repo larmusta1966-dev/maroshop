@@ -8,6 +8,7 @@ import {
 	productTranslations,
 	productVariants,
 } from "#/db/schema";
+import { invalidateCatalogCache } from "#/lib/cache.server";
 
 export type InventoryQuarantineFilter = "all" | "active" | "quarantined";
 
@@ -210,7 +211,7 @@ export async function receiveInventoryLot(input: {
 		);
 	}
 
-	return db.transaction(async (tx) => {
+	const lot = await db.transaction(async (tx) => {
 		const [variant] = await tx
 			.select({ id: productVariants.id })
 			.from(productVariants)
@@ -262,6 +263,9 @@ export async function receiveInventoryLot(input: {
 
 		return lot;
 	});
+
+	await invalidateCatalogCache();
+	return lot;
 }
 
 export async function adjustInventoryLot(input: {
@@ -276,7 +280,7 @@ export async function adjustInventoryLot(input: {
 		);
 	}
 
-	return db.transaction(async (tx) => {
+	const updated = await db.transaction(async (tx) => {
 		const [lot] = await tx
 			.select({
 				id: inventoryLots.id,
@@ -325,6 +329,9 @@ export async function adjustInventoryLot(input: {
 
 		return updated;
 	});
+
+	await invalidateCatalogCache();
+	return updated;
 }
 
 export async function setInventoryLotQuarantine(input: {
@@ -347,5 +354,6 @@ export async function setInventoryLotQuarantine(input: {
 		throw new AdminInventoryLotNotFoundError(input.lotId);
 	}
 
+	await invalidateCatalogCache();
 	return updated;
 }

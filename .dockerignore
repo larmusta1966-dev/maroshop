@@ -1,0 +1,16 @@
+node_modules
+.output
+.nitro
+.tanstack
+.git
+.github
+.env
+.env.*
+*.local
+dist
+dist-ssr
+playwright-report
+test-results
+e2e
+docs
+public/images

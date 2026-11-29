@@ -633,11 +633,11 @@ function ProductDetailView({ product }: { product: StorefrontProductDetail }) {
 									{reviews.summary.averageRating.toFixed(1)}
 								</span>
 								<div className="flex items-center gap-1">
-									{[...Array(5)].map((_, i) => (
+									{[1, 2, 3, 4, 5].map((star) => (
 										<Star
-											key={i}
+											key={star}
 											className={`h-5 w-5 ${
-												i < Math.round(reviews.summary?.averageRating ?? 0)
+												star <= Math.round(reviews.summary?.averageRating ?? 0)
 													? "fill-yellow-400 text-yellow-400"
 													: "text-muted-foreground/30"
 											}`}
@@ -685,11 +685,11 @@ function ProductDetailView({ product }: { product: StorefrontProductDetail }) {
 						</div>
 						<div className="mt-4 space-y-2">
 							<div className="flex items-center gap-1">
-								{[...Array(5)].map((_, i) => (
+								{[1, 2, 3, 4, 5].map((star) => (
 									<Star
-										key={i}
+										key={star}
 										className={`h-5 w-5 ${
-											i < (reviews.userReview?.rating ?? 0)
+											star <= (reviews.userReview?.rating ?? 0)
 												? "fill-yellow-400 text-yellow-400"
 												: "text-muted-foreground/30"
 										}`}
@@ -888,11 +888,11 @@ function ProductDetailView({ product }: { product: StorefrontProductDetail }) {
 									</div>
 									<div className="mt-4 space-y-2">
 										<div className="flex items-center gap-1">
-											{[...Array(5)].map((_, i) => (
+											{[1, 2, 3, 4, 5].map((star) => (
 												<Star
-													key={i}
+													key={star}
 													className={`h-5 w-5 ${
-														i < review.rating
+														star <= review.rating
 															? "fill-yellow-400 text-yellow-400"
 															: "text-muted-foreground/30"
 													}`}

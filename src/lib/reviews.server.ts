@@ -15,6 +15,7 @@ export type ServerReview = {
 	id: string;
 	userId: string;
 	productId: string;
+	productName?: string;
 	variantId: string | null;
 	orderId: string | null;
 	rating: number;
@@ -422,6 +423,7 @@ export async function getPendingReviews(
 		id: r.id,
 		userId: r.userId,
 		productId: r.productId,
+		productName: r.productName,
 		variantId: r.variantId,
 		orderId: r.orderId,
 		rating: r.rating,

@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
+import { Heart, Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { MarocShopLogo } from "#/components/MarocShopLogo";
@@ -51,6 +51,12 @@ export function StorefrontHeader() {
 							</Link>
 							<Link
 								className="hover:text-foreground transition-colors"
+								to="/wishlist"
+							>
+								Favoris
+							</Link>
+							<Link
+								className="hover:text-foreground transition-colors"
 								to="/account"
 							>
 								Mon compte
@@ -70,6 +76,13 @@ export function StorefrontHeader() {
 							to="/shop"
 						>
 							Boutique
+						</Link>
+						<Link
+							aria-label="Mes favoris"
+							className="inline-flex h-9 w-9 items-center justify-center rounded-lg border bg-card text-muted-foreground shadow-xs hover:bg-accent hover:text-foreground transition-colors sm:hidden"
+							to="/wishlist"
+						>
+							<Heart className="h-4 w-4" />
 						</Link>
 						<button
 							aria-label="Ouvrir le panier"

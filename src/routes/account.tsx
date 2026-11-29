@@ -5,6 +5,7 @@ import {
 	ChevronDown,
 	ChevronUp,
 	Clock,
+	Heart,
 	MapPin,
 	Package,
 	Truck,
@@ -265,6 +266,13 @@ function AccountPage() {
 						</p>
 					</div>
 					<div className="flex items-center gap-3 text-sm">
+						<Link
+							className="inline-flex items-center gap-1.5 rounded-md border border-border px-3.5 py-1.5 font-medium text-muted-foreground hover:text-foreground hover:bg-muted/50 transition-colors"
+							to="/wishlist"
+						>
+							<Heart className="h-4 w-4" />
+							<span>Mes favoris</span>
+						</Link>
 						{isStoreOwner ? (
 							<Link
 								className="rounded-md bg-secondary px-3.5 py-1.5 font-semibold text-secondary-foreground hover:bg-secondary/80 transition-colors"

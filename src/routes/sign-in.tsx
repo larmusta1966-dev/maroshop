@@ -3,6 +3,7 @@ import { type FormEvent, useState } from "react";
 import { z } from "zod";
 
 import { authClient } from "#/lib/auth-client";
+import { mergeGuestCartFn } from "#/lib/cart.functions";
 
 const searchSchema = z.object({ redirect: z.string().optional() });
 
@@ -72,6 +73,19 @@ function SignInPage() {
 					"Code invalide ou expiré. Demandez un nouveau code et réessayez.",
 				);
 				return;
+			}
+
+			// Merge guest cart after successful sign-in
+			try {
+				const guestToken =
+					typeof window !== "undefined"
+						? window.localStorage.getItem("maroshop:guest-token")
+						: null;
+				if (guestToken) {
+					await mergeGuestCartFn({ data: { guestToken } });
+				}
+			} catch (mergeError) {
+				console.error("Guest cart merge failed:", mergeError);
 			}
 
 			window.location.assign(returnTo);

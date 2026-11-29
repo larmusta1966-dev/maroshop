@@ -1,4 +1,11 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { getAuthContext } from "#/lib/auth.functions";
+import {
+	clearCartFn,
+	getCartFn,
+	mergeGuestCartFn,
+	upsertCartFn,
+} from "#/lib/cart.functions";
 
 export type CartLine = {
 	variantId: string;
@@ -13,6 +20,7 @@ export type CartLine = {
 const STORAGE_KEY = "maroshop:cart:v1";
 const CART_EVENT = "maroshop:cart-updated";
 export const MAX_CART_QUANTITY = 99;
+const SYNC_DEBOUNCE_MS = 500;
 
 function isCartLine(value: unknown): value is CartLine {
 	if (!value || typeof value !== "object") return false;
@@ -75,28 +83,123 @@ export function formatPrice(amount: number, currency: string) {
 	}
 }
 
+function getGuestToken(): string {
+	if (typeof window === "undefined") return "";
+	let token = window.localStorage.getItem("maroshop:guest-token");
+	if (!token) {
+		token = crypto.randomUUID();
+		window.localStorage.setItem("maroshop:guest-token", token);
+	}
+	return token;
+}
+
 export function useCart() {
 	const [lines, setLines] = useState<CartLine[]>([]);
 	const [ready, setReady] = useState(false);
+	const [isAuthenticated, setIsAuthenticated] = useState(false);
+	const [syncing, setSyncing] = useState(false);
+	const syncTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+	const pendingSyncRef = useRef<CartLine[] | null>(null);
+	const initialLoadDoneRef = useRef(false);
 
 	useEffect(() => {
+		let mounted = true;
+
+		async function loadInitialCart() {
+			try {
+				const authContext = await getAuthContext();
+				if (!mounted) return;
+
+				setIsAuthenticated(!!authContext);
+
+				if (authContext) {
+					const serverCart = await getCartFn();
+					const serverLines = serverCart.lines.map((line) => ({
+						variantId: line.variantId,
+						productName: line.productName,
+						variantLabel: line.packLabel,
+						sku: line.sku,
+						unitPriceAmount: line.priceAmount,
+						currency: line.currency,
+						quantity: line.quantity,
+					}));
+					setLines(serverLines);
+				} else {
+					setLines(readCart());
+				}
+			} catch {
+				if (!mounted) return;
+				setLines(readCart());
+			} finally {
+				if (mounted) {
+					setReady(true);
+					initialLoadDoneRef.current = true;
+				}
+			}
+		}
+
+		loadInitialCart();
+
 		const sync = () => {
-			setLines(readCart());
+			if (!isAuthenticated) {
+				setLines(readCart());
+			}
 		};
-		sync();
-		setReady(true);
 
 		window.addEventListener(CART_EVENT, sync);
 		window.addEventListener("storage", sync);
 		return () => {
+			mounted = false;
 			window.removeEventListener(CART_EVENT, sync);
 			window.removeEventListener("storage", sync);
+			if (syncTimeoutRef.current) {
+				clearTimeout(syncTimeoutRef.current);
+			}
 		};
-	}, []);
+	}, [isAuthenticated]);
+
+	const scheduleServerSync = useCallback(
+		(nextLines: CartLine[]) => {
+			if (!isAuthenticated) return;
+
+			pendingSyncRef.current = nextLines;
+
+			if (syncTimeoutRef.current) {
+				clearTimeout(syncTimeoutRef.current);
+			}
+
+			syncTimeoutRef.current = setTimeout(async () => {
+				const linesToSync = pendingSyncRef.current;
+				if (!linesToSync || !isAuthenticated) return;
+
+				pendingSyncRef.current = null;
+				setSyncing(true);
+
+				try {
+					await upsertCartFn({
+						data: {
+							lines: linesToSync.map((line) => ({
+								variantId: line.variantId,
+								quantity: line.quantity,
+							})),
+						},
+					});
+				} catch (error) {
+					console.error("Cart sync failed:", error);
+				} finally {
+					setSyncing(false);
+				}
+			}, SYNC_DEBOUNCE_MS);
+		},
+		[isAuthenticated],
+	);
 
 	function commit(next: CartLine[]) {
 		writeCart(next);
 		setLines(next);
+		if (isAuthenticated && initialLoadDoneRef.current) {
+			scheduleServerSync(next);
+		}
 	}
 
 	function add(line: CartLine) {
@@ -135,17 +238,52 @@ export function useCart() {
 		commit(lines.filter((item) => item.variantId !== variantId));
 	}
 
-	function clear() {
+	async function clear() {
 		commit([]);
+		if (isAuthenticated) {
+			try {
+				await clearCartFn();
+			} catch (error) {
+				console.error("Server cart clear failed:", error);
+			}
+		}
+	}
+
+	async function mergeGuestCart() {
+		if (!isAuthenticated) return;
+
+		const guestToken = getGuestToken();
+		if (!guestToken) return;
+
+		try {
+			const serverCart = await mergeGuestCartFn({ data: { guestToken } });
+			const serverLines = serverCart.lines.map((line) => ({
+				variantId: line.variantId,
+				productName: line.productName,
+				variantLabel: line.packLabel,
+				sku: line.sku,
+				unitPriceAmount: line.priceAmount,
+				currency: line.currency,
+				quantity: line.quantity,
+			}));
+			setLines(serverLines);
+			writeCart(serverLines);
+			window.localStorage.removeItem("maroshop:guest-token");
+		} catch (error) {
+			console.error("Guest cart merge failed:", error);
+		}
 	}
 
 	return {
 		lines,
 		ready,
+		isAuthenticated,
+		syncing,
 		add,
 		setQuantity,
 		remove,
 		clear,
+		mergeGuestCart,
 		count: cartCount(lines),
 		total: cartTotal(lines),
 	};

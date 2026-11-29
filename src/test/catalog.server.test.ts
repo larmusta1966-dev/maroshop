@@ -10,6 +10,10 @@ vi.mock("#/db", () => ({
 	},
 }));
 
+vi.mock("#/lib/reviews.server", () => ({
+	getReviewSummariesForProducts: vi.fn().mockResolvedValue(new Map()),
+}));
+
 import {
 	getProductDetailBySlug,
 	listStorefrontProducts,

@@ -80,6 +80,7 @@ const SAMPLE_PRODUCTS: StorefrontProduct[] = [
 				availableStock: 12,
 			},
 		],
+		reviewSummary: null,
 	},
 	{
 		id: "p2",
@@ -99,6 +100,7 @@ const SAMPLE_PRODUCTS: StorefrontProduct[] = [
 				availableStock: 3,
 			},
 		],
+		reviewSummary: null,
 	},
 	{
 		id: "p3",
@@ -118,6 +120,7 @@ const SAMPLE_PRODUCTS: StorefrontProduct[] = [
 				availableStock: 0,
 			},
 		],
+		reviewSummary: null,
 	},
 ];
 

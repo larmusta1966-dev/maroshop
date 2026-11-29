@@ -4,6 +4,7 @@ import {
 	ArrowLeft,
 	Check,
 	CheckCircle2,
+	Heart,
 	MapPin,
 	Minus,
 	Package,
@@ -11,6 +12,7 @@ import {
 	ShieldCheck,
 	ShoppingBag,
 	Sparkles,
+	Star,
 	Truck,
 } from "lucide-react";
 import { useState } from "react";
@@ -22,6 +24,8 @@ import type {
 	RelatedProductSummary,
 	StorefrontProductDetail,
 } from "#/lib/catalog.server";
+import { useReviews } from "#/lib/reviews";
+import { useWishlist } from "#/lib/wishlist";
 
 export const Route = createFileRoute("/products/$slug")({
 	loader: ({ params }) =>
@@ -57,6 +61,8 @@ function ProductNotFound() {
 
 function ProductDetailView({ product }: { product: StorefrontProductDetail }) {
 	const cart = useCart();
+	const wishlist = useWishlist();
+	const reviews = useReviews(product.id);
 
 	// Choose initial variant: first in-stock variant, or first variant available
 	const firstInStock =
@@ -68,6 +74,15 @@ function ProductDetailView({ product }: { product: StorefrontProductDetail }) {
 	const [activeImageIndex, setActiveImageIndex] = useState<number>(0);
 	const [justAdded, setJustAdded] = useState<boolean>(false);
 	const [addedRelatedId, setAddedRelatedId] = useState<string | null>(null);
+	const [wishlistJustAdded, setWishlistJustAdded] = useState<string | null>(
+		null,
+	);
+	const [showReviewForm, setShowReviewForm] = useState(false);
+	const [reviewRating, setReviewRating] = useState(5);
+	const [reviewTitle, setReviewTitle] = useState("");
+	const [reviewBody, setReviewBody] = useState("");
+	const [submittingReview, setSubmittingReview] = useState(false);
+	const [reviewError, setReviewError] = useState("");
 
 	const selectedVariant =
 		product.variants.find((v) => v.id === selectedVariantId) ??
@@ -102,6 +117,15 @@ function ProductDetailView({ product }: { product: StorefrontProductDetail }) {
 		setTimeout(() => setJustAdded(false), 4000);
 	}
 
+	function handleAddToWishlist(variantId: string) {
+		const variant = product.variants.find((v) => v.id === variantId);
+		if (!variant) return;
+
+		wishlist.add(product.id, variant.id);
+		setWishlistJustAdded(variantId);
+		setTimeout(() => setWishlistJustAdded(null), 3000);
+	}
+
 	function handleAddRelated(item: RelatedProductSummary) {
 		if (!item.hasStock) return;
 		cart.add({
@@ -115,6 +139,37 @@ function ProductDetailView({ product }: { product: StorefrontProductDetail }) {
 		});
 		setAddedRelatedId(item.id);
 		setTimeout(() => setAddedRelatedId(null), 2500);
+	}
+
+	async function handleSubmitReview(event: React.FormEvent<HTMLFormElement>) {
+		event.preventDefault();
+		setReviewError("");
+		if (reviewRating < 1 || !reviewTitle.trim() || !reviewBody.trim()) {
+			setReviewError("Tous les champs sont requis.");
+			return;
+		}
+
+		setSubmittingReview(true);
+		try {
+			await reviews.submitReview({
+				rating: reviewRating,
+				title: reviewTitle.trim(),
+				body: reviewBody.trim(),
+				variantId: selectedVariantId || null,
+			});
+			setShowReviewForm(false);
+			setReviewRating(5);
+			setReviewTitle("");
+			setReviewBody("");
+		} catch (error) {
+			setReviewError(
+				error instanceof Error
+					? error.message
+					: "Impossible de soumettre l'avis. Réessayez plus tard.",
+			);
+		} finally {
+			setSubmittingReview(false);
+		}
 	}
 
 	const activeImage = product.images[activeImageIndex];
@@ -356,35 +411,83 @@ function ProductDetailView({ product }: { product: StorefrontProductDetail }) {
 
 						{/* Primary Action Button */}
 						<div className="flex flex-col gap-2 pt-2">
-							<Button
-								className="w-full h-12 text-base font-semibold shadow-md flex items-center justify-center gap-2"
-								disabled={isOutOfStock}
-								onClick={handleAddToCart}
-								size="lg"
-								type="button"
-							>
-								{isOutOfStock ? (
-									<span>Produit actuellement indisponible</span>
-								) : justAdded ? (
-									<>
-										<Check className="h-5 w-5" />
-										<span>Ajouté au panier !</span>
-									</>
-								) : (
-									<>
-										<ShoppingBag className="h-5 w-5" />
-										<span>
-											Ajouter au panier •{" "}
-											{selectedVariant
-												? formatPrice(
-														selectedVariant.priceAmount * quantity,
-														selectedVariant.currency,
-													)
-												: ""}
-										</span>
-									</>
-								)}
-							</Button>
+							<div className="flex gap-2">
+								<Button
+									className="h-12 text-base font-semibold flex items-center justify-center gap-2"
+									disabled={
+										isOutOfStock ||
+										wishlist.isInWishlist(
+											product.id,
+											selectedVariant?.id ?? null,
+										)
+									}
+									onClick={() =>
+										selectedVariant && handleAddToWishlist(selectedVariant.id)
+									}
+									size="lg"
+									type="button"
+									variant="outline"
+									aria-label={
+										wishlist.isInWishlist(
+											product.id,
+											selectedVariant?.id ?? null,
+										)
+											? "Déjà dans vos favoris"
+											: `Ajouter ${product.name} aux favoris`
+									}
+								>
+									<Heart
+										className={`h-5 w-5 ${
+											wishlist.isInWishlist(
+												product.id,
+												selectedVariant?.id ?? null,
+											)
+												? "fill-current text-primary"
+												: ""
+										}`}
+										aria-hidden="true"
+									/>
+									<span>
+										{wishlist.isInWishlist(
+											product.id,
+											selectedVariant?.id ?? null,
+										)
+											? "Favori"
+											: wishlistJustAdded === selectedVariant?.id
+												? "Ajouté aux favoris !"
+												: "Ajouter aux favoris"}
+									</span>
+								</Button>
+								<Button
+									className="w-full h-12 text-base font-semibold shadow-md flex items-center justify-center gap-2"
+									disabled={isOutOfStock}
+									onClick={handleAddToCart}
+									size="lg"
+									type="button"
+								>
+									{isOutOfStock ? (
+										<span>Produit actuellement indisponible</span>
+									) : justAdded ? (
+										<>
+											<Check className="h-5 w-5" />
+											<span>Ajouté au panier !</span>
+										</>
+									) : (
+										<>
+											<ShoppingBag className="h-5 w-5" />
+											<span>
+												Ajouter au panier •{" "}
+												{selectedVariant
+													? formatPrice(
+															selectedVariant.priceAmount * quantity,
+															selectedVariant.currency,
+														)
+													: ""}
+											</span>
+										</>
+									)}
+								</Button>
+							</div>
 
 							{justAdded ? (
 								<div className="flex items-center justify-between rounded-lg bg-emerald-50 border border-emerald-200 p-3 text-sm text-emerald-800">
@@ -517,6 +620,315 @@ function ProductDetailView({ product }: { product: StorefrontProductDetail }) {
 				</div>
 			</section>
 
+			{/* Reviews Section */}
+			<section className="mt-16 border-t pt-10">
+				<div className="mb-6">
+					<h2 className="text-xl font-bold tracking-tight sm:text-2xl">
+						Avis clients
+					</h2>
+					{reviews.summary && (
+						<div className="mt-4 flex flex-wrap items-center gap-4">
+							<div className="flex items-center gap-2">
+								<span className="text-4xl font-extrabold text-foreground">
+									{reviews.summary.averageRating.toFixed(1)}
+								</span>
+								<div className="flex items-center gap-1">
+									{[...Array(5)].map((_, i) => (
+										<Star
+											key={i}
+											className={`h-5 w-5 ${
+												i < Math.round(reviews.summary?.averageRating ?? 0)
+													? "fill-yellow-400 text-yellow-400"
+													: "text-muted-foreground/30"
+											}`}
+											aria-hidden="true"
+										/>
+									))}
+								</div>
+							</div>
+							<div className="flex items-center gap-2 text-sm text-muted-foreground">
+								<span>{reviews.summary.totalReviews} avis</span>
+							</div>
+						</div>
+					)}
+				</div>
+
+				{/* Write Review Button / Form */}
+				{reviews.userReview ? (
+					<div className="rounded-xl border bg-card p-5 mb-6">
+						<div className="flex items-start justify-between gap-4">
+							<div className="flex items-center gap-3">
+								<div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
+									<Star className="h-5 w-5 fill-current" />
+								</div>
+								<div>
+									<p className="font-semibold text-foreground">Votre avis</p>
+									<p className="text-sm text-muted-foreground">
+										{reviews.userReview.status === "pending"
+											? "En attente de modération"
+											: reviews.userReview.status === "approved"
+												? "Publié"
+												: "Rejeté"}
+									</p>
+								</div>
+							</div>
+							{reviews.userReview.status === "pending" && (
+								<span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-800">
+									En attente
+								</span>
+							)}
+							{reviews.userReview.status === "rejected" && (
+								<span className="rounded-full bg-destructive/10 px-3 py-1 text-xs font-semibold text-destructive">
+									Rejeté
+								</span>
+							)}
+						</div>
+						<div className="mt-4 space-y-2">
+							<div className="flex items-center gap-1">
+								{[...Array(5)].map((_, i) => (
+									<Star
+										key={i}
+										className={`h-5 w-5 ${
+											i < (reviews.userReview?.rating ?? 0)
+												? "fill-yellow-400 text-yellow-400"
+												: "text-muted-foreground/30"
+										}`}
+										aria-hidden="true"
+									/>
+								))}
+							</div>
+							<p className="font-medium text-foreground">
+								{reviews.userReview.title}
+							</p>
+							<p className="text-sm text-muted-foreground">
+								{reviews.userReview.body}
+							</p>
+						</div>
+					</div>
+				) : reviews.canReview?.canReview ? (
+					<div className="rounded-xl border bg-card p-5 mb-6">
+						<div className="flex items-center justify-between gap-4 mb-4">
+							<div>
+								<p className="font-semibold text-foreground">
+									Donnez votre avis
+								</p>
+								<p className="text-sm text-muted-foreground">
+									Partagez votre expérience avec ce produit.
+								</p>
+							</div>
+							<Button
+								variant="outline"
+								size="sm"
+								onClick={() => setShowReviewForm(true)}
+							>
+								Écrire un avis
+							</Button>
+						</div>
+						{showReviewForm && (
+							<form onSubmit={handleSubmitReview} className="space-y-4">
+								<div>
+									<label
+										htmlFor="review-rating"
+										className="block text-sm font-medium text-foreground mb-2"
+									>
+										Votre note
+									</label>
+									<div
+										id="review-rating"
+										className="flex items-center gap-2"
+										role="radiogroup"
+										aria-label="Note sur 5"
+									>
+										{[1, 2, 3, 4, 5].map((star) => (
+											<button
+												key={star}
+												type="button"
+												className={`p-1 transition-colors ${
+													star <= reviewRating
+														? "text-yellow-400"
+														: "text-muted-foreground/30 hover:text-yellow-300"
+												}`}
+												onClick={() => setReviewRating(star)}
+												aria-label={`${star} étoile${star > 1 ? "s" : ""}`}
+											>
+												<Star
+													className={`h-8 w-8 ${
+														star <= reviewRating ? "fill-current" : ""
+													}`}
+													aria-hidden="true"
+												/>
+											</button>
+										))}
+									</div>
+								</div>
+								<div>
+									<label
+										className="block text-sm font-medium text-foreground mb-1"
+										htmlFor="review-title"
+									>
+										Titre de l'avis <span className="text-destructive">*</span>
+									</label>
+									<input
+										id="review-title"
+										type="text"
+										maxLength={100}
+										value={reviewTitle}
+										onChange={(e) => setReviewTitle(e.target.value)}
+										className="w-full rounded-md border bg-background px-3 py-2 text-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+										placeholder="Ex: Excellent produit, très authentique"
+										required
+									/>
+								</div>
+								<div>
+									<label
+										className="block text-sm font-medium text-foreground mb-1"
+										htmlFor="review-body"
+									>
+										Votre avis <span className="text-destructive">*</span>
+									</label>
+									<textarea
+										id="review-body"
+										rows={4}
+										maxLength={5000}
+										value={reviewBody}
+										onChange={(e) => setReviewBody(e.target.value)}
+										className="w-full rounded-md border bg-background px-3 py-2 text-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary resize-y"
+										placeholder="Décrivez votre expérience avec ce produit..."
+										required
+									/>
+								</div>
+								{reviewError && (
+									<p className="text-sm text-destructive" role="alert">
+										{reviewError}
+									</p>
+								)}
+								<div className="flex items-center gap-3">
+									<Button
+										type="submit"
+										disabled={submittingReview}
+										className="w-full sm:w-auto"
+									>
+										{submittingReview
+											? "Envoi en cours..."
+											: "Soumettre l'avis"}
+									</Button>
+									<Button
+										type="button"
+										variant="ghost"
+										size="sm"
+										onClick={() => {
+											setShowReviewForm(false);
+											setReviewRating(5);
+											setReviewTitle("");
+											setReviewBody("");
+											setReviewError("");
+										}}
+										disabled={submittingReview}
+									>
+										Annuler
+									</Button>
+								</div>
+							</form>
+						)}
+					</div>
+				) : reviews.canReview ? (
+					<div className="rounded-xl border bg-muted/50 p-5 mb-6">
+						<div className="flex items-center gap-3">
+							<Star className="h-6 w-6 text-muted-foreground/50" />
+							<div>
+								<p className="font-medium text-foreground">
+									Réservé aux clients
+								</p>
+								<p className="text-sm text-muted-foreground">
+									{reviews.canReview.reason}
+								</p>
+							</div>
+						</div>
+					</div>
+				) : null}
+
+				{/* Reviews List */}
+				{reviews.reviews.length > 0 ? (
+					<div className="space-y-4">
+						<h3 className="text-lg font-semibold text-foreground">
+							Avis ({reviews.summary?.totalReviews ?? reviews.reviews.length})
+						</h3>
+						<div className="space-y-4">
+							{reviews.reviews.map((review) => (
+								<article
+									key={review.id}
+									className="rounded-xl border bg-card p-5"
+								>
+									<div className="flex items-start justify-between gap-4">
+										<div className="flex items-center gap-3">
+											<div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary/10 text-primary">
+												{review.user.name.charAt(0).toUpperCase()}
+											</div>
+											<div>
+												<p className="font-medium text-foreground">
+													{review.user.name}
+												</p>
+												{review.variant && (
+													<p className="text-xs text-muted-foreground">
+														{review.variant.packLabel}
+													</p>
+												)}
+											</div>
+										</div>
+										<div className="flex items-center gap-2 text-sm text-muted-foreground">
+											<time dateTime={review.createdAt.toISOString()}>
+												{new Date(review.createdAt).toLocaleDateString(
+													"fr-FR",
+													{
+														dateStyle: "medium",
+													},
+												)}
+											</time>
+										</div>
+									</div>
+									<div className="mt-4 space-y-2">
+										<div className="flex items-center gap-1">
+											{[...Array(5)].map((_, i) => (
+												<Star
+													key={i}
+													className={`h-5 w-5 ${
+														i < review.rating
+															? "fill-yellow-400 text-yellow-400"
+															: "text-muted-foreground/30"
+													}`}
+													aria-hidden="true"
+												/>
+											))}
+										</div>
+										<p className="font-medium text-foreground">
+											{review.title}
+										</p>
+										<p className="text-sm text-muted-foreground">
+											{review.body}
+										</p>
+									</div>
+								</article>
+							))}
+						</div>
+						{reviews.hasMore && (
+							<div className="mt-6 text-center">
+								<Button
+									variant="outline"
+									onClick={reviews.loadMore}
+									disabled={reviews.loadingMore}
+								>
+									{reviews.loadingMore ? "Chargement..." : "Voir plus d'avis"}
+								</Button>
+							</div>
+						)}
+					</div>
+				) : reviews.summary && reviews.summary.totalReviews > 0 ? (
+					<p className="text-center text-muted-foreground py-8">
+						Aucun avis publié pour le moment.
+					</p>
+				) : null}
+			</section>
+
 			{/* Related Products Section */}
 			{product.relatedProducts.length > 0 ? (
 				<section className="mt-16 border-t pt-10">
@@ -607,24 +1019,56 @@ function ProductDetailView({ product }: { product: StorefrontProductDetail }) {
 											<span className="text-sm font-extrabold text-foreground tabular-nums">
 												{formatPrice(rel.startingPriceAmount, rel.currency)}
 											</span>
-											<Button
-												className="h-8 px-2.5 text-xs font-semibold"
-												disabled={!rel.hasStock}
-												onClick={() => handleAddRelated(rel)}
-												size="sm"
-												type="button"
-											>
-												{wasAdded ? (
-													<span className="flex items-center gap-1">
-														<Check className="h-3.5 w-3.5 text-emerald-300" />
-														Ajouté
-													</span>
-												) : !rel.hasStock ? (
-													"Épuisé"
-												) : (
-													"Ajouter"
-												)}
-											</Button>
+											<div className="flex items-center gap-1.5">
+												<Button
+													className="h-8 px-2.5 text-xs font-semibold"
+													disabled={
+														!rel.hasStock ||
+														wishlist.isInWishlist(rel.id, rel.defaultVariantId)
+													}
+													onClick={() =>
+														wishlist.add(rel.id, rel.defaultVariantId)
+													}
+													size="sm"
+													type="button"
+													variant="ghost"
+													aria-label={
+														wishlist.isInWishlist(rel.id, rel.defaultVariantId)
+															? "Déjà dans vos favoris"
+															: `Ajouter ${rel.name} aux favoris`
+													}
+												>
+													<Heart
+														className={`h-3.5 w-3.5 ${
+															wishlist.isInWishlist(
+																rel.id,
+																rel.defaultVariantId,
+															)
+																? "fill-current text-primary"
+																: "text-muted-foreground"
+														}`}
+														aria-hidden="true"
+													/>
+												</Button>
+												<Button
+													className="h-8 px-2.5 text-xs font-semibold"
+													disabled={!rel.hasStock}
+													onClick={() => handleAddRelated(rel)}
+													size="sm"
+													type="button"
+												>
+													{wasAdded ? (
+														<span className="flex items-center gap-1">
+															<Check className="h-3.5 w-3.5 text-emerald-300" />
+															Ajouté
+														</span>
+													) : !rel.hasStock ? (
+														"Épuisé"
+													) : (
+														"Ajouter"
+													)}
+												</Button>
+											</div>
 										</div>
 									</div>
 								</article>

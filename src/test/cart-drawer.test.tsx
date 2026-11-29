@@ -21,6 +21,10 @@ vi.mock("@tanstack/react-router", () => ({
 	),
 }));
 
+vi.mock("#/lib/auth.functions", () => ({
+	getAuthContext: vi.fn().mockResolvedValue(null),
+}));
+
 import { StorefrontHeader } from "#/components/StorefrontHeader";
 import { writeCart } from "#/lib/cart";
 
@@ -48,6 +52,11 @@ describe("StorefrontHeader & CartDrawer", () => {
 	it("syncs with writeCart, adjusts quantities, removes items, and clears cart", async () => {
 		const user = userEvent.setup();
 		render(<StorefrontHeader />);
+
+		// Wait for cart to be ready
+		await act(async () => {
+			await new Promise((resolve) => setTimeout(resolve, 0));
+		});
 
 		act(() => {
 			writeCart([

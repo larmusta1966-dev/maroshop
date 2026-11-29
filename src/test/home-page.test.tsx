@@ -75,6 +75,7 @@ const SAMPLE_PRODUCTS: StorefrontProduct[] = [
 				availableStock: 10,
 			},
 		],
+		reviewSummary: null,
 	},
 	{
 		id: "p2",
@@ -94,6 +95,7 @@ const SAMPLE_PRODUCTS: StorefrontProduct[] = [
 				availableStock: 0,
 			},
 		],
+		reviewSummary: null,
 	},
 ];
 

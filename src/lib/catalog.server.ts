@@ -26,6 +26,7 @@ import {
 	getCatalogProductDetailCacheKey,
 	getCatalogProductsCacheKey,
 } from "#/lib/cache.server";
+import { getReviewSummariesForProducts } from "#/lib/reviews.server";
 
 const STORE_TIME_ZONE = "Asia/Tokyo";
 
@@ -54,6 +55,11 @@ export type StorefrontProduct = {
 		altText: string;
 	} | null;
 	variants: StorefrontVariant[];
+	reviewSummary: {
+		averageRating: number;
+		totalReviews: number;
+		ratingDistribution: Record<number, number>;
+	} | null;
 };
 
 export type StorefrontImage = {
@@ -230,6 +236,10 @@ async function loadStorefrontProductsFromDb(): Promise<StorefrontProduct[]> {
 		}
 	}
 
+	// Fetch review summaries for all products
+	const productIds = Array.from(translationByProduct.keys());
+	const reviewSummaries = await getReviewSummariesForProducts(productIds);
+
 	const productsById = new Map<string, StorefrontProduct>();
 	for (const [productId, translation] of translationByProduct) {
 		let categoryInfo: { id: number; name: string; slug: string } | null = null;
@@ -253,6 +263,7 @@ async function loadStorefrontProductsFromDb(): Promise<StorefrontProduct[]> {
 			category: categoryInfo,
 			primaryImage: primaryImageByProduct.get(productId) ?? null,
 			variants: [],
+			reviewSummary: reviewSummaries.get(productId) ?? null,
 		});
 	}
 

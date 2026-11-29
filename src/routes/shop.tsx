@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import {
 	ArrowRight,
 	Check,
+	Heart,
 	Package,
 	Search,
 	SlidersHorizontal,
@@ -14,6 +15,7 @@ import { Button } from "#/components/ui/button";
 import { formatPrice, useCart } from "#/lib/cart";
 import { listStorefrontProductsFn } from "#/lib/catalog.functions";
 import type { StorefrontProduct } from "#/lib/catalog.server";
+import { useWishlist } from "#/lib/wishlist";
 
 const shopSearchSchema = z.object({
 	category: z.string().optional(),
@@ -33,6 +35,7 @@ function ShopPage() {
 	const searchParams = Route.useSearch();
 	const navigate = Route.useNavigate();
 	const cart = useCart();
+	const wishlist = useWishlist();
 
 	const [addedVariantId, setAddedVariantId] = useState<string | null>(null);
 
@@ -144,6 +147,13 @@ function ShopPage() {
 
 		setAddedVariantId(variant.id);
 		setTimeout(() => setAddedVariantId(null), 2000);
+	}
+
+	function handleAddToWishlist(product: StorefrontProduct, variantId: string) {
+		const variant = product.variants.find((v) => v.id === variantId);
+		if (!variant) return;
+
+		wishlist.add(product.id, variant.id);
 	}
 
 	const hasActiveFilters =
@@ -410,6 +420,10 @@ function ShopPage() {
 										{product.variants.map((variant) => {
 											const isVariantOutOfStock = variant.availableStock <= 0;
 											const wasJustAdded = addedVariantId === variant.id;
+											const isInWishlist = wishlist.isInWishlist(
+												product.id,
+												variant.id,
+											);
 
 											return (
 												<div
@@ -428,24 +442,57 @@ function ShopPage() {
 														</span>
 													</div>
 
-													<Button
-														className="h-8 px-3 text-xs flex items-center gap-1 font-semibold"
-														disabled={isVariantOutOfStock}
-														onClick={() => handleAddToCart(product, variant.id)}
-														size="sm"
-														type="button"
-													>
-														{wasJustAdded ? (
-															<>
-																<Check className="h-3.5 w-3.5 text-emerald-300" />
-																<span>Ajouté</span>
-															</>
-														) : isVariantOutOfStock ? (
-															<span>Épuisé</span>
-														) : (
-															<span>Ajouter</span>
-														)}
-													</Button>
+													<div className="flex items-center gap-1.5">
+														<Button
+															className="h-8 px-3 text-xs flex items-center gap-1 font-semibold"
+															disabled={isVariantOutOfStock || isInWishlist}
+															onClick={() =>
+																handleAddToWishlist(product, variant.id)
+															}
+															size="sm"
+															type="button"
+															variant="ghost"
+															aria-label={
+																isInWishlist
+																	? "Déjà dans vos favoris"
+																	: `Ajouter ${product.name} (${variant.packLabel}) aux favoris`
+															}
+														>
+															<Heart
+																className={`h-3.5 w-3.5 ${
+																	isInWishlist
+																		? "fill-current text-primary"
+																		: "text-muted-foreground"
+																}`}
+																aria-hidden="true"
+															/>
+															{isInWishlist ? (
+																<span className="text-primary">Favori</span>
+															) : (
+																<span>Favori</span>
+															)}
+														</Button>
+														<Button
+															className="h-8 px-3 text-xs flex items-center gap-1 font-semibold"
+															disabled={isVariantOutOfStock}
+															onClick={() =>
+																handleAddToCart(product, variant.id)
+															}
+															size="sm"
+															type="button"
+														>
+															{wasJustAdded ? (
+																<>
+																	<Check className="h-3.5 w-3.5 text-emerald-300" />
+																	<span>Ajouté</span>
+																</>
+															) : isVariantOutOfStock ? (
+																<span>Épuisé</span>
+															) : (
+																<span>Ajouter</span>
+															)}
+														</Button>
+													</div>
 												</div>
 											);
 										})}

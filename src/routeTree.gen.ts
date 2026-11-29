@@ -16,6 +16,7 @@ import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as ShopRouteImport } from './routes/shop'
 import { Route as SignInRouteImport } from './routes/sign-in'
+import { Route as WishlistRouteImport } from './routes/wishlist'
 import { Route as AdminIndexRouteImport } from './routes/admin.index'
 import { Route as AdminCacheRouteImport } from './routes/admin.cache'
 import { Route as AdminCategoriesRouteImport } from './routes/admin.categories'
@@ -64,6 +65,11 @@ const ShopRoute = ShopRouteImport.update({
 const SignInRoute = SignInRouteImport.update({
   id: '/sign-in',
   path: '/sign-in',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WishlistRoute = WishlistRouteImport.update({
+  id: '/wishlist',
+  path: '/wishlist',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
@@ -145,6 +151,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/shop': typeof ShopRoute
   '/sign-in': typeof SignInRoute
+  '/wishlist': typeof WishlistRoute
   '/admin/cache': typeof AdminCacheRoute
   '/admin/categories': typeof AdminCategoriesRoute
   '/admin/inventory': typeof AdminInventoryRoute
@@ -167,6 +174,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/shop': typeof ShopRoute
   '/sign-in': typeof SignInRoute
+  '/wishlist': typeof WishlistRoute
   '/admin/cache': typeof AdminCacheRoute
   '/admin/categories': typeof AdminCategoriesRoute
   '/admin/inventory': typeof AdminInventoryRoute
@@ -190,6 +198,7 @@ export interface FileRoutesById {
   '/contact': typeof ContactRoute
   '/shop': typeof ShopRoute
   '/sign-in': typeof SignInRoute
+  '/wishlist': typeof WishlistRoute
   '/admin/cache': typeof AdminCacheRoute
   '/admin/categories': typeof AdminCategoriesRoute
   '/admin/inventory': typeof AdminInventoryRoute
@@ -215,6 +224,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/shop'
     | '/sign-in'
+    | '/wishlist'
     | '/admin/cache'
     | '/admin/categories'
     | '/admin/inventory'
@@ -237,6 +247,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/shop'
     | '/sign-in'
+    | '/wishlist'
     | '/admin/cache'
     | '/admin/categories'
     | '/admin/inventory'
@@ -259,6 +270,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/shop'
     | '/sign-in'
+    | '/wishlist'
     | '/admin/cache'
     | '/admin/categories'
     | '/admin/inventory'
@@ -283,6 +295,7 @@ export interface RootRouteChildren {
   ContactRoute: typeof ContactRoute
   ShopRoute: typeof ShopRoute
   SignInRoute: typeof SignInRoute
+  WishlistRoute: typeof WishlistRoute
   ApiContactRoute: typeof ApiContactRoute
   ApiHealthRoute: typeof ApiHealthRoute
   ProductsSlugRoute: typeof ProductsSlugRoute
@@ -339,6 +352,13 @@ declare module '@tanstack/react-router' {
       path: '/sign-in'
       fullPath: '/sign-in'
       preLoaderRoute: typeof SignInRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/wishlist': {
+      id: '/wishlist'
+      path: '/wishlist'
+      fullPath: '/wishlist'
+      preLoaderRoute: typeof WishlistRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/': {
@@ -486,6 +506,7 @@ const rootRouteChildren: RootRouteChildren = {
   ContactRoute: ContactRoute,
   ShopRoute: ShopRoute,
   SignInRoute: SignInRoute,
+  WishlistRoute: WishlistRoute,
   ApiContactRoute: ApiContactRoute,
   ApiHealthRoute: ApiHealthRoute,
   ProductsSlugRoute: ProductsSlugRoute,

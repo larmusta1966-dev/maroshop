@@ -94,6 +94,12 @@ export const outboxEventStatusEnum = pgEnum("outbox_event_status", [
 	"failed",
 ]);
 
+export const reviewStatusEnum = pgEnum("review_status", [
+	"pending",
+	"approved",
+	"rejected",
+]);
+
 export const user = pgTable(
 	"user",
 	{
@@ -402,6 +408,79 @@ export const cartItems = pgTable(
 		),
 		index("cart_items_variant_idx").on(table.variantId),
 		check("cart_items_quantity_positive", sql`${table.quantity} > 0`),
+	],
+);
+
+// Wishlist ---------------------------------------------------------------------
+
+export const wishlistItems = pgTable(
+	"wishlist_items",
+	{
+		id: uuid("id").primaryKey().defaultRandom(),
+		userId: text("user_id")
+			.notNull()
+			.references(() => user.id, { onDelete: "cascade" }),
+		productId: uuid("product_id")
+			.notNull()
+			.references(() => products.id, { onDelete: "cascade" }),
+		variantId: uuid("variant_id").references(() => productVariants.id, {
+			onDelete: "set null",
+		}),
+		createdAt: createdAt(),
+	},
+	(table) => [
+		uniqueIndex("wishlist_items_user_product_variant_unique").on(
+			table.userId,
+			table.productId,
+			table.variantId,
+		),
+		index("wishlist_items_user_created_idx").on(table.userId, table.createdAt),
+		index("wishlist_items_product_idx").on(table.productId),
+		index("wishlist_items_variant_idx").on(table.variantId),
+	],
+);
+
+// Reviews ----------------------------------------------------------------------
+
+export const reviews = pgTable(
+	"reviews",
+	{
+		id: uuid("id").primaryKey().defaultRandom(),
+		userId: text("user_id")
+			.notNull()
+			.references(() => user.id, { onDelete: "cascade" }),
+		productId: uuid("product_id")
+			.notNull()
+			.references(() => products.id, { onDelete: "cascade" }),
+		variantId: uuid("variant_id").references(() => productVariants.id, {
+			onDelete: "set null",
+		}),
+		orderId: uuid("order_id").references(() => orders.id, {
+			onDelete: "set null",
+		}),
+		rating: integer("rating").notNull(),
+		title: text("title").notNull(),
+		body: text("body").notNull(),
+		status: reviewStatusEnum("status").notNull().default("pending"),
+		createdAt: createdAt(),
+		updatedAt: updatedAt(),
+	},
+	(table) => [
+		uniqueIndex("reviews_user_product_variant_unique").on(
+			table.userId,
+			table.productId,
+			table.variantId,
+		),
+		index("reviews_product_status_idx").on(table.productId, table.status),
+		index("reviews_user_created_idx").on(table.userId, table.createdAt),
+		index("reviews_variant_idx").on(table.variantId),
+		index("reviews_order_idx").on(table.orderId),
+		check(
+			"reviews_rating_range",
+			sql`${table.rating} >= 1 AND ${table.rating} <= 5`,
+		),
+		check("reviews_title_nonempty", sql`length(trim(${table.title})) > 0`),
+		check("reviews_body_nonempty", sql`length(trim(${table.body})) > 0`),
 	],
 );
 

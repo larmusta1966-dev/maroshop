@@ -13,6 +13,7 @@ import {
 } from "#/db/schema";
 import { invalidateCatalogCache } from "#/lib/cache.server";
 import { reserveOrderInventoryInTransaction } from "#/lib/inventory.server";
+import { applyPromoCodeInTransaction } from "#/lib/promo-codes.server";
 import { calculateShippingAmount } from "#/lib/shipping";
 
 const RESERVATION_TTL_MS = 15 * 60 * 1000;
@@ -71,6 +72,7 @@ export type StartCheckoutInput = {
 	idempotencyKey: string;
 	address: CheckoutAddress;
 	items: CheckoutItem[];
+	promoCode?: string | null;
 };
 
 export type StartCheckoutResult = {
@@ -176,7 +178,14 @@ export async function startCheckout(
 			subtotalAmount,
 			input.address.countryCode,
 		);
-		const totalAmount = subtotalAmount + shippingAmount;
+		const appliedPromo = input.promoCode?.trim()
+			? await applyPromoCodeInTransaction(tx, {
+					code: input.promoCode,
+					subtotalAmount,
+				})
+			: null;
+		const discountAmount = appliedPromo?.discountAmount ?? 0;
+		const totalAmount = subtotalAmount - discountAmount + shippingAmount;
 
 		const [order] = await tx
 			.insert(orders)
@@ -188,10 +197,12 @@ export async function startCheckout(
 				paymentStatus: "unpaid",
 				currency,
 				subtotalAmount,
-				discountAmount: 0,
+				discountAmount,
 				shippingAmount,
 				taxAmount: 0,
 				totalAmount,
+				promoCodeId: appliedPromo?.promoCodeId ?? null,
+				promoCodeSnapshot: appliedPromo?.promoCodeSnapshot ?? null,
 				checkoutIdempotencyKey: scopedIdempotencyKey,
 				placedAt: null,
 			})

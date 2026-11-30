@@ -1,0 +1,7562 @@
+{
+  "version": "1.0.0",
+  "baseCommit": "5791ca212aa6bc91e87132bf4fdd01716c003fc8",
+  "headCommit": "bf2dfcf44889372b59eb8682eb64f5827e14a737",
+  "generatedAt": "2026-11-29T13:40:39.263Z",
+  "files": {
+    ".dockerignore": {
+      "filePath": ".dockerignore",
+      "contentHash": "8d82f94fb0d37549c6b25bc4ee25db95f2e6d4271d9bfd4fad1dfa6591865b4e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 17,
+      "hasStructuralAnalysis": false
+    },
+    ".env.example": {
+      "filePath": ".env.example",
+      "contentHash": "b35ca6bae07cc88e8ce3104d052ec979ff18c8d742ba1f85c3b18273e888e9a4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 35,
+      "hasStructuralAnalysis": false
+    },
+    ".github/workflows/ci.yml": {
+      "filePath": ".github/workflows/ci.yml",
+      "contentHash": "5a052f5e90812aa85bde433ac6ffaf359fc6d1ad1e2de1da790ddf6a4e310528",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 82,
+      "hasStructuralAnalysis": false
+    },
+    ".playwright-mcp/page-2026-11-28T10-38-29-089Z.yml": {
+      "filePath": ".playwright-mcp/page-2026-11-28T10-38-29-089Z.yml",
+      "contentHash": "98a6ce4b3ff88bcf008056a52b6a1d9c6c131c5901f6b3a9fd4fea2582bd3a79",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 148,
+      "hasStructuralAnalysis": false
+    },
+    ".playwright-mcp/page-2026-11-28T10-39-22-208Z.yml": {
+      "filePath": ".playwright-mcp/page-2026-11-28T10-39-22-208Z.yml",
+      "contentHash": "04491ebe30b21d125e69f217b6e7ffe4636c16d6feb6eedc64bb6a3140540dbb",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 151,
+      "hasStructuralAnalysis": false
+    },
+    ".playwright-mcp/page-2026-11-28T10-50-05-942Z.yml": {
+      "filePath": ".playwright-mcp/page-2026-11-28T10-50-05-942Z.yml",
+      "contentHash": "b4717a902f4a3bec9553b9710a2334a9b6a27981aca5c05d81d190c27618da5c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 151,
+      "hasStructuralAnalysis": false
+    },
+    ".playwright-mcp/page-2026-11-28T10-54-39-257Z.yml": {
+      "filePath": ".playwright-mcp/page-2026-11-28T10-54-39-257Z.yml",
+      "contentHash": "04491ebe30b21d125e69f217b6e7ffe4636c16d6feb6eedc64bb6a3140540dbb",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 151,
+      "hasStructuralAnalysis": false
+    },
+    "CONTEXT.md": {
+      "filePath": "CONTEXT.md",
+      "contentHash": "019662bbe8cbe0dcec136bc02a0959d6478e82b5509175467b399b5801885144",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 53,
+      "hasStructuralAnalysis": false
+    },
+    "Dockerfile": {
+      "filePath": "Dockerfile",
+      "contentHash": "8a44eeb9d327bc341415259f80570929bbe574f663c6be969c46e7a9c0e6345e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 30,
+      "hasStructuralAnalysis": false
+    },
+    "README.md": {
+      "filePath": "README.md",
+      "contentHash": "71458d2aa74cc9321e4498e279dd25f98482908a88e97b568dfaa27b5ed8484c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 115,
+      "hasStructuralAnalysis": false
+    },
+    "biome.json": {
+      "filePath": "biome.json",
+      "contentHash": "b919b7c4393f083be841d57c2a57856b1aad29854cfb5fd29ec31c769016aaa5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 37,
+      "hasStructuralAnalysis": false
+    },
+    "docs/adr/0001-lot-based-inventory-ledger.md": {
+      "filePath": "docs/adr/0001-lot-based-inventory-ledger.md",
+      "contentHash": "99dc485bba44be44aeca4d52209741832fbc851ad260c14c8e86dbbeb3d5ffce",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 4,
+      "hasStructuralAnalysis": false
+    },
+    "docs/superpowers/plans/2026-11-25-checkout-stripe-payment.md": {
+      "filePath": "docs/superpowers/plans/2026-11-25-checkout-stripe-payment.md",
+      "contentHash": "6b5f09a870d51a087f1a424c99715fac08f4b8cf202932f703a04cef6f162e0b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 124,
+      "hasStructuralAnalysis": false
+    },
+    "drizzle/0003_careful_valeria_richards.sql": {
+      "filePath": "drizzle/0003_careful_valeria_richards.sql",
+      "contentHash": "7a4614b5df2af333f0c7ac092b32f1b55969ad5822a86e22110aab25ac7f620b",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 345,
+      "hasStructuralAnalysis": false
+    },
+    "drizzle/0004_legal_edwin_jarvis.sql": {
+      "filePath": "drizzle/0004_legal_edwin_jarvis.sql",
+      "contentHash": "73495a5f57eb1daf37789ced980dfdb5dca15251c177baf0d9b45b69e607cac2",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 5,
+      "hasStructuralAnalysis": false
+    },
+    "drizzle/0005_wide_christian_walker.sql": {
+      "filePath": "drizzle/0005_wide_christian_walker.sql",
+      "contentHash": "90d29f42801eb30bbcbb39d754a13e0941c69c20a2380fa665b093412f62cebc",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 15,
+      "hasStructuralAnalysis": false
+    },
+    "drizzle/0006_clean_azazel.sql": {
+      "filePath": "drizzle/0006_clean_azazel.sql",
+      "contentHash": "f81acff805be097b2f9a811ee029d52a098de0786f94f3aa1ff5275363914a82",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 2,
+      "hasStructuralAnalysis": false
+    },
+    "drizzle/0007_silly_roughhouse.sql": {
+      "filePath": "drizzle/0007_silly_roughhouse.sql",
+      "contentHash": "5aa2e3ee533431652df7ddf131ff3872285db40257cb19459a81eaaaf191e688",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 42,
+      "hasStructuralAnalysis": false
+    },
+    "drizzle/meta/0003_snapshot.json": {
+      "filePath": "drizzle/meta/0003_snapshot.json",
+      "contentHash": "d8e37feb2df82eab5fcbbf4e801c137de885bfda409659473f1b7f30d73c1e6e",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3490,
+      "hasStructuralAnalysis": false
+    },
+    "drizzle/meta/0004_snapshot.json": {
+      "filePath": "drizzle/meta/0004_snapshot.json",
+      "contentHash": "428bc69f2113230917ae0cd7dddd281ce04745bd4299a336733d8f059989a43c",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3511,
+      "hasStructuralAnalysis": false
+    },
+    "drizzle/meta/0005_snapshot.json": {
+      "filePath": "drizzle/meta/0005_snapshot.json",
+      "contentHash": "874fe7cfc151254096addf53ca52160f49be857f444a504528802ea4f97cbb7a",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3511,
+      "hasStructuralAnalysis": false
+    },
+    "drizzle/meta/0006_snapshot.json": {
+      "filePath": "drizzle/meta/0006_snapshot.json",
+      "contentHash": "0531a8f1449884bc01be548dc646afd48cde1f47e1e7c63a827076e13f9b7df1",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3513,
+      "hasStructuralAnalysis": false
+    },
+    "drizzle/meta/0007_snapshot.json": {
+      "filePath": "drizzle/meta/0007_snapshot.json",
+      "contentHash": "3e12b1a0cb537aa370a85c715fcee20e297b43ab206659c2e01c178a7c4b00b5",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 3936,
+      "hasStructuralAnalysis": false
+    },
+    "drizzle/meta/_journal.json": {
+      "filePath": "drizzle/meta/_journal.json",
+      "contentHash": "8cdac316c17c9759829c74ad1078c156fda941ee6f5059e9d35b998679f3c4f4",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 62,
+      "hasStructuralAnalysis": false
+    },
+    "e2e/auth-helper.ts": {
+      "filePath": "e2e/auth-helper.ts",
+      "contentHash": "a69c22654eb8104f78c14ecbbd01adf66310f6b44074171fd65add8d95f4356c",
+      "functions": [
+        {
+          "name": "getDatabaseUrl",
+          "params": [],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "getAuthSecret",
+          "params": [],
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "createAuthenticatedSession",
+          "params": [
+            "{\n\tuserId,\n\temail,\n\tname,\n}"
+          ],
+          "exported": true,
+          "lineCount": 51
+        },
+        {
+          "name": "deleteSession",
+          "params": [
+            "token"
+          ],
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:crypto",
+          "specifiers": [
+            "randomUUID"
+          ]
+        },
+        {
+          "source": "better-call",
+          "specifiers": [
+            "serializeSignedCookie"
+          ]
+        },
+        {
+          "source": "dotenv",
+          "specifiers": [
+            "config"
+          ]
+        },
+        {
+          "source": "pg",
+          "specifiers": [
+            "Pool"
+          ]
+        }
+      ],
+      "exports": [
+        "createAuthenticatedSession",
+        "deleteSession"
+      ],
+      "totalLines": 86,
+      "hasStructuralAnalysis": true
+    },
+    "e2e/authenticated.spec.ts": {
+      "filePath": "e2e/authenticated.spec.ts",
+      "contentHash": "91aa6c5bc02dfe44bb3a285009953c17c5fe3745ca6981c06782f2371cc08d51",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@playwright/test",
+          "specifiers": [
+            "expect",
+            "test"
+          ]
+        },
+        {
+          "source": "./auth-helper",
+          "specifiers": [
+            "createAuthenticatedSession",
+            "deleteSession"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 211,
+      "hasStructuralAnalysis": true
+    },
+    "e2e/storefront.spec.ts": {
+      "filePath": "e2e/storefront.spec.ts",
+      "contentHash": "5d2e15dd452b9adf034f573fdbc8dabc1a084d0cc2149bcc1134b85488456140",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@playwright/test",
+          "specifiers": [
+            "expect",
+            "test"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 212,
+      "hasStructuralAnalysis": true
+    },
+    "package.json": {
+      "filePath": "package.json",
+      "contentHash": "c01157ff0b78fcc6d865c7fa19ccb0d436d5da465d281c9b048c111c883a85da",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 90,
+      "hasStructuralAnalysis": false
+    },
+    "playwright.config.ts": {
+      "filePath": "playwright.config.ts",
+      "contentHash": "090e6f14393b2a8f8343220e0cf972a150c6aa1d75e5ee71f9bfd834c91d729a",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@playwright/test",
+          "specifiers": [
+            "defineConfig",
+            "devices"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 27,
+      "hasStructuralAnalysis": true
+    },
+    "scripts/seed.ts": {
+      "filePath": "scripts/seed.ts",
+      "contentHash": "f279fbc2dcc69db933e74d857716e773c424ba2990abba132bec97ae370d0213",
+      "functions": [
+        {
+          "name": "seed",
+          "params": [],
+          "exported": false,
+          "lineCount": 152
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "dotenv",
+          "specifiers": [
+            "config"
+          ]
+        },
+        {
+          "source": "drizzle-orm",
+          "specifiers": [
+            "and",
+            "eq"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 322,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ContactForm.test.tsx": {
+      "filePath": "src/components/ContactForm.test.tsx",
+      "contentHash": "c7064afb72b11138debee00c1d5fca75237b29be1a7ed0ea479e87d2eb7a75e6",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@testing-library/react",
+          "specifiers": [
+            "render",
+            "screen",
+            "waitFor"
+          ]
+        },
+        {
+          "source": "@testing-library/user-event",
+          "specifiers": [
+            "userEvent"
+          ]
+        },
+        {
+          "source": "vitest",
+          "specifiers": [
+            "afterEach",
+            "describe",
+            "expect",
+            "it",
+            "vi"
+          ]
+        },
+        {
+          "source": "./ContactForm",
+          "specifiers": [
+            "ContactForm"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 47,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ContactForm.tsx": {
+      "filePath": "src/components/ContactForm.tsx",
+      "contentHash": "2326ffdbe0c61e9b43102ba4c6ce1c4d3fdfdd3413a2498b7f153eccd87cab28",
+      "functions": [
+        {
+          "name": "ContactForm",
+          "params": [],
+          "exported": true,
+          "lineCount": 176
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "cn",
+          "specifiers": [
+            "cn"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "useState"
+          ]
+        },
+        {
+          "source": "@/components/ui/button",
+          "specifiers": [
+            "Button"
+          ]
+        },
+        {
+          "source": "@/components/ui/input",
+          "specifiers": [
+            "Input"
+          ]
+        },
+        {
+          "source": "@/components/ui/label",
+          "specifiers": [
+            "Label"
+          ]
+        },
+        {
+          "source": "@/components/ui/textarea",
+          "specifiers": [
+            "Textarea"
+          ]
+        }
+      ],
+      "exports": [
+        "ContactForm"
+      ],
+      "totalLines": 186,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/MarocShopLogo.tsx": {
+      "filePath": "src/components/MarocShopLogo.tsx",
+      "contentHash": "612bfcf0a5b56162c5c9b9b1e80461dbdd2d5ae99ba1996ba8ebdf77c6b44b85",
+      "functions": [
+        {
+          "name": "MarocShopLogo",
+          "params": [
+            "{\n\tclassName = \"h-8 w-auto\",\n}"
+          ],
+          "exported": true,
+          "lineCount": 106
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useId"
+          ]
+        }
+      ],
+      "exports": [
+        "MarocShopLogo"
+      ],
+      "totalLines": 116,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/StorefrontFooter.tsx": {
+      "filePath": "src/components/StorefrontFooter.tsx",
+      "contentHash": "6c36405091eee046f60f4c787f49112e9c5083711678180c4c95222fbf0dae4d",
+      "functions": [
+        {
+          "name": "StorefrontFooter",
+          "params": [],
+          "exported": true,
+          "lineCount": 37
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "Link"
+          ]
+        },
+        {
+          "source": "#/components/MarocShopLogo",
+          "specifiers": [
+            "MarocShopLogo"
+          ]
+        }
+      ],
+      "exports": [
+        "StorefrontFooter"
+      ],
+      "totalLines": 42,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/StorefrontHeader.tsx": {
+      "filePath": "src/components/StorefrontHeader.tsx",
+      "contentHash": "602435c5c5a9a90045622be258aed13550d3fcc9b184316c2a425088dbeba949",
+      "functions": [
+        {
+          "name": "StorefrontHeader",
+          "params": [],
+          "exported": true,
+          "lineCount": 274
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "Link"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "Heart",
+            "Minus",
+            "Plus",
+            "ShoppingBag",
+            "Trash2",
+            "X"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "useEffect",
+            "useState"
+          ]
+        },
+        {
+          "source": "#/components/MarocShopLogo",
+          "specifiers": [
+            "MarocShopLogo"
+          ]
+        },
+        {
+          "source": "#/components/ui/button",
+          "specifiers": [
+            "Button"
+          ]
+        },
+        {
+          "source": "#/lib/cart",
+          "specifiers": [
+            "formatPrice",
+            "MAX_CART_QUANTITY",
+            "useCart"
+          ]
+        },
+        {
+          "source": "#/lib/shipping",
+          "specifiers": [
+            "calculateShippingAmount",
+            "getAmountToFreeShipping"
+          ]
+        }
+      ],
+      "exports": [
+        "StorefrontHeader"
+      ],
+      "totalLines": 287,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ui/button.tsx": {
+      "filePath": "src/components/ui/button.tsx",
+      "contentHash": "810768bea96f0e1aab75389d329bf303a0a5d99c7e224543f3893c3905a85ffa",
+      "functions": [
+        {
+          "name": "Button",
+          "params": [
+            "{\n\tclassName,\n\tvariant = \"default\",\n\tsize = \"default\",\n\tasChild = false,\n\t...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 22
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "class-variance-authority",
+          "specifiers": [
+            "cva",
+            "VariantProps"
+          ]
+        },
+        {
+          "source": "cn",
+          "specifiers": [
+            "cn"
+          ]
+        },
+        {
+          "source": "radix-ui",
+          "specifiers": [
+            "Slot"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "* as React"
+          ]
+        }
+      ],
+      "exports": [
+        "Button",
+        "buttonVariants"
+      ],
+      "totalLines": 64,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ui/input.tsx": {
+      "filePath": "src/components/ui/input.tsx",
+      "contentHash": "1135e9972394758c2e35e50a5317e314420f3b3e02d38d9e1180c7b96e3482ce",
+      "functions": [
+        {
+          "name": "Input",
+          "params": [
+            "{ className, type, ...props }"
+          ],
+          "exported": true,
+          "lineCount": 15
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "cn",
+          "specifiers": [
+            "cn"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "* as React"
+          ]
+        }
+      ],
+      "exports": [
+        "Input"
+      ],
+      "totalLines": 21,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ui/label.tsx": {
+      "filePath": "src/components/ui/label.tsx",
+      "contentHash": "5ac753a3292ecc372b9e21b9806401adac949fe9f6f17d7a4de199b4fa116fd3",
+      "functions": [
+        {
+          "name": "Label",
+          "params": [
+            "{\n\tclassName,\n\t...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 15
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "cn",
+          "specifiers": [
+            "cn"
+          ]
+        },
+        {
+          "source": "radix-ui",
+          "specifiers": [
+            "LabelPrimitive"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "* as React"
+          ]
+        }
+      ],
+      "exports": [
+        "Label"
+      ],
+      "totalLines": 24,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ui/select.tsx": {
+      "filePath": "src/components/ui/select.tsx",
+      "contentHash": "fb01ecea4b2a4eec8ee295e56460a96e7b9fd326addbe8ff625fc6bee538edb2",
+      "functions": [
+        {
+          "name": "Select",
+          "params": [
+            "{\n\t...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "SelectGroup",
+          "params": [
+            "{\n\t...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "SelectValue",
+          "params": [
+            "{\n\t...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "SelectTrigger",
+          "params": [
+            "{\n\tclassName,\n\tsize = \"default\",\n\tchildren,\n\t...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 25
+        },
+        {
+          "name": "SelectContent",
+          "params": [
+            "{\n\tclassName,\n\tchildren,\n\tposition = \"item-aligned\",\n\talign = \"center\",\n\t...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 36
+        },
+        {
+          "name": "SelectLabel",
+          "params": [
+            "{\n\tclassName,\n\t...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "SelectItem",
+          "params": [
+            "{\n\tclassName,\n\tchildren,\n\t...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 26
+        },
+        {
+          "name": "SelectSeparator",
+          "params": [
+            "{\n\tclassName,\n\t...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "SelectScrollUpButton",
+          "params": [
+            "{\n\tclassName,\n\t...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "SelectScrollDownButton",
+          "params": [
+            "{\n\tclassName,\n\t...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 17
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "cn",
+          "specifiers": [
+            "cn"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "CheckIcon",
+            "ChevronDownIcon",
+            "ChevronUpIcon"
+          ]
+        },
+        {
+          "source": "radix-ui",
+          "specifiers": [
+            "SelectPrimitive"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "* as React"
+          ]
+        }
+      ],
+      "exports": [
+        "Select",
+        "SelectContent",
+        "SelectGroup",
+        "SelectItem",
+        "SelectLabel",
+        "SelectScrollDownButton",
+        "SelectScrollUpButton",
+        "SelectSeparator",
+        "SelectTrigger",
+        "SelectValue"
+      ],
+      "totalLines": 188,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ui/slider.tsx": {
+      "filePath": "src/components/ui/slider.tsx",
+      "contentHash": "0649c2aee8299798b16bdc13cba1ddafe155d5e9a59cf2550dc8fbf6db47e1b2",
+      "functions": [
+        {
+          "name": "Slider",
+          "params": [
+            "{\n\tclassName,\n\tdefaultValue,\n\tvalue,\n\tmin = 0,\n\tmax = 100,\n\t...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 54
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "cn",
+          "specifiers": [
+            "cn"
+          ]
+        },
+        {
+          "source": "radix-ui",
+          "specifiers": [
+            "SliderPrimitive"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "* as React"
+          ]
+        }
+      ],
+      "exports": [
+        "Slider"
+      ],
+      "totalLines": 63,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ui/switch.tsx": {
+      "filePath": "src/components/ui/switch.tsx",
+      "contentHash": "2fc065f61ddcaee0de293293383f00b7623cd7d6cea14b947b5b754ed26c1083",
+      "functions": [
+        {
+          "name": "Switch",
+          "params": [
+            "{\n\tclassName,\n\tsize = \"default\",\n\t...props\n}"
+          ],
+          "exported": true,
+          "lineCount": 26
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "cn",
+          "specifiers": [
+            "cn"
+          ]
+        },
+        {
+          "source": "radix-ui",
+          "specifiers": [
+            "SwitchPrimitive"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "* as React"
+          ]
+        }
+      ],
+      "exports": [
+        "Switch"
+      ],
+      "totalLines": 33,
+      "hasStructuralAnalysis": true
+    },
+    "src/components/ui/textarea.tsx": {
+      "filePath": "src/components/ui/textarea.tsx",
+      "contentHash": "04e8912edd551793f0db5db9fe7b1ff9f117653574d03065d2131aeb2e959520",
+      "functions": [
+        {
+          "name": "Textarea",
+          "params": [
+            "{ className, ...props }"
+          ],
+          "exported": true,
+          "lineCount": 12
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "cn",
+          "specifiers": [
+            "cn"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "* as React"
+          ]
+        }
+      ],
+      "exports": [
+        "Textarea"
+      ],
+      "totalLines": 18,
+      "hasStructuralAnalysis": true
+    },
+    "src/db-collections/index.ts": {
+      "filePath": "src/db-collections/index.ts",
+      "contentHash": "31fd70ab1dbbcca48970a966321c6d5f07568856af43d8b7a9bcdb3605f1b035",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-db",
+          "specifiers": [
+            "createCollection",
+            "localOnlyCollectionOptions"
+          ]
+        },
+        {
+          "source": "zod",
+          "specifiers": [
+            "z"
+          ]
+        }
+      ],
+      "exports": [
+        "messagesCollection"
+      ],
+      "totalLines": 21,
+      "hasStructuralAnalysis": true
+    },
+    "src/db/index.ts": {
+      "filePath": "src/db/index.ts",
+      "contentHash": "3351ed4afe2152282b76e32b3c204798261966c070be0a39140f4ea8c678585b",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "drizzle-orm/node-postgres",
+          "specifiers": [
+            "drizzle"
+          ]
+        },
+        {
+          "source": "./schema.ts",
+          "specifiers": [
+            "* as schema"
+          ]
+        }
+      ],
+      "exports": [
+        "db"
+      ],
+      "totalLines": 8,
+      "hasStructuralAnalysis": true
+    },
+    "src/db/schema.ts": {
+      "filePath": "src/db/schema.ts",
+      "contentHash": "83fce9b0bef1b10ed62a5cae8b645869b7c4bec8cb47c8ccb377d363bab768ca",
+      "functions": [
+        {
+          "name": "createdAt",
+          "params": [],
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "updatedAt",
+          "params": [],
+          "exported": false,
+          "lineCount": 4
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "drizzle-orm",
+          "specifiers": [
+            "sql"
+          ]
+        },
+        {
+          "source": "drizzle-orm/pg-core",
+          "specifiers": [
+            "AnyPgColumn",
+            "bigint",
+            "boolean",
+            "check",
+            "date",
+            "index",
+            "integer",
+            "jsonb",
+            "pgEnum",
+            "pgTable",
+            "serial",
+            "text",
+            "timestamp",
+            "uniqueIndex",
+            "uuid"
+          ]
+        }
+      ],
+      "exports": [
+        "productStatusEnum",
+        "cartStatusEnum",
+        "inventoryReservationStatusEnum",
+        "inventoryMovementTypeEnum",
+        "orderStatusEnum",
+        "paymentStatusEnum",
+        "paymentAttemptStatusEnum",
+        "orderAddressTypeEnum",
+        "webhookEventStatusEnum",
+        "outboxEventStatusEnum",
+        "reviewStatusEnum",
+        "user",
+        "session",
+        "account",
+        "verification",
+        "todos",
+        "category",
+        "adminUserAudit",
+        "products",
+        "productTranslations",
+        "productVariants",
+        "productImages",
+        "carts",
+        "cartItems",
+        "wishlistItems",
+        "reviews",
+        "orders",
+        "orderItems",
+        "orderAddresses",
+        "orderEvents",
+        "paymentAttempts",
+        "paymentWebhookEvents",
+        "inventoryLocations",
+        "inventoryLots",
+        "inventoryReservations",
+        "inventoryReservationItems",
+        "inventoryMovements",
+        "outboxEvents"
+      ],
+      "totalLines": 939,
+      "hasStructuralAnalysis": true
+    },
+    "src/integrations/tanstack-query/devtools.tsx": {
+      "filePath": "src/integrations/tanstack-query/devtools.tsx",
+      "contentHash": "5ccfd52cad6886ccc9092a28c0b5e45d75bec720bce60d8d2986b438f45f045e",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-query-devtools",
+          "specifiers": [
+            "ReactQueryDevtoolsPanel"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 7,
+      "hasStructuralAnalysis": true
+    },
+    "src/integrations/tanstack-query/root-provider.tsx": {
+      "filePath": "src/integrations/tanstack-query/root-provider.tsx",
+      "contentHash": "441ef6ad857fabbf04a0e1a5cf8b212880a22e30972177279ad40174e2b5b278",
+      "functions": [
+        {
+          "name": "getContext",
+          "params": [],
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "TanstackQueryProvider",
+          "params": [],
+          "exported": true,
+          "lineCount": 1
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-query",
+          "specifiers": [
+            "QueryClient"
+          ]
+        }
+      ],
+      "exports": [
+        "getContext",
+        "TanstackQueryProvider"
+      ],
+      "totalLines": 11,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/admin-cache.functions.ts": {
+      "filePath": "src/lib/admin-cache.functions.ts",
+      "contentHash": "8949fadf3ca56071ace90c5b8abd71385d8224ac840276e14e1ad17907aab64e",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-start",
+          "specifiers": [
+            "createServerFn"
+          ]
+        },
+        {
+          "source": "@tanstack/react-start/server",
+          "specifiers": [
+            "getRequestHeaders"
+          ]
+        },
+        {
+          "source": "zod",
+          "specifiers": [
+            "z"
+          ]
+        },
+        {
+          "source": "#/lib/admin-cache.server",
+          "specifiers": [
+            "deleteAdminCacheKey",
+            "flushAdminCache",
+            "getAdminCacheOverview",
+            "invalidateAdminCatalogCache"
+          ]
+        },
+        {
+          "source": "#/lib/auth.server",
+          "specifiers": [
+            "requireStoreOwnerFromHeaders"
+          ]
+        }
+      ],
+      "exports": [
+        "getAdminCacheOverviewFn",
+        "invalidateAdminCatalogCacheFn",
+        "deleteAdminCacheKeyFn",
+        "flushAdminCacheFn"
+      ],
+      "totalLines": 44,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/admin-cache.server.ts": {
+      "filePath": "src/lib/admin-cache.server.ts",
+      "contentHash": "cc89d39d0c125444c9689023d2a6b3f2af432e1b03246506fa35833f67f25c61",
+      "functions": [
+        {
+          "name": "classifyCacheKey",
+          "params": [
+            "key"
+          ],
+          "returnType": "AdminCacheKeyKind",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "parseRedisMemoryInfo",
+          "params": [
+            "info"
+          ],
+          "returnType": "{\n\tmemoryUsedBytes: number | null;\n\tmemoryUsedHuman: string | null;\n}",
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "scanKeys",
+          "params": [
+            "client",
+            "pattern",
+            "limit"
+          ],
+          "returnType": "Promise<string[]>",
+          "exported": false,
+          "lineCount": 24
+        },
+        {
+          "name": "getAdminCacheOverview",
+          "params": [],
+          "returnType": "Promise<AdminCacheOverview>",
+          "exported": true,
+          "lineCount": 55
+        },
+        {
+          "name": "invalidateAdminCatalogCache",
+          "params": [],
+          "returnType": "Promise<{\n\tcatalogVersion: number;\n}>",
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "deleteAdminCacheKey",
+          "params": [
+            "key"
+          ],
+          "returnType": "Promise<{ deleted: true; key: string }>",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "flushAdminCache",
+          "params": [],
+          "returnType": "Promise<{ deletedCount: number }>",
+          "exported": true,
+          "lineCount": 14
+        }
+      ],
+      "classes": [
+        {
+          "name": "InvalidCacheKeyError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "imports": [
+        {
+          "source": "#/lib/cache.server",
+          "specifiers": [
+            "CATALOG_CACHE_TTL_SECONDS",
+            "deleteCachedKeys",
+            "invalidateCatalogCache"
+          ]
+        },
+        {
+          "source": "#/lib/redis.server",
+          "specifiers": [
+            "getConnectedRedis"
+          ]
+        }
+      ],
+      "exports": [
+        "InvalidCacheKeyError",
+        "getAdminCacheOverview",
+        "invalidateAdminCatalogCache",
+        "deleteAdminCacheKey",
+        "flushAdminCache"
+      ],
+      "totalLines": 180,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/admin-categories.server.ts": {
+      "filePath": "src/lib/admin-categories.server.ts",
+      "contentHash": "7fd14d19db9989f096e2cd14f00ec83826496044080720a33f96437d45d32370",
+      "functions": [
+        {
+          "name": "slugifyCategoryName",
+          "params": [
+            "name"
+          ],
+          "exported": true,
+          "lineCount": 10
+        },
+        {
+          "name": "getUniqueSlug",
+          "params": [
+            "name"
+          ],
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "matchesStatus",
+          "params": [
+            "record",
+            "status"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "matchesQuery",
+          "params": [
+            "record",
+            "query"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "listAdminCategories",
+          "params": [
+            "{\n\tquery,\n\tstatus,\n}"
+          ],
+          "exported": true,
+          "lineCount": 42
+        },
+        {
+          "name": "assertTopLevelCategory",
+          "params": [
+            "parentId"
+          ],
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "createAdminCategory",
+          "params": [
+            "{\n\tname,\n\tparentId,\n}"
+          ],
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "updateAdminCategory",
+          "params": [
+            "{\n\tid,\n\tname,\n\tparentId,\n\tisActive,\n}"
+          ],
+          "exported": true,
+          "lineCount": 36
+        },
+        {
+          "name": "deleteAdminCategory",
+          "params": [
+            "id"
+          ],
+          "exported": true,
+          "lineCount": 17
+        }
+      ],
+      "classes": [
+        {
+          "name": "CategoryNotFoundError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "CategoryHasChildrenError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "imports": [
+        {
+          "source": "drizzle-orm",
+          "specifiers": [
+            "asc",
+            "eq"
+          ]
+        },
+        {
+          "source": "#/db",
+          "specifiers": [
+            "db"
+          ]
+        },
+        {
+          "source": "#/db/schema",
+          "specifiers": [
+            "category"
+          ]
+        },
+        {
+          "source": "#/lib/cache.server",
+          "specifiers": [
+            "invalidateCatalogCache"
+          ]
+        }
+      ],
+      "exports": [
+        "CategoryNotFoundError",
+        "CategoryHasChildrenError",
+        "slugifyCategoryName",
+        "listAdminCategories",
+        "createAdminCategory",
+        "updateAdminCategory",
+        "deleteAdminCategory"
+      ],
+      "totalLines": 181,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/admin-inventory.functions.ts": {
+      "filePath": "src/lib/admin-inventory.functions.ts",
+      "contentHash": "d78b1e6c585d1d552ca71e6260799c3bb58256b9b5d646227b344db8afa23010",
+      "functions": [
+        {
+          "name": "mapAdminInventoryError",
+          "params": [
+            "error"
+          ],
+          "returnType": "Response | null",
+          "exported": false,
+          "lineCount": 19
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-start",
+          "specifiers": [
+            "createServerFn"
+          ]
+        },
+        {
+          "source": "@tanstack/react-start/server",
+          "specifiers": [
+            "getRequestHeaders"
+          ]
+        },
+        {
+          "source": "zod",
+          "specifiers": [
+            "z"
+          ]
+        },
+        {
+          "source": "#/lib/admin-inventory.server",
+          "specifiers": [
+            "adjustInventoryLot",
+            "createInventoryLocation",
+            "listAdminInventory",
+            "receiveInventoryLot",
+            "setInventoryLotQuarantine"
+          ]
+        },
+        {
+          "source": "#/lib/auth.server",
+          "specifiers": [
+            "requireStoreOwnerFromHeaders"
+          ]
+        }
+      ],
+      "exports": [
+        "listAdminInventoryFn",
+        "createInventoryLocationFn",
+        "receiveInventoryLotFn",
+        "adjustInventoryLotFn",
+        "setInventoryLotQuarantineFn"
+      ],
+      "totalLines": 143,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/admin-inventory.server.ts": {
+      "filePath": "src/lib/admin-inventory.server.ts",
+      "contentHash": "98930e847eba915c7ed87a8e181be9790a794df0cb91a2f36bfe3c8c85d09573",
+      "functions": [
+        {
+          "name": "listAdminInventory",
+          "params": [
+            "{\n\tquery = \"\",\n\tquarantine = \"all\",\n}"
+          ],
+          "returnType": "Promise<{\n\tlots: AdminInventoryLot[];\n\tlocations: AdminInventoryLocationOption[];\n\tvariants: AdminInventoryVariantOption[];\n}>",
+          "exported": true,
+          "lineCount": 101
+        },
+        {
+          "name": "createInventoryLocation",
+          "params": [
+            "input"
+          ],
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "receiveInventoryLot",
+          "params": [
+            "input"
+          ],
+          "exported": true,
+          "lineCount": 72
+        },
+        {
+          "name": "adjustInventoryLot",
+          "params": [
+            "input"
+          ],
+          "exported": true,
+          "lineCount": 65
+        },
+        {
+          "name": "setInventoryLotQuarantine",
+          "params": [
+            "input"
+          ],
+          "exported": true,
+          "lineCount": 23
+        }
+      ],
+      "classes": [
+        {
+          "name": "AdminInventoryLotNotFoundError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "AdminInventoryVariantNotFoundError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "AdminInventoryLocationNotFoundError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "InvalidInventoryAdjustmentError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "imports": [
+        {
+          "source": "drizzle-orm",
+          "specifiers": [
+            "and",
+            "asc",
+            "eq",
+            "ilike",
+            "or",
+            "SQL"
+          ]
+        },
+        {
+          "source": "#/db",
+          "specifiers": [
+            "db"
+          ]
+        },
+        {
+          "source": "#/db/schema",
+          "specifiers": [
+            "inventoryLocations",
+            "inventoryLots",
+            "inventoryMovements",
+            "productTranslations",
+            "productVariants"
+          ]
+        },
+        {
+          "source": "#/lib/cache.server",
+          "specifiers": [
+            "invalidateCatalogCache"
+          ]
+        }
+      ],
+      "exports": [
+        "AdminInventoryLotNotFoundError",
+        "AdminInventoryVariantNotFoundError",
+        "AdminInventoryLocationNotFoundError",
+        "InvalidInventoryAdjustmentError",
+        "listAdminInventory",
+        "createInventoryLocation",
+        "receiveInventoryLot",
+        "adjustInventoryLot",
+        "setInventoryLotQuarantine"
+      ],
+      "totalLines": 360,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/admin-orders.functions.ts": {
+      "filePath": "src/lib/admin-orders.functions.ts",
+      "contentHash": "c9595dbfdf3a0f5e37b4facc4de4d53983f01aa8d464fe05dcd1174b0aef8d54",
+      "functions": [
+        {
+          "name": "adminOrderErrorResponse",
+          "params": [
+            "error"
+          ],
+          "returnType": "Response | null",
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-start",
+          "specifiers": [
+            "createServerFn"
+          ]
+        },
+        {
+          "source": "@tanstack/react-start/server",
+          "specifiers": [
+            "getRequestHeaders"
+          ]
+        },
+        {
+          "source": "zod",
+          "specifiers": [
+            "z"
+          ]
+        },
+        {
+          "source": "#/lib/admin-orders.server",
+          "specifiers": [
+            "advanceAdminOrderStatus",
+            "cancelAdminOrder",
+            "listAdminOrders"
+          ]
+        },
+        {
+          "source": "#/lib/auth.server",
+          "specifiers": [
+            "requireStoreOwnerFromHeaders"
+          ]
+        }
+      ],
+      "exports": [
+        "adminOrderErrorResponse",
+        "listAdminOrdersFn",
+        "advanceAdminOrderStatusFn",
+        "cancelAdminOrderFn"
+      ],
+      "totalLines": 98,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/admin-orders.server.ts": {
+      "filePath": "src/lib/admin-orders.server.ts",
+      "contentHash": "e1ccc0c60040c6822ce4e0b4e267d1af81ff1a15656cde58d28118f4ecb9a761",
+      "functions": [
+        {
+          "name": "listAdminOrders",
+          "params": [
+            "{\n\tquery = \"\",\n\tstatus = \"all\",\n\tpage = 1,\n\tpageSize = 20,\n}"
+          ],
+          "returnType": "Promise<AdminOrderListResult>",
+          "exported": true,
+          "lineCount": 164
+        },
+        {
+          "name": "advanceAdminOrderStatus",
+          "params": [
+            "{\n\torderId,\n\ttoStatus,\n\tactorUserId,\n\tnote,\n}"
+          ],
+          "exported": true,
+          "lineCount": 112
+        },
+        {
+          "name": "cancelAdminOrder",
+          "params": [
+            "{\n\torderId,\n\tactorUserId,\n\tnote,\n}"
+          ],
+          "exported": true,
+          "lineCount": 139
+        }
+      ],
+      "classes": [
+        {
+          "name": "AdminOrderNotFoundError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "InvalidOrderTransitionError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "imports": [
+        {
+          "source": "drizzle-orm",
+          "specifiers": [
+            "and",
+            "asc",
+            "count",
+            "desc",
+            "eq",
+            "ilike",
+            "inArray",
+            "or",
+            "SQL"
+          ]
+        },
+        {
+          "source": "#/db",
+          "specifiers": [
+            "db"
+          ]
+        },
+        {
+          "source": "#/db/schema",
+          "specifiers": [
+            "inventoryReservations",
+            "orderAddresses",
+            "orderEvents",
+            "orderItems",
+            "orders",
+            "paymentAttempts"
+          ]
+        },
+        {
+          "source": "#/lib/cache.server",
+          "specifiers": [
+            "invalidateCatalogCache"
+          ]
+        },
+        {
+          "source": "#/lib/inventory.server",
+          "specifiers": [
+            "allocateInventoryReservationInTransaction",
+            "releaseInventoryReservationInTransaction"
+          ]
+        },
+        {
+          "source": "#/lib/order-display",
+          "specifiers": [
+            "FulfillmentTargetStatus",
+            "OrderStatus",
+            "PaymentStatus",
+            "ReservationStatus"
+          ]
+        },
+        {
+          "source": "#/lib/order-email",
+          "specifiers": [
+            "sendOrderCancellationEmail",
+            "sendOrderFulfillmentEmail"
+          ]
+        },
+        {
+          "source": "#/lib/orders.server",
+          "specifiers": [
+            "CustomerOrderAddress",
+            "CustomerOrderItem"
+          ]
+        },
+        {
+          "source": "#/lib/stripe",
+          "specifiers": [
+            "getStripe"
+          ]
+        }
+      ],
+      "exports": [
+        "AdminOrderNotFoundError",
+        "InvalidOrderTransitionError",
+        "listAdminOrders",
+        "advanceAdminOrderStatus",
+        "cancelAdminOrder"
+      ],
+      "totalLines": 517,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/admin-products.functions.ts": {
+      "filePath": "src/lib/admin-products.functions.ts",
+      "contentHash": "1b07fdf73549bfdfceadc52430e74de3cf59213c91a25f92e9301d9e767bcc17",
+      "functions": [
+        {
+          "name": "mapAdminProductError",
+          "params": [
+            "error"
+          ],
+          "returnType": "Response | null",
+          "exported": false,
+          "lineCount": 23
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-start",
+          "specifiers": [
+            "createServerFn"
+          ]
+        },
+        {
+          "source": "@tanstack/react-start/server",
+          "specifiers": [
+            "getRequestHeaders"
+          ]
+        },
+        {
+          "source": "zod",
+          "specifiers": [
+            "z"
+          ]
+        },
+        {
+          "source": "#/lib/admin-products.server",
+          "specifiers": [
+            "addAdminProductImage",
+            "createAdminProduct",
+            "createAdminVariant",
+            "deleteAdminProductImage",
+            "listAdminProducts",
+            "setAdminProductPrimaryImage",
+            "updateAdminProduct",
+            "updateAdminVariant"
+          ]
+        },
+        {
+          "source": "#/lib/auth.server",
+          "specifiers": [
+            "requireStoreOwnerFromHeaders"
+          ]
+        }
+      ],
+      "exports": [
+        "listAdminProductsFn",
+        "createAdminProductFn",
+        "updateAdminProductFn",
+        "createAdminVariantFn",
+        "updateAdminVariantFn",
+        "addAdminProductImageFn",
+        "setAdminProductPrimaryImageFn",
+        "deleteAdminProductImageFn"
+      ],
+      "totalLines": 207,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/admin-products.server.ts": {
+      "filePath": "src/lib/admin-products.server.ts",
+      "contentHash": "a0f8e863f02614bf8891d59e53bcaab876077035129d1429f29623a87b3bf103",
+      "functions": [
+        {
+          "name": "slugifyProductName",
+          "params": [
+            "name"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "listAdminProducts",
+          "params": [
+            "{\n\tquery = \"\",\n\tstatus = \"all\",\n}"
+          ],
+          "returnType": "Promise<{\n\tproducts: AdminProduct[];\n\tcategories: AdminProductCategoryOption[];\n}>",
+          "exported": true,
+          "lineCount": 130
+        },
+        {
+          "name": "createAdminProduct",
+          "params": [
+            "input"
+          ],
+          "exported": true,
+          "lineCount": 41
+        },
+        {
+          "name": "updateAdminProduct",
+          "params": [
+            "input"
+          ],
+          "exported": true,
+          "lineCount": 73
+        },
+        {
+          "name": "createAdminVariant",
+          "params": [
+            "input"
+          ],
+          "exported": true,
+          "lineCount": 40
+        },
+        {
+          "name": "updateAdminVariant",
+          "params": [
+            "input"
+          ],
+          "exported": true,
+          "lineCount": 35
+        },
+        {
+          "name": "addAdminProductImage",
+          "params": [
+            "input"
+          ],
+          "exported": true,
+          "lineCount": 66
+        },
+        {
+          "name": "setAdminProductPrimaryImage",
+          "params": [
+            "input"
+          ],
+          "exported": true,
+          "lineCount": 40
+        },
+        {
+          "name": "deleteAdminProductImage",
+          "params": [
+            "input"
+          ],
+          "exported": true,
+          "lineCount": 44
+        }
+      ],
+      "classes": [
+        {
+          "name": "AdminProductNotFoundError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "AdminVariantNotFoundError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "AdminProductImageNotFoundError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "imports": [
+        {
+          "source": "drizzle-orm",
+          "specifiers": [
+            "and",
+            "asc",
+            "desc",
+            "eq",
+            "ilike",
+            "inArray",
+            "or",
+            "SQL"
+          ]
+        },
+        {
+          "source": "#/db",
+          "specifiers": [
+            "db"
+          ]
+        },
+        {
+          "source": "#/db/schema",
+          "specifiers": [
+            "category",
+            "productImages",
+            "products",
+            "productTranslations",
+            "productVariants"
+          ]
+        },
+        {
+          "source": "#/lib/cache.server",
+          "specifiers": [
+            "invalidateCatalogCache"
+          ]
+        }
+      ],
+      "exports": [
+        "AdminProductNotFoundError",
+        "AdminVariantNotFoundError",
+        "AdminProductImageNotFoundError",
+        "slugifyProductName",
+        "listAdminProducts",
+        "createAdminProduct",
+        "updateAdminProduct",
+        "createAdminVariant",
+        "updateAdminVariant",
+        "addAdminProductImage",
+        "setAdminProductPrimaryImage",
+        "deleteAdminProductImage"
+      ],
+      "totalLines": 568,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/admin-users.functions.ts": {
+      "filePath": "src/lib/admin-users.functions.ts",
+      "contentHash": "dfbe8d1615d85cb75f83037d25b927dbf59c345efe1a791ffaf4b94b7673ae9a",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-start",
+          "specifiers": [
+            "createServerFn"
+          ]
+        },
+        {
+          "source": "@tanstack/react-start/server",
+          "specifiers": [
+            "getRequestHeaders"
+          ]
+        },
+        {
+          "source": "zod",
+          "specifiers": [
+            "z"
+          ]
+        },
+        {
+          "source": "#/lib/admin-users.server",
+          "specifiers": [
+            "getAdminDashboardStats",
+            "getAdminUserDetail",
+            "getAdminUserSummary",
+            "listAdminUsers",
+            "setAdminUserActive",
+            "updateAdminUserName"
+          ]
+        },
+        {
+          "source": "#/lib/auth.server",
+          "specifiers": [
+            "requireStoreOwnerFromHeaders"
+          ]
+        }
+      ],
+      "exports": [
+        "getAdminUserSummaryFn",
+        "getAdminDashboardStatsFn",
+        "listAdminUsersFn",
+        "getAdminUserDetailFn",
+        "updateAdminUserNameFn",
+        "setAdminUserActiveFn"
+      ],
+      "totalLines": 83,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/admin-users.server.ts": {
+      "filePath": "src/lib/admin-users.server.ts",
+      "contentHash": "6838749a44f93c264cca1d2d8c2f04f416e930ed7dc4ef8263ecb2f53036e37c",
+      "functions": [
+        {
+          "name": "getStoreOwnerId",
+          "params": [],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "escapeLike",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "getMemberConditions",
+          "params": [
+            "input"
+          ],
+          "exported": false,
+          "lineCount": 20
+        },
+        {
+          "name": "assertManageableMember",
+          "params": [
+            "member"
+          ],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "getAdminDashboardStats",
+          "params": [],
+          "exported": true,
+          "lineCount": 53
+        },
+        {
+          "name": "getAdminUserSummary",
+          "params": [],
+          "exported": true,
+          "lineCount": 14
+        },
+        {
+          "name": "listAdminUsers",
+          "params": [
+            "input"
+          ],
+          "exported": true,
+          "lineCount": 50
+        },
+        {
+          "name": "getAdminUserDetail",
+          "params": [
+            "targetUserId"
+          ],
+          "exported": true,
+          "lineCount": 39
+        },
+        {
+          "name": "updateAdminUserName",
+          "params": [
+            "{\n\tactorUserId,\n\ttargetUserId,\n\tname,\n}"
+          ],
+          "exported": true,
+          "lineCount": 38
+        },
+        {
+          "name": "setAdminUserActive",
+          "params": [
+            "{\n\tactorUserId,\n\ttargetUserId,\n\tactive,\n\treason,\n}"
+          ],
+          "exported": true,
+          "lineCount": 69
+        }
+      ],
+      "classes": [
+        {
+          "name": "AdminUserNotFoundError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "imports": [
+        {
+          "source": "drizzle-orm",
+          "specifiers": [
+            "and",
+            "count",
+            "desc",
+            "eq",
+            "ilike",
+            "isNull",
+            "ne",
+            "or",
+            "sql",
+            "sum"
+          ]
+        },
+        {
+          "source": "#/db",
+          "specifiers": [
+            "db"
+          ]
+        },
+        {
+          "source": "#/db/schema",
+          "specifiers": [
+            "adminUserAudit",
+            "inventoryLots",
+            "orders",
+            "products",
+            "session",
+            "user"
+          ]
+        },
+        {
+          "source": "#/lib/admin-user-email",
+          "specifiers": [
+            "sendMemberStatusEmail"
+          ]
+        }
+      ],
+      "exports": [
+        "AdminUserNotFoundError",
+        "getAdminDashboardStats",
+        "getAdminUserSummary",
+        "listAdminUsers",
+        "getAdminUserDetail",
+        "updateAdminUserName",
+        "setAdminUserActive"
+      ],
+      "totalLines": 352,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/auth-rate-limit.ts": {
+      "filePath": "src/lib/auth-rate-limit.ts",
+      "contentHash": "89c3ae42a9c78c0b756b50094c0c62a9cfafe9829fee73842dadb5d41a790143",
+      "functions": [
+        {
+          "name": "validateRule",
+          "params": [
+            "rule"
+          ],
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "consumeRateLimit",
+          "params": [
+            "key",
+            "rule"
+          ],
+          "returnType": "Promise<RateLimitResult>",
+          "exported": true,
+          "lineCount": 30
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "better-auth",
+          "specifiers": [
+            "BetterAuthRateLimitStorage"
+          ]
+        },
+        {
+          "source": "#/lib/redis.server",
+          "specifiers": [
+            "getConnectedRedis"
+          ]
+        }
+      ],
+      "exports": [
+        "consumeRateLimit",
+        "redisRateLimitStorage"
+      ],
+      "totalLines": 89,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/cache.server.ts": {
+      "filePath": "src/lib/cache.server.ts",
+      "contentHash": "5205c20b3b5ef01504bea83ed95659f5cbd3544b6ddbccf62be055e0200a455f",
+      "functions": [
+        {
+          "name": "getCatalogProductsCacheKey",
+          "params": [
+            "version"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "getCatalogProductDetailCacheKey",
+          "params": [
+            "version",
+            "slug"
+          ],
+          "returnType": "string",
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "getCachedJson",
+          "params": [
+            "key"
+          ],
+          "returnType": "Promise<T | null>",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "setCachedJson",
+          "params": [
+            "key",
+            "value",
+            "ttlSeconds"
+          ],
+          "returnType": "Promise<void>",
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "deleteCachedKeys",
+          "params": [
+            "...keys"
+          ],
+          "returnType": "Promise<void>",
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "getCatalogCacheVersion",
+          "params": [],
+          "returnType": "Promise<string | null>",
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "getCachedCatalogValue",
+          "params": [
+            "buildKey",
+            "ttlSeconds",
+            "load"
+          ],
+          "returnType": "Promise<T>",
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "invalidateCatalogCache",
+          "params": [],
+          "returnType": "Promise<void>",
+          "exported": true,
+          "lineCount": 10
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "#/lib/redis.server",
+          "specifiers": [
+            "getConnectedRedis"
+          ]
+        }
+      ],
+      "exports": [
+        "CATALOG_CACHE_TTL_SECONDS",
+        "getCatalogProductsCacheKey",
+        "getCatalogProductDetailCacheKey",
+        "getCachedJson",
+        "setCachedJson",
+        "deleteCachedKeys",
+        "getCachedCatalogValue",
+        "invalidateCatalogCache"
+      ],
+      "totalLines": 104,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/cart.functions.ts": {
+      "filePath": "src/lib/cart.functions.ts",
+      "contentHash": "b2ed6577b836d868958c508d1e7c3d938bbf7ddcb281176c669ec3ae2b56a31a",
+      "functions": [
+        {
+          "name": "cartErrorResponse",
+          "params": [
+            "error"
+          ],
+          "returnType": "Response | null",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "mapServerCartToClient",
+          "params": [
+            "cart"
+          ],
+          "returnType": "ClientCartLine[]",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-start",
+          "specifiers": [
+            "createServerFn"
+          ]
+        },
+        {
+          "source": "@tanstack/react-start/server",
+          "specifiers": [
+            "getRequestHeaders"
+          ]
+        },
+        {
+          "source": "zod",
+          "specifiers": [
+            "z"
+          ]
+        },
+        {
+          "source": "#/lib/auth.server",
+          "specifiers": [
+            "requireMemberFromHeaders"
+          ]
+        },
+        {
+          "source": "#/lib/cart.server",
+          "specifiers": [
+            "clearCart",
+            "getOrCreateCart",
+            "mergeGuestCart",
+            "ServerCart",
+            "ServerCartLine",
+            "upsertCartLines"
+          ]
+        }
+      ],
+      "exports": [
+        "getCartFn",
+        "upsertCartFn",
+        "clearCartFn",
+        "mergeGuestCartFn",
+        "mapServerCartToClient"
+      ],
+      "totalLines": 85,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/cart.server.ts": {
+      "filePath": "src/lib/cart.server.ts",
+      "contentHash": "ee40faba59c0198ec19e9fdd96c452e19b5a030c1635eee6124c733663507933",
+      "functions": [
+        {
+          "name": "getCartExpiry",
+          "params": [
+            "isGuest"
+          ],
+          "returnType": "Date",
+          "exported": false,
+          "lineCount": 6
+        },
+        {
+          "name": "hashGuestToken",
+          "params": [
+            "token"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "getOrCreateCart",
+          "params": [
+            "input"
+          ],
+          "returnType": "Promise<ServerCart>",
+          "exported": true,
+          "lineCount": 62
+        },
+        {
+          "name": "loadCartLines",
+          "params": [
+            "tx",
+            "cartId"
+          ],
+          "returnType": "Promise<ServerCartLine[]>",
+          "exported": false,
+          "lineCount": 51
+        },
+        {
+          "name": "getCartById",
+          "params": [
+            "cartId"
+          ],
+          "returnType": "Promise<ServerCart | null>",
+          "exported": true,
+          "lineCount": 16
+        },
+        {
+          "name": "upsertCartLines",
+          "params": [
+            "input"
+          ],
+          "returnType": "Promise<ServerCart>",
+          "exported": true,
+          "lineCount": 97
+        },
+        {
+          "name": "mergeGuestCart",
+          "params": [
+            "input"
+          ],
+          "returnType": "Promise<ServerCart>",
+          "exported": true,
+          "lineCount": 92
+        },
+        {
+          "name": "clearCart",
+          "params": [
+            "cartId"
+          ],
+          "returnType": "Promise<void>",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "getCartLines",
+          "params": [
+            "cartId"
+          ],
+          "returnType": "Promise<ServerCartLine[]>",
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [
+        {
+          "name": "CartNotFoundError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "CartVariantUnavailableError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "imports": [
+        {
+          "source": "node:crypto",
+          "specifiers": [
+            "createHash"
+          ]
+        },
+        {
+          "source": "drizzle-orm",
+          "specifiers": [
+            "and",
+            "ExtractTablesWithRelations",
+            "eq",
+            "inArray",
+            "sql"
+          ]
+        },
+        {
+          "source": "drizzle-orm/node-postgres",
+          "specifiers": [
+            "NodePgTransaction"
+          ]
+        },
+        {
+          "source": "#/db",
+          "specifiers": [
+            "db"
+          ]
+        },
+        {
+          "source": "#/db/schema",
+          "specifiers": [
+            "* as schema"
+          ]
+        },
+        {
+          "source": "#/db/schema",
+          "specifiers": [
+            "cartItems",
+            "carts",
+            "products",
+            "productTranslations",
+            "productVariants"
+          ]
+        }
+      ],
+      "exports": [
+        "CartNotFoundError",
+        "CartVariantUnavailableError",
+        "getOrCreateCart",
+        "getCartById",
+        "upsertCartLines",
+        "mergeGuestCart",
+        "clearCart",
+        "getCartLines"
+      ],
+      "totalLines": 412,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/cart.ts": {
+      "filePath": "src/lib/cart.ts",
+      "contentHash": "0003aac65646d625ae9b0ec1e4c42d22de6fcf22f7fe9fc8a60ef1588b0a0b7b",
+      "functions": [
+        {
+          "name": "isCartLine",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "readCart",
+          "params": [],
+          "returnType": "CartLine[]",
+          "exported": true,
+          "lineCount": 12
+        },
+        {
+          "name": "writeCart",
+          "params": [
+            "lines"
+          ],
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "cartCount",
+          "params": [
+            "lines"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "cartTotal",
+          "params": [
+            "lines"
+          ],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "formatPrice",
+          "params": [
+            "amount",
+            "currency"
+          ],
+          "exported": true,
+          "lineCount": 11
+        },
+        {
+          "name": "getGuestToken",
+          "params": [],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "useCart",
+          "params": [],
+          "exported": true,
+          "lineCount": 195
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useCallback",
+            "useEffect",
+            "useRef",
+            "useState"
+          ]
+        },
+        {
+          "source": "#/lib/auth.functions",
+          "specifiers": [
+            "getAuthContext"
+          ]
+        },
+        {
+          "source": "#/lib/cart.functions",
+          "specifiers": [
+            "clearCartFn",
+            "getCartFn",
+            "mergeGuestCartFn",
+            "upsertCartFn"
+          ]
+        }
+      ],
+      "exports": [
+        "MAX_CART_QUANTITY",
+        "readCart",
+        "writeCart",
+        "cartCount",
+        "cartTotal",
+        "formatPrice",
+        "useCart"
+      ],
+      "totalLines": 291,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/catalog.functions.ts": {
+      "filePath": "src/lib/catalog.functions.ts",
+      "contentHash": "385703f8a6214a2db2adad5b37fcd4d35dbdddc3226b230ef06acf27bfbf407e",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-start",
+          "specifiers": [
+            "createServerFn"
+          ]
+        },
+        {
+          "source": "zod",
+          "specifiers": [
+            "z"
+          ]
+        },
+        {
+          "source": "#/lib/catalog.server",
+          "specifiers": [
+            "getProductDetailBySlug",
+            "listStorefrontProducts"
+          ]
+        }
+      ],
+      "exports": [
+        "listStorefrontProductsFn",
+        "getProductDetailBySlugFn"
+      ],
+      "totalLines": 26,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/catalog.server.ts": {
+      "filePath": "src/lib/catalog.server.ts",
+      "contentHash": "697e51cfa197944d82d93446cf77e3bf17fd3efb1d05dcc6d16a735b95ea9a49",
+      "functions": [
+        {
+          "name": "listStorefrontProducts",
+          "params": [],
+          "returnType": "Promise<StorefrontProduct[]>",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "loadStorefrontProductsFromDb",
+          "params": [],
+          "returnType": "Promise<StorefrontProduct[]>",
+          "exported": false,
+          "lineCount": 153
+        },
+        {
+          "name": "getProductDetailBySlug",
+          "params": [
+            "slug"
+          ],
+          "returnType": "Promise<StorefrontProductDetail | null>",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "loadProductDetailBySlugFromDb",
+          "params": [
+            "slug"
+          ],
+          "returnType": "Promise<StorefrontProductDetail | null>",
+          "exported": false,
+          "lineCount": 300
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "drizzle-orm",
+          "specifiers": [
+            "and",
+            "asc",
+            "desc",
+            "eq",
+            "gte",
+            "inArray",
+            "isNull",
+            "ne",
+            "or",
+            "sql"
+          ]
+        },
+        {
+          "source": "#/db",
+          "specifiers": [
+            "db"
+          ]
+        },
+        {
+          "source": "#/db/schema",
+          "specifiers": [
+            "category",
+            "inventoryLots",
+            "productImages",
+            "products",
+            "productTranslations",
+            "productVariants"
+          ]
+        },
+        {
+          "source": "#/lib/cache.server",
+          "specifiers": [
+            "CATALOG_CACHE_TTL_SECONDS",
+            "getCachedCatalogValue",
+            "getCatalogProductDetailCacheKey",
+            "getCatalogProductsCacheKey"
+          ]
+        },
+        {
+          "source": "#/lib/reviews.server",
+          "specifiers": [
+            "getReviewSummariesForProducts"
+          ]
+        }
+      ],
+      "exports": [
+        "listStorefrontProducts",
+        "getProductDetailBySlug"
+      ],
+      "totalLines": 599,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/checkout.functions.ts": {
+      "filePath": "src/lib/checkout.functions.ts",
+      "contentHash": "3214162cb4c05fb0950c679581a2b50f9b09cad3762dd4cd3484d705729d11d5",
+      "functions": [
+        {
+          "name": "checkoutErrorResponse",
+          "params": [
+            "error"
+          ],
+          "returnType": "Response | null",
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-start",
+          "specifiers": [
+            "createServerFn"
+          ]
+        },
+        {
+          "source": "@tanstack/react-start/server",
+          "specifiers": [
+            "getRequestHeaders"
+          ]
+        },
+        {
+          "source": "zod",
+          "specifiers": [
+            "z"
+          ]
+        },
+        {
+          "source": "#/lib/auth.server",
+          "specifiers": [
+            "requireMemberFromHeaders"
+          ]
+        },
+        {
+          "source": "#/lib/checkout.server",
+          "specifiers": [
+            "startCheckout"
+          ]
+        },
+        {
+          "source": "#/lib/orders.server",
+          "specifiers": [
+            "getLatestCustomerShippingAddress"
+          ]
+        },
+        {
+          "source": "#/lib/payments.server",
+          "specifiers": [
+            "createPaymentAttempt"
+          ]
+        }
+      ],
+      "exports": [
+        "addressSchema",
+        "checkoutInputSchema",
+        "checkoutErrorResponse",
+        "getSavedShippingAddressFn",
+        "checkoutCartFn"
+      ],
+      "totalLines": 104,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/checkout.server.ts": {
+      "filePath": "src/lib/checkout.server.ts",
+      "contentHash": "6c2d1e87cf94c0119b83021fd18a76236711946e24f4272fe15bd0a646b1cd39",
+      "functions": [
+        {
+          "name": "scopeCheckoutIdempotencyKey",
+          "params": [
+            "customerUserId",
+            "key"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "newOrderNumber",
+          "params": [],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "startCheckout",
+          "params": [
+            "input"
+          ],
+          "returnType": "Promise<StartCheckoutResult>",
+          "exported": true,
+          "lineCount": 177
+        }
+      ],
+      "classes": [
+        {
+          "name": "EmptyCartError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "VariantUnavailableError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "MixedCurrencyError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "OrderNotFoundError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "imports": [
+        {
+          "source": "drizzle-orm",
+          "specifiers": [
+            "and",
+            "eq",
+            "inArray",
+            "sql"
+          ]
+        },
+        {
+          "source": "#/db",
+          "specifiers": [
+            "db"
+          ]
+        },
+        {
+          "source": "#/db/schema",
+          "specifiers": [
+            "inventoryReservations",
+            "orderAddresses",
+            "orderEvents",
+            "orderItems",
+            "orders",
+            "products",
+            "productTranslations",
+            "productVariants"
+          ]
+        },
+        {
+          "source": "#/lib/cache.server",
+          "specifiers": [
+            "invalidateCatalogCache"
+          ]
+        },
+        {
+          "source": "#/lib/inventory.server",
+          "specifiers": [
+            "reserveOrderInventoryInTransaction"
+          ]
+        },
+        {
+          "source": "#/lib/shipping",
+          "specifiers": [
+            "calculateShippingAmount"
+          ]
+        }
+      ],
+      "exports": [
+        "EmptyCartError",
+        "VariantUnavailableError",
+        "MixedCurrencyError",
+        "OrderNotFoundError",
+        "startCheckout"
+      ],
+      "totalLines": 264,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/email.ts": {
+      "filePath": "src/lib/email.ts",
+      "contentHash": "a7fc3a7cd6b3e5fac0f1a55b011815dbc8f1c1d28beaa55e4e154952d0bc3640",
+      "functions": [
+        {
+          "name": "getResend",
+          "params": [],
+          "returnType": "Resend",
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "formatFrom",
+          "params": [
+            "value"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "sendContactEmail",
+          "params": [
+            "{\n\tname,\n\temail,\n\tmessage,\n}"
+          ],
+          "exported": true,
+          "lineCount": 66
+        },
+        {
+          "name": "escapeHtml",
+          "params": [
+            "str"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 8
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "resend",
+          "specifiers": [
+            "Resend"
+          ]
+        }
+      ],
+      "exports": [
+        "sendContactEmail"
+      ],
+      "totalLines": 106,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/inventory.server.ts": {
+      "filePath": "src/lib/inventory.server.ts",
+      "contentHash": "3298c699214aa71ea999ec5d30473ca012629953afe8e53859d685cc32d29cda",
+      "functions": [
+        {
+          "name": "validateReservationTtl",
+          "params": [
+            "expiresInMs"
+          ],
+          "exported": false,
+          "lineCount": 11
+        },
+        {
+          "name": "assertPositiveQuantity",
+          "params": [
+            "value",
+            "label"
+          ],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "lockOrder",
+          "params": [
+            "tx",
+            "orderId"
+          ],
+          "returnType": "Promise<OrderStockRow>",
+          "exported": false,
+          "lineCount": 18
+        },
+        {
+          "name": "getReservationSnapshot",
+          "params": [
+            "tx",
+            "reservation",
+            "changed"
+          ],
+          "returnType": "Promise<InventoryReservationResult>",
+          "exported": false,
+          "lineCount": 28
+        },
+        {
+          "name": "getReservationLines",
+          "params": [
+            "tx",
+            "reservationId"
+          ],
+          "exported": false,
+          "lineCount": 13
+        },
+        {
+          "name": "lockReservationAndOrder",
+          "params": [
+            "tx",
+            "reservationId"
+          ],
+          "exported": false,
+          "lineCount": 26
+        },
+        {
+          "name": "releaseLockedReservation",
+          "params": [
+            "tx",
+            "reservation",
+            "{\n\t\treason,\n\t\tactorUserId,\n\t\tnow,\n\t}"
+          ],
+          "exported": false,
+          "lineCount": 107
+        },
+        {
+          "name": "reserveOrderInventory",
+          "params": [
+            "orderId",
+            "options"
+          ],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "reserveOrderInventoryInTransaction",
+          "params": [
+            "tx",
+            "orderId",
+            "options"
+          ],
+          "exported": true,
+          "lineCount": 172
+        },
+        {
+          "name": "commitInventoryReservation",
+          "params": [
+            "reservationId"
+          ],
+          "exported": true,
+          "lineCount": 5
+        },
+        {
+          "name": "commitInventoryReservationInTransaction",
+          "params": [
+            "tx",
+            "reservationId"
+          ],
+          "exported": true,
+          "lineCount": 58
+        },
+        {
+          "name": "allocateInventoryReservation",
+          "params": [
+            "reservationId",
+            "actorUserId"
+          ],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "allocateInventoryReservationInTransaction",
+          "params": [
+            "tx",
+            "reservationId",
+            "actorUserId"
+          ],
+          "exported": true,
+          "lineCount": 106
+        },
+        {
+          "name": "releaseInventoryReservation",
+          "params": [
+            "reservationId",
+            "options"
+          ],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "releaseInventoryReservationInTransaction",
+          "params": [
+            "tx",
+            "reservationId",
+            "options"
+          ],
+          "exported": true,
+          "lineCount": 32
+        },
+        {
+          "name": "expireInventoryReservation",
+          "params": [
+            "reservationId"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "expireInventoryReservationInTransaction",
+          "params": [
+            "tx",
+            "reservationId"
+          ],
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "classes": [
+        {
+          "name": "InventoryOrderNotFoundError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "InventoryOrderNotReservableError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "InventoryOrderHasNoItemsError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "InventoryOrderLineUnavailableError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "InsufficientInventoryError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [
+            "available",
+            "requested",
+            "variantId"
+          ],
+          "exported": true,
+          "lineCount": 15
+        },
+        {
+          "name": "InventoryReservationNotFoundError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "InventoryReservationStateError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "InventoryReservationExpiredError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "InventoryReservationNotExpiredError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        },
+        {
+          "name": "InventoryBalanceInvariantError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "imports": [
+        {
+          "source": "drizzle-orm",
+          "specifiers": [
+            "ExtractTablesWithRelations"
+          ]
+        },
+        {
+          "source": "drizzle-orm",
+          "specifiers": [
+            "and",
+            "asc",
+            "desc",
+            "eq",
+            "gte",
+            "inArray",
+            "isNull",
+            "or",
+            "sql"
+          ]
+        },
+        {
+          "source": "drizzle-orm/node-postgres",
+          "specifiers": [
+            "NodePgTransaction"
+          ]
+        },
+        {
+          "source": "#/db",
+          "specifiers": [
+            "db"
+          ]
+        },
+        {
+          "source": "#/db/schema",
+          "specifiers": [
+            "* as schema"
+          ]
+        },
+        {
+          "source": "#/db/schema",
+          "specifiers": [
+            "inventoryLots",
+            "inventoryMovements",
+            "inventoryReservationItems",
+            "inventoryReservations",
+            "orderItems",
+            "orders"
+          ]
+        }
+      ],
+      "exports": [
+        "InventoryOrderNotFoundError",
+        "InventoryOrderNotReservableError",
+        "InventoryOrderHasNoItemsError",
+        "InventoryOrderLineUnavailableError",
+        "InsufficientInventoryError",
+        "InventoryReservationNotFoundError",
+        "InventoryReservationStateError",
+        "InventoryReservationExpiredError",
+        "InventoryReservationNotExpiredError",
+        "InventoryBalanceInvariantError",
+        "reserveOrderInventory",
+        "reserveOrderInventoryInTransaction",
+        "commitInventoryReservation",
+        "commitInventoryReservationInTransaction",
+        "allocateInventoryReservation",
+        "allocateInventoryReservationInTransaction",
+        "releaseInventoryReservation",
+        "releaseInventoryReservationInTransaction",
+        "expireInventoryReservation",
+        "expireInventoryReservationInTransaction"
+      ],
+      "totalLines": 773,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/order-display.ts": {
+      "filePath": "src/lib/order-display.ts",
+      "contentHash": "c1e81bef88044b023ab2b732ae2760b969051e055173f93b277f71e24d95401b",
+      "functions": [
+        {
+          "name": "formatOrderStatus",
+          "params": [
+            "status"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "formatPaymentStatus",
+          "params": [
+            "status"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "formatReservationStatus",
+          "params": [
+            "status"
+          ],
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "getNextFulfillmentAction",
+          "params": [
+            "status",
+            "paymentStatus"
+          ],
+          "returnType": "{ toStatus: FulfillmentTargetStatus; label: string } | null",
+          "exported": true,
+          "lineCount": 18
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "formatOrderStatus",
+        "formatPaymentStatus",
+        "formatReservationStatus",
+        "getNextFulfillmentAction"
+      ],
+      "totalLines": 88,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/order-email.ts": {
+      "filePath": "src/lib/order-email.ts",
+      "contentHash": "f5c9104aab04d245076a17db4b1e38e385317220d45c310c359e22e3a08e62e1",
+      "functions": [
+        {
+          "name": "getResend",
+          "params": [],
+          "returnType": "Resend",
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "formatFrom",
+          "params": [
+            "value"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "escapeHtml",
+          "params": [
+            "str"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "getAccountUrl",
+          "params": [],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "sendOrderConfirmationEmail",
+          "params": [
+            "{\n\temail,\n\torderNumber,\n\ttotalAmount,\n\tcurrency,\n}"
+          ],
+          "exported": true,
+          "lineCount": 68
+        },
+        {
+          "name": "sendOrderFulfillmentEmail",
+          "params": [
+            "{\n\temail,\n\torderNumber,\n\tstatus,\n\tnote,\n}"
+          ],
+          "exported": true,
+          "lineCount": 77
+        },
+        {
+          "name": "sendOrderCancellationEmail",
+          "params": [
+            "{\n\temail,\n\torderNumber,\n\trefunded,\n\tnote,\n}"
+          ],
+          "exported": true,
+          "lineCount": 72
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "resend",
+          "specifiers": [
+            "Resend"
+          ]
+        },
+        {
+          "source": "#/lib/cart",
+          "specifiers": [
+            "formatPrice"
+          ]
+        }
+      ],
+      "exports": [
+        "sendOrderConfirmationEmail",
+        "sendOrderFulfillmentEmail",
+        "sendOrderCancellationEmail"
+      ],
+      "totalLines": 261,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/orders.functions.ts": {
+      "filePath": "src/lib/orders.functions.ts",
+      "contentHash": "c4071355951d57194b430f2dd40430205f0e8d95a3375dca280c3624c0a405b1",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-start",
+          "specifiers": [
+            "createServerFn"
+          ]
+        },
+        {
+          "source": "@tanstack/react-start/server",
+          "specifiers": [
+            "getRequestHeaders"
+          ]
+        },
+        {
+          "source": "#/lib/auth.server",
+          "specifiers": [
+            "requireMemberFromHeaders"
+          ]
+        },
+        {
+          "source": "#/lib/orders.server",
+          "specifiers": [
+            "listCustomerOrders"
+          ]
+        }
+      ],
+      "exports": [
+        "listMyOrdersFn"
+      ],
+      "totalLines": 13,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/orders.server.ts": {
+      "filePath": "src/lib/orders.server.ts",
+      "contentHash": "77c629a840f4dc10d61bb50b52061948e5879d767907eb82389bf8a8ea9190a0",
+      "functions": [
+        {
+          "name": "listCustomerOrders",
+          "params": [
+            "customerUserId"
+          ],
+          "returnType": "Promise<CustomerOrder[]>",
+          "exported": true,
+          "lineCount": 136
+        },
+        {
+          "name": "getLatestCustomerShippingAddress",
+          "params": [
+            "customerUserId"
+          ],
+          "returnType": "Promise<SavedShippingAddress | null>",
+          "exported": true,
+          "lineCount": 27
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "drizzle-orm",
+          "specifiers": [
+            "and",
+            "asc",
+            "desc",
+            "eq",
+            "inArray"
+          ]
+        },
+        {
+          "source": "#/db",
+          "specifiers": [
+            "db"
+          ]
+        },
+        {
+          "source": "#/db/schema",
+          "specifiers": [
+            "orderAddresses",
+            "orderEvents",
+            "orderItems",
+            "orders"
+          ]
+        }
+      ],
+      "exports": [
+        "listCustomerOrders",
+        "getLatestCustomerShippingAddress"
+      ],
+      "totalLines": 235,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/payments.server.ts": {
+      "filePath": "src/lib/payments.server.ts",
+      "contentHash": "25dcf283ea65f288d3480985d605a7408aae4f75ce9f108d5e11d7b0bae68f54",
+      "functions": [
+        {
+          "name": "getCheckoutUrl",
+          "params": [
+            "sessionId"
+          ],
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "paymentIdempotencyKey",
+          "params": [
+            "orderId",
+            "key"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "createPaymentAttempt",
+          "params": [
+            "input"
+          ],
+          "returnType": "Promise<CreatePaymentAttemptResult>",
+          "exported": true,
+          "lineCount": 129
+        },
+        {
+          "name": "safeWebhookPayload",
+          "params": [
+            "event"
+          ],
+          "returnType": "Record<string, unknown>",
+          "exported": false,
+          "lineCount": 34
+        },
+        {
+          "name": "handlePaymentWebhookEvent",
+          "params": [
+            "event"
+          ],
+          "returnType": "Promise<WebhookOutcome>",
+          "exported": true,
+          "lineCount": 92
+        },
+        {
+          "name": "dispatchEvent",
+          "params": [
+            "tx",
+            "event",
+            "onOrderConfirmed"
+          ],
+          "returnType": "Promise<WebhookOutcome>",
+          "exported": false,
+          "lineCount": 16
+        },
+        {
+          "name": "findPaymentAttempt",
+          "params": [
+            "tx",
+            "sessionId"
+          ],
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "findPaymentAttemptOrDefer",
+          "params": [
+            "tx",
+            "session"
+          ],
+          "exported": false,
+          "lineCount": 19
+        },
+        {
+          "name": "lockOrder",
+          "params": [
+            "tx",
+            "orderId"
+          ],
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "findActiveReservation",
+          "params": [
+            "tx",
+            "orderId"
+          ],
+          "exported": false,
+          "lineCount": 17
+        },
+        {
+          "name": "paymentIntentId",
+          "params": [
+            "session"
+          ],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "refundRecoveredPayment",
+          "params": [
+            "tx",
+            "{\n\t\tevent,\n\t\torder,\n\t\tattempt,\n\t\tsession,\n\t\treason,\n\t}"
+          ],
+          "returnType": "Promise<WebhookOutcome>",
+          "exported": false,
+          "lineCount": 59
+        },
+        {
+          "name": "fulfillCheckoutSession",
+          "params": [
+            "tx",
+            "event",
+            "onOrderConfirmed"
+          ],
+          "returnType": "Promise<WebhookOutcome>",
+          "exported": false,
+          "lineCount": 118
+        },
+        {
+          "name": "releaseCheckoutSession",
+          "params": [
+            "tx",
+            "event"
+          ],
+          "returnType": "Promise<WebhookOutcome>",
+          "exported": false,
+          "lineCount": 47
+        }
+      ],
+      "classes": [
+        {
+          "name": "PaymentAttemptExistsError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "PaymentAttemptNotReadyError",
+          "methods": [
+            "constructor"
+          ],
+          "properties": [],
+          "exported": true,
+          "lineCount": 6
+        }
+      ],
+      "imports": [
+        {
+          "source": "drizzle-orm",
+          "specifiers": [
+            "and",
+            "desc",
+            "eq",
+            "inArray",
+            "ne"
+          ]
+        },
+        {
+          "source": "stripe",
+          "specifiers": [
+            "Stripe"
+          ]
+        },
+        {
+          "source": "#/db",
+          "specifiers": [
+            "db"
+          ]
+        },
+        {
+          "source": "#/db/schema",
+          "specifiers": [
+            "inventoryReservations",
+            "orderEvents",
+            "orders",
+            "paymentAttempts",
+            "paymentWebhookEvents"
+          ]
+        },
+        {
+          "source": "#/lib/cache.server",
+          "specifiers": [
+            "invalidateCatalogCache"
+          ]
+        },
+        {
+          "source": "#/lib/checkout.server",
+          "specifiers": [
+            "OrderNotFoundError"
+          ]
+        },
+        {
+          "source": "#/lib/inventory.server",
+          "specifiers": [
+            "commitInventoryReservationInTransaction",
+            "InventoryTransaction",
+            "releaseInventoryReservationInTransaction"
+          ]
+        },
+        {
+          "source": "#/lib/order-email",
+          "specifiers": [
+            "sendOrderConfirmationEmail"
+          ]
+        },
+        {
+          "source": "#/lib/stripe",
+          "specifiers": [
+            "getStripe"
+          ]
+        }
+      ],
+      "exports": [
+        "PaymentAttemptExistsError",
+        "PaymentAttemptNotReadyError",
+        "createPaymentAttempt",
+        "handlePaymentWebhookEvent"
+      ],
+      "totalLines": 640,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/redis.server.ts": {
+      "filePath": "src/lib/redis.server.ts",
+      "contentHash": "6506c76754a63565d6b05bb7d78d5f7a6accf0058183f40f8614fd1798f5e8cd",
+      "functions": [
+        {
+          "name": "getOrCreateClient",
+          "params": [
+            "url"
+          ],
+          "returnType": "RedisClient",
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "getConnectedRedis",
+          "params": [
+            "options"
+          ],
+          "returnType": "Promise<RedisClient | null>",
+          "exported": true,
+          "lineCount": 32
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "redis",
+          "specifiers": [
+            "createClient"
+          ]
+        }
+      ],
+      "exports": [
+        "getConnectedRedis"
+      ],
+      "totalLines": 57,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/reservation-expiry.server.ts": {
+      "filePath": "src/lib/reservation-expiry.server.ts",
+      "contentHash": "3a1d68867e883e699fb1944153900c9ab109d4f4bd3bf09a4d6d7eb0802b3758",
+      "functions": [
+        {
+          "name": "expireUnpaidReservations",
+          "params": [
+            "options"
+          ],
+          "returnType": "Promise<ExpireUnpaidReservationsResult>",
+          "exported": true,
+          "lineCount": 96
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "drizzle-orm",
+          "specifiers": [
+            "and",
+            "asc",
+            "eq",
+            "inArray",
+            "lte"
+          ]
+        },
+        {
+          "source": "#/db",
+          "specifiers": [
+            "db"
+          ]
+        },
+        {
+          "source": "#/db/schema",
+          "specifiers": [
+            "inventoryReservations",
+            "orderEvents",
+            "orders",
+            "paymentAttempts"
+          ]
+        },
+        {
+          "source": "#/lib/cache.server",
+          "specifiers": [
+            "invalidateCatalogCache"
+          ]
+        },
+        {
+          "source": "#/lib/inventory.server",
+          "specifiers": [
+            "expireInventoryReservationInTransaction",
+            "InventoryOrderNotReservableError",
+            "InventoryReservationNotExpiredError",
+            "InventoryReservationNotFoundError",
+            "InventoryReservationStateError"
+          ]
+        }
+      ],
+      "exports": [
+        "expireUnpaidReservations"
+      ],
+      "totalLines": 134,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/reviews.functions.ts": {
+      "filePath": "src/lib/reviews.functions.ts",
+      "contentHash": "d17add32b74f4e9a5075575ea7494a8c2151279ea61833869b1bebeb49f4096e",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-start",
+          "specifiers": [
+            "createServerFn"
+          ]
+        },
+        {
+          "source": "@tanstack/react-start/server",
+          "specifiers": [
+            "getRequestHeaders"
+          ]
+        },
+        {
+          "source": "zod",
+          "specifiers": [
+            "z"
+          ]
+        },
+        {
+          "source": "#/lib/auth.server",
+          "specifiers": [
+            "requireMemberFromHeaders"
+          ]
+        },
+        {
+          "source": "#/lib/reviews.server",
+          "specifiers": [
+            "canUserReview",
+            "createReview",
+            "deleteReview",
+            "getPendingReviews",
+            "getReviewSummariesForProducts",
+            "getReviewSummary",
+            "getReviewsByProduct",
+            "getUserReviewForProduct",
+            "ServerReview",
+            "ServerReviewSummary",
+            "updateReviewStatus"
+          ]
+        }
+      ],
+      "exports": [
+        "getReviewsByProductFn",
+        "getReviewSummaryFn",
+        "getUserReviewForProductFn",
+        "canUserReviewFn",
+        "createReviewFn",
+        "updateReviewStatusFn",
+        "deleteReviewFn",
+        "getPendingReviewsFn",
+        "getReviewSummariesFn"
+      ],
+      "totalLines": 170,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/reviews.server.ts": {
+      "filePath": "src/lib/reviews.server.ts",
+      "contentHash": "fea710125a4ca743aaaed80c9672e6d02ac2426eab7c8d48314e649c1f94bd0a",
+      "functions": [
+        {
+          "name": "getReviewsByProduct",
+          "params": [
+            "productId",
+            "options"
+          ],
+          "returnType": "Promise<{ reviews: ServerReview[]; total: number }>",
+          "exported": true,
+          "lineCount": 78
+        },
+        {
+          "name": "getReviewSummary",
+          "params": [
+            "productId"
+          ],
+          "returnType": "Promise<ServerReviewSummary>",
+          "exported": true,
+          "lineCount": 45
+        },
+        {
+          "name": "createReview",
+          "params": [
+            "input"
+          ],
+          "returnType": "Promise<ServerReview>",
+          "exported": true,
+          "lineCount": 67
+        },
+        {
+          "name": "getUserReviewForProduct",
+          "params": [
+            "input"
+          ],
+          "returnType": "Promise<ServerReview | null>",
+          "exported": true,
+          "lineCount": 64
+        },
+        {
+          "name": "canUserReview",
+          "params": [
+            "input"
+          ],
+          "returnType": "Promise<{ canReview: boolean; reason?: string }>",
+          "exported": true,
+          "lineCount": 42
+        },
+        {
+          "name": "updateReviewStatus",
+          "params": [
+            "reviewId",
+            "status"
+          ],
+          "returnType": "Promise<void>",
+          "exported": true,
+          "lineCount": 9
+        },
+        {
+          "name": "deleteReview",
+          "params": [
+            "reviewId",
+            "userId"
+          ],
+          "returnType": "Promise<void>",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "getPendingReviews",
+          "params": [
+            "options"
+          ],
+          "returnType": "Promise<{ reviews: ServerReview[]; total: number }>",
+          "exported": true,
+          "lineCount": 90
+        },
+        {
+          "name": "getReviewSummariesForProducts",
+          "params": [
+            "productIds"
+          ],
+          "returnType": "Promise<Map<string, ServerReviewSummary>>",
+          "exported": true,
+          "lineCount": 42
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "drizzle-orm",
+          "specifiers": [
+            "and",
+            "avg",
+            "count",
+            "desc",
+            "eq",
+            "inArray",
+            "sql"
+          ]
+        },
+        {
+          "source": "#/db",
+          "specifiers": [
+            "db"
+          ]
+        },
+        {
+          "source": "#/db/schema",
+          "specifiers": [
+            "orderItems",
+            "orders",
+            "products",
+            "productTranslations",
+            "productVariants",
+            "reviews",
+            "user"
+          ]
+        }
+      ],
+      "exports": [
+        "getReviewsByProduct",
+        "getReviewSummary",
+        "createReview",
+        "getUserReviewForProduct",
+        "canUserReview",
+        "updateReviewStatus",
+        "deleteReview",
+        "getPendingReviews",
+        "getReviewSummariesForProducts"
+      ],
+      "totalLines": 496,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/reviews.ts": {
+      "filePath": "src/lib/reviews.ts",
+      "contentHash": "f5026433b983fb7d8d5dac130f98271d83faa0e26371a596dd18325b411333f7",
+      "functions": [
+        {
+          "name": "useReviews",
+          "params": [
+            "productId"
+          ],
+          "exported": true,
+          "lineCount": 161
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useCallback",
+            "useState"
+          ]
+        },
+        {
+          "source": "#/lib/auth.functions",
+          "specifiers": [
+            "getAuthContext"
+          ]
+        },
+        {
+          "source": "#/lib/reviews.functions",
+          "specifiers": [
+            "ClientReview",
+            "ClientReviewSummary",
+            "canUserReviewFn",
+            "createReviewFn",
+            "deleteReviewFn",
+            "getReviewSummaryFn",
+            "getReviewsByProductFn",
+            "getUserReviewForProductFn"
+          ]
+        }
+      ],
+      "exports": [
+        "useReviews"
+      ],
+      "totalLines": 178,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/shipping.ts": {
+      "filePath": "src/lib/shipping.ts",
+      "contentHash": "7721bd551734d4d93de9d4e8195d1658ce5acacca777d1468924148a61509ece",
+      "functions": [
+        {
+          "name": "calculateShippingAmount",
+          "params": [
+            "subtotalAmount",
+            "_countryCode"
+          ],
+          "returnType": "number",
+          "exported": true,
+          "lineCount": 8
+        },
+        {
+          "name": "getAmountToFreeShipping",
+          "params": [
+            "subtotalAmount"
+          ],
+          "returnType": "number",
+          "exported": true,
+          "lineCount": 4
+        }
+      ],
+      "classes": [],
+      "imports": [],
+      "exports": [
+        "DEFAULT_SHIPPING_AMOUNT",
+        "FREE_SHIPPING_THRESHOLD",
+        "calculateShippingAmount",
+        "getAmountToFreeShipping"
+      ],
+      "totalLines": 17,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/stripe.ts": {
+      "filePath": "src/lib/stripe.ts",
+      "contentHash": "962b3efb30c26fee42585c079edcb651f0cf21afad999deb2ef52fb9c642b474",
+      "functions": [
+        {
+          "name": "getStripe",
+          "params": [],
+          "returnType": "Stripe",
+          "exported": true,
+          "lineCount": 8
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "stripe",
+          "specifiers": [
+            "Stripe"
+          ]
+        }
+      ],
+      "exports": [
+        "getStripe"
+      ],
+      "totalLines": 13,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/utils.ts": {
+      "filePath": "src/lib/utils.ts",
+      "contentHash": "fee191110dd0af781d7e90fd1864c37fdcd29f7b62f5e7b797d68355ec647c70",
+      "functions": [
+        {
+          "name": "cn",
+          "params": [
+            "...inputs"
+          ],
+          "exported": true,
+          "lineCount": 3
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "clsx",
+          "specifiers": [
+            "ClassValue"
+          ]
+        },
+        {
+          "source": "clsx",
+          "specifiers": [
+            "clsx"
+          ]
+        },
+        {
+          "source": "tailwind-merge",
+          "specifiers": [
+            "twMerge"
+          ]
+        }
+      ],
+      "exports": [
+        "cn"
+      ],
+      "totalLines": 8,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/wishlist.functions.ts": {
+      "filePath": "src/lib/wishlist.functions.ts",
+      "contentHash": "b7b6ef74fed98aca397fde76cbc3a4717fa9fc16979c37237482551c7cb49072",
+      "functions": [
+        {
+          "name": "mapServerWishlistToClient",
+          "params": [
+            "wishlist"
+          ],
+          "returnType": "ClientWishlistItem[]",
+          "exported": true,
+          "lineCount": 5
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-start",
+          "specifiers": [
+            "createServerFn"
+          ]
+        },
+        {
+          "source": "@tanstack/react-start/server",
+          "specifiers": [
+            "getRequestHeaders"
+          ]
+        },
+        {
+          "source": "zod",
+          "specifiers": [
+            "z"
+          ]
+        },
+        {
+          "source": "#/lib/auth.server",
+          "specifiers": [
+            "requireMemberFromHeaders"
+          ]
+        },
+        {
+          "source": "#/lib/wishlist.server",
+          "specifiers": [
+            "addToWishlist",
+            "clearWishlist",
+            "getWishlist",
+            "getWishlistCount",
+            "isInWishlist",
+            "moveToCart",
+            "removeFromWishlist",
+            "removeFromWishlistByProduct",
+            "ServerWishlist",
+            "ServerWishlistItem"
+          ]
+        }
+      ],
+      "exports": [
+        "ServerWishlist",
+        "ServerWishlistItem",
+        "getWishlistFn",
+        "getWishlistCountFn",
+        "addToWishlistFn",
+        "removeFromWishlistFn",
+        "removeFromWishlistByProductFn",
+        "isInWishlistFn",
+        "moveToCartFn",
+        "clearWishlistFn",
+        "mapServerWishlistToClient"
+      ],
+      "totalLines": 133,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/wishlist.server.ts": {
+      "filePath": "src/lib/wishlist.server.ts",
+      "contentHash": "c68152752d4586ebe664ed09231ea6400e6d578fb60490d6c9a3e7751cfb2884",
+      "functions": [
+        {
+          "name": "getWishlist",
+          "params": [
+            "userId"
+          ],
+          "returnType": "Promise<ServerWishlist>",
+          "exported": true,
+          "lineCount": 129
+        },
+        {
+          "name": "addToWishlist",
+          "params": [
+            "input"
+          ],
+          "returnType": "Promise<typeof wishlistItems.$inferSelect>",
+          "exported": true,
+          "lineCount": 37
+        },
+        {
+          "name": "removeFromWishlist",
+          "params": [
+            "input"
+          ],
+          "returnType": "Promise<void>",
+          "exported": true,
+          "lineCount": 13
+        },
+        {
+          "name": "removeFromWishlistByProduct",
+          "params": [
+            "input"
+          ],
+          "returnType": "Promise<void>",
+          "exported": true,
+          "lineCount": 17
+        },
+        {
+          "name": "isInWishlist",
+          "params": [
+            "input"
+          ],
+          "returnType": "Promise<boolean>",
+          "exported": true,
+          "lineCount": 20
+        },
+        {
+          "name": "getWishlistCount",
+          "params": [
+            "userId"
+          ],
+          "returnType": "Promise<number>",
+          "exported": true,
+          "lineCount": 7
+        },
+        {
+          "name": "clearWishlist",
+          "params": [
+            "userId"
+          ],
+          "returnType": "Promise<void>",
+          "exported": true,
+          "lineCount": 3
+        },
+        {
+          "name": "moveToCart",
+          "params": [
+            "input"
+          ],
+          "returnType": "Promise<{ productId: string; variantId: string | null } | null>",
+          "exported": true,
+          "lineCount": 24
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "drizzle-orm",
+          "specifiers": [
+            "and",
+            "eq",
+            "inArray",
+            "sql"
+          ]
+        },
+        {
+          "source": "#/db",
+          "specifiers": [
+            "db"
+          ]
+        },
+        {
+          "source": "#/db/schema",
+          "specifiers": [
+            "category",
+            "productImages",
+            "products",
+            "productTranslations",
+            "productVariants",
+            "wishlistItems"
+          ]
+        }
+      ],
+      "exports": [
+        "getWishlist",
+        "addToWishlist",
+        "removeFromWishlist",
+        "removeFromWishlistByProduct",
+        "isInWishlist",
+        "getWishlistCount",
+        "clearWishlist",
+        "moveToCart"
+      ],
+      "totalLines": 296,
+      "hasStructuralAnalysis": true
+    },
+    "src/lib/wishlist.ts": {
+      "filePath": "src/lib/wishlist.ts",
+      "contentHash": "1a7798a0f0f1c5253c24450c70ceea3be62aeefb673f103dbf421f46055f585d",
+      "functions": [
+        {
+          "name": "useWishlist",
+          "params": [],
+          "exported": true,
+          "lineCount": 183
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "react",
+          "specifiers": [
+            "useCallback",
+            "useEffect",
+            "useRef",
+            "useState"
+          ]
+        },
+        {
+          "source": "#/lib/auth.functions",
+          "specifiers": [
+            "getAuthContext"
+          ]
+        },
+        {
+          "source": "#/lib/wishlist.functions",
+          "specifiers": [
+            "ServerWishlist"
+          ]
+        },
+        {
+          "source": "#/lib/wishlist.functions",
+          "specifiers": [
+            "addToWishlistFn",
+            "clearWishlistFn",
+            "getWishlistCountFn",
+            "getWishlistFn",
+            "isInWishlistFn",
+            "moveToCartFn",
+            "removeFromWishlistByProductFn",
+            "removeFromWishlistFn"
+          ]
+        }
+      ],
+      "exports": [
+        "useWishlist"
+      ],
+      "totalLines": 202,
+      "hasStructuralAnalysis": true
+    },
+    "src/routeTree.gen.ts": {
+      "filePath": "src/routeTree.gen.ts",
+      "contentHash": "8f4e5aa14a1a9ac29630f0400c8fa97480c66e3a57cfba5d3a88e7c2f4d66907",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "./routes/__root",
+          "specifiers": [
+            "rootRouteImport"
+          ]
+        },
+        {
+          "source": "./routes/index",
+          "specifiers": [
+            "IndexRouteImport"
+          ]
+        },
+        {
+          "source": "./routes/account",
+          "specifiers": [
+            "AccountRouteImport"
+          ]
+        },
+        {
+          "source": "./routes/admin",
+          "specifiers": [
+            "AdminRouteImport"
+          ]
+        },
+        {
+          "source": "./routes/checkout",
+          "specifiers": [
+            "CheckoutRouteImport"
+          ]
+        },
+        {
+          "source": "./routes/contact",
+          "specifiers": [
+            "ContactRouteImport"
+          ]
+        },
+        {
+          "source": "./routes/shop",
+          "specifiers": [
+            "ShopRouteImport"
+          ]
+        },
+        {
+          "source": "./routes/sign-in",
+          "specifiers": [
+            "SignInRouteImport"
+          ]
+        },
+        {
+          "source": "./routes/wishlist",
+          "specifiers": [
+            "WishlistRouteImport"
+          ]
+        },
+        {
+          "source": "./routes/admin.index",
+          "specifiers": [
+            "AdminIndexRouteImport"
+          ]
+        },
+        {
+          "source": "./routes/admin.cache",
+          "specifiers": [
+            "AdminCacheRouteImport"
+          ]
+        },
+        {
+          "source": "./routes/admin.categories",
+          "specifiers": [
+            "AdminCategoriesRouteImport"
+          ]
+        },
+        {
+          "source": "./routes/admin.inventory",
+          "specifiers": [
+            "AdminInventoryRouteImport"
+          ]
+        },
+        {
+          "source": "./routes/admin.orders",
+          "specifiers": [
+            "AdminOrdersRouteImport"
+          ]
+        },
+        {
+          "source": "./routes/admin.products",
+          "specifiers": [
+            "AdminProductsRouteImport"
+          ]
+        },
+        {
+          "source": "./routes/admin.reviews",
+          "specifiers": [
+            "AdminReviewsRouteImport"
+          ]
+        },
+        {
+          "source": "./routes/admin.users",
+          "specifiers": [
+            "AdminUsersRouteImport"
+          ]
+        },
+        {
+          "source": "./routes/api/contact",
+          "specifiers": [
+            "ApiContactRouteImport"
+          ]
+        },
+        {
+          "source": "./routes/api/health",
+          "specifiers": [
+            "ApiHealthRouteImport"
+          ]
+        },
+        {
+          "source": "./routes/products.$slug",
+          "specifiers": [
+            "ProductsSlugRouteImport"
+          ]
+        },
+        {
+          "source": "./routes/admin.users.index",
+          "specifiers": [
+            "AdminUsersIndexRouteImport"
+          ]
+        },
+        {
+          "source": "./routes/admin.users.$userId",
+          "specifiers": [
+            "AdminUsersUserIdRouteImport"
+          ]
+        },
+        {
+          "source": "./routes/api/auth/$",
+          "specifiers": [
+            "ApiAuthSplatRouteImport"
+          ]
+        },
+        {
+          "source": "./routes/api/stripe/webhook",
+          "specifiers": [
+            "ApiStripeWebhookRouteImport"
+          ]
+        },
+        {
+          "source": "./router.tsx",
+          "specifiers": [
+            "getRouter"
+          ]
+        },
+        {
+          "source": "@tanstack/react-start",
+          "specifiers": [
+            "createStart"
+          ]
+        }
+      ],
+      "exports": [
+        "routeTree"
+      ],
+      "totalLines": 549,
+      "hasStructuralAnalysis": true
+    },
+    "src/router.tsx": {
+      "filePath": "src/router.tsx",
+      "contentHash": "8bafb889c466b496633a9464382077cd9d7a9409e50b513eb8e565b7a260f3e5",
+      "functions": [
+        {
+          "name": "getRouter",
+          "params": [],
+          "exported": true,
+          "lineCount": 15
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "createTanStackRouter"
+          ]
+        },
+        {
+          "source": "@tanstack/react-router-ssr-query",
+          "specifiers": [
+            "setupRouterSsrQueryIntegration"
+          ]
+        },
+        {
+          "source": "./integrations/tanstack-query/root-provider",
+          "specifiers": [
+            "getContext"
+          ]
+        },
+        {
+          "source": "./routeTree.gen",
+          "specifiers": [
+            "routeTree"
+          ]
+        }
+      ],
+      "exports": [
+        "getRouter"
+      ],
+      "totalLines": 27,
+      "hasStructuralAnalysis": true
+    },
+    "src/routes/__root.tsx": {
+      "filePath": "src/routes/__root.tsx",
+      "contentHash": "71ba6711e5141606bdfd8d8d496760391f85d743f2ef57b628f92a577e80a3b1",
+      "functions": [
+        {
+          "name": "RootDocument",
+          "params": [
+            "{ children }"
+          ],
+          "exported": false,
+          "lineCount": 32
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-devtools",
+          "specifiers": [
+            "TanStackDevtools"
+          ]
+        },
+        {
+          "source": "@tanstack/react-query",
+          "specifiers": [
+            "QueryClient"
+          ]
+        },
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "createRootRouteWithContext",
+            "HeadContent",
+            "Scripts",
+            "useRouterState"
+          ]
+        },
+        {
+          "source": "@tanstack/react-router-devtools",
+          "specifiers": [
+            "TanStackRouterDevtoolsPanel"
+          ]
+        },
+        {
+          "source": "#/components/StorefrontFooter",
+          "specifiers": [
+            "StorefrontFooter"
+          ]
+        },
+        {
+          "source": "#/components/StorefrontHeader",
+          "specifiers": [
+            "StorefrontHeader"
+          ]
+        },
+        {
+          "source": "../integrations/tanstack-query/devtools",
+          "specifiers": [
+            "TanStackQueryDevtools"
+          ]
+        },
+        {
+          "source": "../styles.css?url",
+          "specifiers": [
+            "appCss"
+          ]
+        }
+      ],
+      "exports": [
+        "Route"
+      ],
+      "totalLines": 75,
+      "hasStructuralAnalysis": true
+    },
+    "src/routes/account.tsx": {
+      "filePath": "src/routes/account.tsx",
+      "contentHash": "72eb156b2e18a969afc8960ad818856c70f13e283654a032b05a8231017ad0cf",
+      "functions": [
+        {
+          "name": "getPaymentBanner",
+          "params": [
+            "payment"
+          ],
+          "exported": true,
+          "lineCount": 19
+        },
+        {
+          "name": "getStepState",
+          "params": [
+            "orderStatus",
+            "stepKey"
+          ],
+          "exported": false,
+          "lineCount": 30
+        },
+        {
+          "name": "OrderFulfillmentTimeline",
+          "params": [
+            "{\n\tstatus,\n\tevents,\n}"
+          ],
+          "exported": false,
+          "lineCount": 100
+        },
+        {
+          "name": "AccountPage",
+          "params": [],
+          "exported": false,
+          "lineCount": 388
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "createFileRoute",
+            "Link",
+            "redirect"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "AlertCircle",
+            "CheckCircle2",
+            "ChevronDown",
+            "ChevronUp",
+            "Clock",
+            "Heart",
+            "MapPin",
+            "Package",
+            "Truck"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "useState"
+          ]
+        },
+        {
+          "source": "zod",
+          "specifiers": [
+            "z"
+          ]
+        },
+        {
+          "source": "#/lib/auth.functions",
+          "specifiers": [
+            "getAuthContext"
+          ]
+        },
+        {
+          "source": "#/lib/auth-client",
+          "specifiers": [
+            "authClient"
+          ]
+        },
+        {
+          "source": "#/lib/cart",
+          "specifiers": [
+            "formatPrice"
+          ]
+        },
+        {
+          "source": "#/lib/order-display",
+          "specifiers": [
+            "formatOrderStatus",
+            "formatPaymentStatus"
+          ]
+        },
+        {
+          "source": "#/lib/orders.functions",
+          "specifiers": [
+            "listMyOrdersFn"
+          ]
+        },
+        {
+          "source": "#/lib/orders.server",
+          "specifiers": [
+            "CustomerOrder"
+          ]
+        }
+      ],
+      "exports": [
+        "Route",
+        "formatOrderStatus",
+        "formatPaymentStatus",
+        "getPaymentBanner"
+      ],
+      "totalLines": 598,
+      "hasStructuralAnalysis": true
+    },
+    "src/routes/admin.cache.tsx": {
+      "filePath": "src/routes/admin.cache.tsx",
+      "contentHash": "4001cf351189598277c295fcdfa4da166d5cafb93ee92668f7562fbc1b4fbd93",
+      "functions": [
+        {
+          "name": "formatBytes",
+          "params": [
+            "bytes"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "formatTtl",
+          "params": [
+            "ttlSeconds"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "formatKeyKind",
+          "params": [
+            "kind"
+          ],
+          "returnType": "string",
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "AdminCachePage",
+          "params": [],
+          "exported": false,
+          "lineCount": 240
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "createFileRoute",
+            "useRouter"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "useState"
+          ]
+        },
+        {
+          "source": "#/components/ui/button",
+          "specifiers": [
+            "Button"
+          ]
+        },
+        {
+          "source": "#/lib/admin-cache.functions",
+          "specifiers": [
+            "deleteAdminCacheKeyFn",
+            "flushAdminCacheFn",
+            "getAdminCacheOverviewFn",
+            "invalidateAdminCatalogCacheFn"
+          ]
+        },
+        {
+          "source": "#/lib/admin-cache.server",
+          "specifiers": [
+            "AdminCacheKeyKind"
+          ]
+        }
+      ],
+      "exports": [
+        "Route"
+      ],
+      "totalLines": 286,
+      "hasStructuralAnalysis": true
+    },
+    "src/routes/admin.index.tsx": {
+      "filePath": "src/routes/admin.index.tsx",
+      "contentHash": "1739564c4e43019c1fed62e9ff1c31e74b9edf4132f318e992a4a24825293d31",
+      "functions": [
+        {
+          "name": "formatAmount",
+          "params": [
+            "cents"
+          ],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "StatCard",
+          "params": [
+            "{\n\tlabel,\n\tvalue,\n\tsub,\n\taccent,\n}"
+          ],
+          "exported": false,
+          "lineCount": 23
+        },
+        {
+          "name": "SectionHeading",
+          "params": [
+            "{ children }"
+          ],
+          "exported": false,
+          "lineCount": 7
+        },
+        {
+          "name": "NavLink",
+          "params": [
+            "{ to, search, children, primary }"
+          ],
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "AdminDashboard",
+          "params": [],
+          "exported": false,
+          "lineCount": 118
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "createFileRoute",
+            "Link"
+          ]
+        },
+        {
+          "source": "#/lib/admin-users.functions",
+          "specifiers": [
+            "getAdminDashboardStatsFn"
+          ]
+        }
+      ],
+      "exports": [
+        "Route"
+      ],
+      "totalLines": 198,
+      "hasStructuralAnalysis": true
+    },
+    "src/routes/admin.inventory.tsx": {
+      "filePath": "src/routes/admin.inventory.tsx",
+      "contentHash": "ed87d4a3299c83b09960e136def11f38fc6b004ed2f8e09145c2e490540b0f5c",
+      "functions": [
+        {
+          "name": "validateSearch",
+          "params": [
+            "search"
+          ],
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "formatCaughtError",
+          "params": [
+            "caught"
+          ],
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "AdminInventoryPage",
+          "params": [],
+          "exported": false,
+          "lineCount": 479
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "createFileRoute",
+            "useRouter"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "FormEvent",
+            "useEffect",
+            "useState"
+          ]
+        },
+        {
+          "source": "#/components/ui/button",
+          "specifiers": [
+            "Button"
+          ]
+        },
+        {
+          "source": "#/components/ui/input",
+          "specifiers": [
+            "Input"
+          ]
+        },
+        {
+          "source": "#/components/ui/label",
+          "specifiers": [
+            "Label"
+          ]
+        },
+        {
+          "source": "#/lib/admin-inventory.functions",
+          "specifiers": [
+            "adjustInventoryLotFn",
+            "createInventoryLocationFn",
+            "listAdminInventoryFn",
+            "receiveInventoryLotFn",
+            "setInventoryLotQuarantineFn"
+          ]
+        },
+        {
+          "source": "#/lib/admin-inventory.server",
+          "specifiers": [
+            "AdminInventoryLot",
+            "InventoryQuarantineFilter"
+          ]
+        }
+      ],
+      "exports": [
+        "Route"
+      ],
+      "totalLines": 538,
+      "hasStructuralAnalysis": true
+    },
+    "src/routes/admin.orders.tsx": {
+      "filePath": "src/routes/admin.orders.tsx",
+      "contentHash": "220a1462d78c562c846ba90a951a2bf576d540d78cb6c475d97503db9fcbedb8",
+      "functions": [
+        {
+          "name": "validateSearch",
+          "params": [
+            "search"
+          ],
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "AdminOrdersPage",
+          "params": [],
+          "exported": false,
+          "lineCount": 341
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "createFileRoute",
+            "useRouter"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "FormEvent",
+            "useEffect",
+            "useState"
+          ]
+        },
+        {
+          "source": "#/components/ui/button",
+          "specifiers": [
+            "Button"
+          ]
+        },
+        {
+          "source": "#/components/ui/input",
+          "specifiers": [
+            "Input"
+          ]
+        },
+        {
+          "source": "#/lib/admin-orders.functions",
+          "specifiers": [
+            "advanceAdminOrderStatusFn",
+            "cancelAdminOrderFn",
+            "listAdminOrdersFn"
+          ]
+        },
+        {
+          "source": "#/lib/admin-orders.server",
+          "specifiers": [
+            "AdminOrderStatusFilter"
+          ]
+        },
+        {
+          "source": "#/lib/cart",
+          "specifiers": [
+            "formatPrice"
+          ]
+        },
+        {
+          "source": "#/lib/order-display",
+          "specifiers": [
+            "FulfillmentTargetStatus",
+            "formatOrderStatus",
+            "formatPaymentStatus",
+            "formatReservationStatus",
+            "getNextFulfillmentAction"
+          ]
+        }
+      ],
+      "exports": [
+        "Route"
+      ],
+      "totalLines": 407,
+      "hasStructuralAnalysis": true
+    },
+    "src/routes/admin.products.tsx": {
+      "filePath": "src/routes/admin.products.tsx",
+      "contentHash": "1473a256091774706e0711559cbcf928d8e04dd82839d13c7aceb6436d5a8d97",
+      "functions": [
+        {
+          "name": "validateSearch",
+          "params": [
+            "search"
+          ],
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "formatCaughtError",
+          "params": [
+            "caught"
+          ],
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "AdminProductsPage",
+          "params": [],
+          "exported": false,
+          "lineCount": 770
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "createFileRoute",
+            "useRouter"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "FormEvent",
+            "useEffect",
+            "useState"
+          ]
+        },
+        {
+          "source": "#/components/ui/button",
+          "specifiers": [
+            "Button"
+          ]
+        },
+        {
+          "source": "#/components/ui/input",
+          "specifiers": [
+            "Input"
+          ]
+        },
+        {
+          "source": "#/components/ui/label",
+          "specifiers": [
+            "Label"
+          ]
+        },
+        {
+          "source": "#/components/ui/switch",
+          "specifiers": [
+            "Switch"
+          ]
+        },
+        {
+          "source": "#/components/ui/textarea",
+          "specifiers": [
+            "Textarea"
+          ]
+        },
+        {
+          "source": "#/lib/admin-products.functions",
+          "specifiers": [
+            "addAdminProductImageFn",
+            "createAdminProductFn",
+            "createAdminVariantFn",
+            "deleteAdminProductImageFn",
+            "listAdminProductsFn",
+            "setAdminProductPrimaryImageFn",
+            "updateAdminProductFn",
+            "updateAdminVariantFn"
+          ]
+        },
+        {
+          "source": "#/lib/admin-products.server",
+          "specifiers": [
+            "AdminProduct",
+            "AdminProductImage",
+            "AdminProductStatusFilter",
+            "AdminVariant",
+            "ProductStatus"
+          ]
+        },
+        {
+          "source": "#/lib/cart",
+          "specifiers": [
+            "formatPrice"
+          ]
+        }
+      ],
+      "exports": [
+        "Route"
+      ],
+      "totalLines": 857,
+      "hasStructuralAnalysis": true
+    },
+    "src/routes/admin.reviews.tsx": {
+      "filePath": "src/routes/admin.reviews.tsx",
+      "contentHash": "2bed47ba0fb62ca81b299d8f4b226567880e132e209c4c7bf31facd13e04f0a9",
+      "functions": [
+        {
+          "name": "AdminReviewsPage",
+          "params": [],
+          "exported": false,
+          "lineCount": 169
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "createFileRoute",
+            "useRouter"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "Check",
+            "MessageSquare",
+            "ShieldCheck",
+            "Star",
+            "X"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "useState"
+          ]
+        },
+        {
+          "source": "#/components/ui/button",
+          "specifiers": [
+            "Button"
+          ]
+        },
+        {
+          "source": "#/lib/reviews.functions",
+          "specifiers": [
+            "getPendingReviewsFn",
+            "updateReviewStatusFn"
+          ]
+        }
+      ],
+      "exports": [
+        "Route"
+      ],
+      "totalLines": 190,
+      "hasStructuralAnalysis": true
+    },
+    "src/routes/admin.tsx": {
+      "filePath": "src/routes/admin.tsx",
+      "contentHash": "89073103e20ec74ab434930f242a89a88dcfea7dde6e49ad241bc3ad24bcbd29",
+      "functions": [
+        {
+          "name": "AdminLayout",
+          "params": [],
+          "exported": false,
+          "lineCount": 100
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "createFileRoute",
+            "Link",
+            "Outlet",
+            "redirect"
+          ]
+        },
+        {
+          "source": "#/components/MarocShopLogo",
+          "specifiers": [
+            "MarocShopLogo"
+          ]
+        },
+        {
+          "source": "#/lib/auth.functions",
+          "specifiers": [
+            "getAuthContext"
+          ]
+        }
+      ],
+      "exports": [
+        "Route"
+      ],
+      "totalLines": 123,
+      "hasStructuralAnalysis": true
+    },
+    "src/routes/api/contact.ts": {
+      "filePath": "src/routes/api/contact.ts",
+      "contentHash": "a8de73b9c3b22a8b3d72e323f8582465d0623a30c2f57009e24ae6932742ab71",
+      "functions": [
+        {
+          "name": "getClientAddress",
+          "params": [
+            "request"
+          ],
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "getRateLimitKey",
+          "params": [
+            "address"
+          ],
+          "exported": false,
+          "lineCount": 4
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "node:crypto",
+          "specifiers": [
+            "createHash"
+          ]
+        },
+        {
+          "source": "node:net",
+          "specifiers": [
+            "isIP"
+          ]
+        },
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "createFileRoute"
+          ]
+        },
+        {
+          "source": "zod",
+          "specifiers": [
+            "z"
+          ]
+        },
+        {
+          "source": "#/lib/auth-rate-limit",
+          "specifiers": [
+            "consumeRateLimit",
+            "RateLimitResult"
+          ]
+        },
+        {
+          "source": "#/lib/email",
+          "specifiers": [
+            "sendContactEmail"
+          ]
+        }
+      ],
+      "exports": [
+        "Route"
+      ],
+      "totalLines": 108,
+      "hasStructuralAnalysis": true
+    },
+    "src/routes/api/health.ts": {
+      "filePath": "src/routes/api/health.ts",
+      "contentHash": "577ea347c4267567376e20e11a0ddef52844d3483aae015c4e5f8ad4f08e429d",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "createFileRoute"
+          ]
+        },
+        {
+          "source": "drizzle-orm",
+          "specifiers": [
+            "sql"
+          ]
+        },
+        {
+          "source": "#/db",
+          "specifiers": [
+            "db"
+          ]
+        }
+      ],
+      "exports": [
+        "Route"
+      ],
+      "totalLines": 36,
+      "hasStructuralAnalysis": true
+    },
+    "src/routes/api/stripe/webhook.ts": {
+      "filePath": "src/routes/api/stripe/webhook.ts",
+      "contentHash": "ce5aaa361175dd1783a0dab643f3dcc24eecaf594d57ca1a96d0727d81d3125b",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "createFileRoute"
+          ]
+        },
+        {
+          "source": "stripe",
+          "specifiers": [
+            "Stripe"
+          ]
+        },
+        {
+          "source": "#/lib/payments.server",
+          "specifiers": [
+            "handlePaymentWebhookEvent"
+          ]
+        }
+      ],
+      "exports": [
+        "Route"
+      ],
+      "totalLines": 50,
+      "hasStructuralAnalysis": true
+    },
+    "src/routes/checkout.tsx": {
+      "filePath": "src/routes/checkout.tsx",
+      "contentHash": "25887b858462fcc5cc6a858f4a5470090848acab2a1a534259dad027543fe46e",
+      "functions": [
+        {
+          "name": "describeCheckoutError",
+          "params": [
+            "error"
+          ],
+          "exported": true,
+          "lineCount": 22
+        },
+        {
+          "name": "CheckoutPage",
+          "params": [],
+          "exported": false,
+          "lineCount": 326
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "createFileRoute",
+            "Link",
+            "redirect"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "FormEvent",
+            "useRef",
+            "useState"
+          ]
+        },
+        {
+          "source": "#/components/ui/button",
+          "specifiers": [
+            "Button"
+          ]
+        },
+        {
+          "source": "#/components/ui/input",
+          "specifiers": [
+            "Input"
+          ]
+        },
+        {
+          "source": "#/components/ui/label",
+          "specifiers": [
+            "Label"
+          ]
+        },
+        {
+          "source": "#/lib/auth.functions",
+          "specifiers": [
+            "getAuthContext"
+          ]
+        },
+        {
+          "source": "#/lib/cart",
+          "specifiers": [
+            "formatPrice",
+            "useCart"
+          ]
+        },
+        {
+          "source": "#/lib/checkout.functions",
+          "specifiers": [
+            "checkoutCartFn",
+            "getSavedShippingAddressFn"
+          ]
+        },
+        {
+          "source": "#/lib/shipping",
+          "specifiers": [
+            "calculateShippingAmount",
+            "getAmountToFreeShipping"
+          ]
+        }
+      ],
+      "exports": [
+        "Route",
+        "describeCheckoutError"
+      ],
+      "totalLines": 379,
+      "hasStructuralAnalysis": true
+    },
+    "src/routes/contact.tsx": {
+      "filePath": "src/routes/contact.tsx",
+      "contentHash": "063bceb253b42e13f87fb1cb2fced21912b1e9f9ac9f9dd6e00c4ad1c4ebf29c",
+      "functions": [
+        {
+          "name": "ContactPage",
+          "params": [],
+          "exported": false,
+          "lineCount": 25
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "createFileRoute"
+          ]
+        },
+        {
+          "source": "@/components/ContactForm",
+          "specifiers": [
+            "ContactForm"
+          ]
+        }
+      ],
+      "exports": [
+        "Route"
+      ],
+      "totalLines": 34,
+      "hasStructuralAnalysis": true
+    },
+    "src/routes/index.tsx": {
+      "filePath": "src/routes/index.tsx",
+      "contentHash": "b1ee3802df8f780ca19ebc08c181464312fbe6639e9ba17997174d00b9093167",
+      "functions": [
+        {
+          "name": "HomePage",
+          "params": [],
+          "exported": false,
+          "lineCount": 365
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "createFileRoute",
+            "Link"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "ArrowRight",
+            "Check",
+            "Leaf",
+            "Package",
+            "ShieldCheck",
+            "Sparkles",
+            "Truck"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "useMemo",
+            "useState"
+          ]
+        },
+        {
+          "source": "#/components/ui/button",
+          "specifiers": [
+            "Button"
+          ]
+        },
+        {
+          "source": "#/lib/cart",
+          "specifiers": [
+            "formatPrice",
+            "useCart"
+          ]
+        },
+        {
+          "source": "#/lib/catalog.functions",
+          "specifiers": [
+            "listStorefrontProductsFn"
+          ]
+        },
+        {
+          "source": "#/lib/catalog.server",
+          "specifiers": [
+            "StorefrontProduct"
+          ]
+        }
+      ],
+      "exports": [
+        "Route"
+      ],
+      "totalLines": 409,
+      "hasStructuralAnalysis": true
+    },
+    "src/routes/products.$slug.tsx": {
+      "filePath": "src/routes/products.$slug.tsx",
+      "contentHash": "678383b44fa40a97ed853aa2feb81fb1f3b12681d9f90d56ef6185203ecb5e0e",
+      "functions": [
+        {
+          "name": "ProductNotFound",
+          "params": [],
+          "exported": false,
+          "lineCount": 25
+        },
+        {
+          "name": "ProductDetailView",
+          "params": [
+            "{ product }"
+          ],
+          "exported": false,
+          "lineCount": 1021
+        },
+        {
+          "name": "ProductDetailPage",
+          "params": [],
+          "exported": false,
+          "lineCount": 9
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "createFileRoute",
+            "Link"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "AlertTriangle",
+            "ArrowLeft",
+            "Check",
+            "CheckCircle2",
+            "Heart",
+            "MapPin",
+            "Minus",
+            "Package",
+            "Plus",
+            "ShieldCheck",
+            "ShoppingBag",
+            "Sparkles",
+            "Star",
+            "Truck"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "useState"
+          ]
+        },
+        {
+          "source": "#/components/ui/button",
+          "specifiers": [
+            "Button"
+          ]
+        },
+        {
+          "source": "#/lib/cart",
+          "specifiers": [
+            "formatPrice",
+            "MAX_CART_QUANTITY",
+            "useCart"
+          ]
+        },
+        {
+          "source": "#/lib/catalog.functions",
+          "specifiers": [
+            "getProductDetailBySlugFn"
+          ]
+        },
+        {
+          "source": "#/lib/catalog.server",
+          "specifiers": [
+            "RelatedProductSummary",
+            "StorefrontProductDetail"
+          ]
+        },
+        {
+          "source": "#/lib/reviews",
+          "specifiers": [
+            "useReviews"
+          ]
+        },
+        {
+          "source": "#/lib/wishlist",
+          "specifiers": [
+            "useWishlist"
+          ]
+        }
+      ],
+      "exports": [
+        "Route"
+      ],
+      "totalLines": 1093,
+      "hasStructuralAnalysis": true
+    },
+    "src/routes/shop.tsx": {
+      "filePath": "src/routes/shop.tsx",
+      "contentHash": "b8eab057e4d7bbaf4e9dcd24a6e1d2379322a6c51eb258e2035f413c43545227",
+      "functions": [
+        {
+          "name": "ShopPage",
+          "params": [],
+          "exported": false,
+          "lineCount": 488
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "createFileRoute",
+            "Link"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "ArrowRight",
+            "Check",
+            "Heart",
+            "Package",
+            "Search",
+            "SlidersHorizontal",
+            "X"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "useMemo",
+            "useState"
+          ]
+        },
+        {
+          "source": "zod",
+          "specifiers": [
+            "z"
+          ]
+        },
+        {
+          "source": "#/components/ui/button",
+          "specifiers": [
+            "Button"
+          ]
+        },
+        {
+          "source": "#/lib/cart",
+          "specifiers": [
+            "formatPrice",
+            "useCart"
+          ]
+        },
+        {
+          "source": "#/lib/catalog.functions",
+          "specifiers": [
+            "listStorefrontProductsFn"
+          ]
+        },
+        {
+          "source": "#/lib/catalog.server",
+          "specifiers": [
+            "StorefrontProduct"
+          ]
+        },
+        {
+          "source": "#/lib/wishlist",
+          "specifiers": [
+            "useWishlist"
+          ]
+        }
+      ],
+      "exports": [
+        "Route"
+      ],
+      "totalLines": 521,
+      "hasStructuralAnalysis": true
+    },
+    "src/routes/sign-in.tsx": {
+      "filePath": "src/routes/sign-in.tsx",
+      "contentHash": "12a82cbc7c70cc398b071ba9d2d1b94e8e13832f7681e03e8d1c2efcae207331",
+      "functions": [
+        {
+          "name": "safeReturnPath",
+          "params": [
+            "value"
+          ],
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "SignInPage",
+          "params": [],
+          "exported": false,
+          "lineCount": 215
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "createFileRoute"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "FormEvent",
+            "useState"
+          ]
+        },
+        {
+          "source": "zod",
+          "specifiers": [
+            "z"
+          ]
+        },
+        {
+          "source": "#/lib/auth-client",
+          "specifiers": [
+            "authClient"
+          ]
+        },
+        {
+          "source": "#/lib/cart.functions",
+          "specifiers": [
+            "mergeGuestCartFn"
+          ]
+        }
+      ],
+      "exports": [
+        "Route"
+      ],
+      "totalLines": 235,
+      "hasStructuralAnalysis": true
+    },
+    "src/routes/wishlist.tsx": {
+      "filePath": "src/routes/wishlist.tsx",
+      "contentHash": "40daf8e7ab1cef3d10ee93e908d26d4ac2693bea5a35709bdbc56db04518d3a3",
+      "functions": [
+        {
+          "name": "WishlistPage",
+          "params": [],
+          "exported": false,
+          "lineCount": 249
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@tanstack/react-router",
+          "specifiers": [
+            "createFileRoute",
+            "Link",
+            "redirect"
+          ]
+        },
+        {
+          "source": "lucide-react",
+          "specifiers": [
+            "ArrowLeft",
+            "Check",
+            "Heart",
+            "Package",
+            "Plus",
+            "ShoppingBag",
+            "Trash2"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "useState"
+          ]
+        },
+        {
+          "source": "#/components/ui/button",
+          "specifiers": [
+            "Button"
+          ]
+        },
+        {
+          "source": "#/lib/auth.functions",
+          "specifiers": [
+            "getAuthContext"
+          ]
+        },
+        {
+          "source": "#/lib/cart",
+          "specifiers": [
+            "formatPrice",
+            "useCart"
+          ]
+        },
+        {
+          "source": "#/lib/wishlist",
+          "specifiers": [
+            "useWishlist"
+          ]
+        }
+      ],
+      "exports": [
+        "Route"
+      ],
+      "totalLines": 278,
+      "hasStructuralAnalysis": true
+    },
+    "src/styles.css": {
+      "filePath": "src/styles.css",
+      "contentHash": "137ade2629f36f200ca32051caedd90535092baa55df976892495e906070d699",
+      "functions": [],
+      "classes": [],
+      "imports": [],
+      "exports": [],
+      "totalLines": 354,
+      "hasStructuralAnalysis": false
+    },
+    "src/tasks/expire-reservations.ts": {
+      "filePath": "src/tasks/expire-reservations.ts",
+      "contentHash": "ad4cd89aa5be77cae59c201d8ce9d3d6debaa3e87267913d252565bca8647635",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "nitro/task",
+          "specifiers": [
+            "defineTask"
+          ]
+        },
+        {
+          "source": "#/lib/reservation-expiry.server",
+          "specifiers": [
+            "expireUnpaidReservations"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 26,
+      "hasStructuralAnalysis": true
+    },
+    "src/test/account-page.test.ts": {
+      "filePath": "src/test/account-page.test.ts",
+      "contentHash": "61f26d3c53494f7edc0da1cd58b20e8c983fd631fd2db6705f3b322478d72dc3",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "describe",
+            "expect",
+            "it"
+          ]
+        },
+        {
+          "source": "#/routes/account",
+          "specifiers": [
+            "formatOrderStatus",
+            "formatPaymentStatus",
+            "getPaymentBanner"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 34,
+      "hasStructuralAnalysis": true
+    },
+    "src/test/admin-cache.server.test.ts": {
+      "filePath": "src/test/admin-cache.server.test.ts",
+      "contentHash": "a3d19abc865eb6fe8fc3b6ad3286f0e594c5880a1d6778304e6ee1a867454d63",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "beforeEach",
+            "describe",
+            "expect",
+            "it",
+            "vi"
+          ]
+        },
+        {
+          "source": "#/lib/admin-cache.server",
+          "specifiers": [
+            "deleteAdminCacheKey",
+            "flushAdminCache",
+            "getAdminCacheOverview",
+            "InvalidCacheKeyError",
+            "invalidateAdminCatalogCache"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 173,
+      "hasStructuralAnalysis": true
+    },
+    "src/test/admin-dashboard.test.ts": {
+      "filePath": "src/test/admin-dashboard.test.ts",
+      "contentHash": "d50f701c31ce8c462ddc7c29b77db0f4bacf47db46e6e102694c4cb5c201b467",
+      "functions": [
+        {
+          "name": "makeDirectChain",
+          "params": [
+            "rows"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "makeWhereChain",
+          "params": [
+            "rows"
+          ],
+          "exported": false,
+          "lineCount": 4
+        },
+        {
+          "name": "setupMocks",
+          "params": [
+            "{\n\tuserRows,\n\torderRows,\n\tproductRows,\n\tinventoryRows,\n}"
+          ],
+          "exported": false,
+          "lineCount": 20
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "beforeEach",
+            "describe",
+            "expect",
+            "it",
+            "vi"
+          ]
+        },
+        {
+          "source": "#/lib/admin-users.server",
+          "specifiers": [
+            "getAdminDashboardStats"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 96,
+      "hasStructuralAnalysis": true
+    },
+    "src/test/admin-inventory.server.test.ts": {
+      "filePath": "src/test/admin-inventory.server.test.ts",
+      "contentHash": "f5219ed8e6e33d9a41e9b77a5ffccd90b0b991b668c1db2fd1c78784ac98812b",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "beforeEach",
+            "describe",
+            "expect",
+            "it",
+            "vi"
+          ]
+        },
+        {
+          "source": "#/lib/admin-inventory.server",
+          "specifiers": [
+            "AdminInventoryLotNotFoundError",
+            "AdminInventoryVariantNotFoundError",
+            "adjustInventoryLot",
+            "InvalidInventoryAdjustmentError",
+            "listAdminInventory",
+            "receiveInventoryLot",
+            "setInventoryLotQuarantine"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 272,
+      "hasStructuralAnalysis": true
+    },
+    "src/test/admin-orders.server.test.ts": {
+      "filePath": "src/test/admin-orders.server.test.ts",
+      "contentHash": "06abf4872bb821de7899f228a25cfb0501155d0090da39ee95f40a90e6bb4a26",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "beforeEach",
+            "describe",
+            "expect",
+            "it",
+            "vi"
+          ]
+        },
+        {
+          "source": "#/lib/admin-orders.server",
+          "specifiers": [
+            "AdminOrderNotFoundError",
+            "advanceAdminOrderStatus",
+            "cancelAdminOrder",
+            "InvalidOrderTransitionError",
+            "listAdminOrders"
+          ]
+        },
+        {
+          "source": "#/lib/order-display",
+          "specifiers": [
+            "getNextFulfillmentAction"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 395,
+      "hasStructuralAnalysis": true
+    },
+    "src/test/admin-products.server.test.ts": {
+      "filePath": "src/test/admin-products.server.test.ts",
+      "contentHash": "c7071519dba7c47b5b3eedb7788c3b0ea174d434c12b258193d51c7ed713299e",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "beforeEach",
+            "describe",
+            "expect",
+            "it",
+            "vi"
+          ]
+        },
+        {
+          "source": "#/lib/admin-products.server",
+          "specifiers": [
+            "AdminProductImageNotFoundError",
+            "AdminProductNotFoundError",
+            "addAdminProductImage",
+            "createAdminProduct",
+            "createAdminVariant",
+            "deleteAdminProductImage",
+            "listAdminProducts",
+            "setAdminProductPrimaryImage",
+            "slugifyProductName",
+            "updateAdminProduct"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 380,
+      "hasStructuralAnalysis": true
+    },
+    "src/test/cache.server.test.ts": {
+      "filePath": "src/test/cache.server.test.ts",
+      "contentHash": "2428e4e63b551bc665e3ec4617f6d2b6f581ff4e90c428bd442ef80ece97b29a",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "beforeEach",
+            "describe",
+            "expect",
+            "it",
+            "vi"
+          ]
+        },
+        {
+          "source": "#/lib/cache.server",
+          "specifiers": [
+            "CATALOG_CACHE_TTL_SECONDS",
+            "deleteCachedKeys",
+            "getCachedCatalogValue",
+            "getCachedJson",
+            "getCatalogProductDetailCacheKey",
+            "getCatalogProductsCacheKey",
+            "invalidateCatalogCache",
+            "setCachedJson"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 122,
+      "hasStructuralAnalysis": true
+    },
+    "src/test/cart-drawer.test.tsx": {
+      "filePath": "src/test/cart-drawer.test.tsx",
+      "contentHash": "fd790582c9b9374efc7d0e19aedcd54441d43a428db68563ef0ac2d4a9872cc4",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@testing-library/react",
+          "specifiers": [
+            "act",
+            "render",
+            "screen"
+          ]
+        },
+        {
+          "source": "@testing-library/user-event",
+          "specifiers": [
+            "userEvent"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "ReactNode"
+          ]
+        },
+        {
+          "source": "vitest",
+          "specifiers": [
+            "beforeEach",
+            "describe",
+            "expect",
+            "it",
+            "vi"
+          ]
+        },
+        {
+          "source": "#/components/StorefrontHeader",
+          "specifiers": [
+            "StorefrontHeader"
+          ]
+        },
+        {
+          "source": "#/lib/cart",
+          "specifiers": [
+            "writeCart"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 99,
+      "hasStructuralAnalysis": true
+    },
+    "src/test/cart.server.test.ts": {
+      "filePath": "src/test/cart.server.test.ts",
+      "contentHash": "2262d37c6b45629ace093e86c56832834f9ab76776b8d0659e56e874a53be7f4",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "beforeEach",
+            "describe",
+            "expect",
+            "it",
+            "vi"
+          ]
+        },
+        {
+          "source": "#/lib/cart.server",
+          "specifiers": [
+            "CartNotFoundError",
+            "CartVariantUnavailableError",
+            "getCartById",
+            "getOrCreateCart",
+            "upsertCartLines"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 226,
+      "hasStructuralAnalysis": true
+    },
+    "src/test/catalog.server.test.ts": {
+      "filePath": "src/test/catalog.server.test.ts",
+      "contentHash": "d3be5a0e209257c21b5bd87b916f2abe1ca9a8df692a5e3deef97e9f19e66b1c",
+      "functions": [
+        {
+          "name": "makeWhereQuery",
+          "params": [
+            "rows"
+          ],
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "makeLimitQuery",
+          "params": [
+            "rows"
+          ],
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "makeOrderByQuery",
+          "params": [
+            "rows"
+          ],
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "makeDirectOrderByQuery",
+          "params": [
+            "rows"
+          ],
+          "exported": false,
+          "lineCount": 8
+        },
+        {
+          "name": "makeGroupByQuery",
+          "params": [
+            "rows"
+          ],
+          "exported": false,
+          "lineCount": 14
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "beforeEach",
+            "describe",
+            "expect",
+            "it",
+            "vi"
+          ]
+        },
+        {
+          "source": "#/lib/catalog.server",
+          "specifiers": [
+            "getProductDetailBySlug",
+            "listStorefrontProducts"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 454,
+      "hasStructuralAnalysis": true
+    },
+    "src/test/checkout-page.test.ts": {
+      "filePath": "src/test/checkout-page.test.ts",
+      "contentHash": "f8b4e3b4dc3d63c64de3492160be469e227e764d05a550c1049c80e2ae43a7e8",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "describe",
+            "expect",
+            "it"
+          ]
+        },
+        {
+          "source": "#/routes/checkout",
+          "specifiers": [
+            "describeCheckoutError"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 23,
+      "hasStructuralAnalysis": true
+    },
+    "src/test/checkout-prefill.test.tsx": {
+      "filePath": "src/test/checkout-prefill.test.tsx",
+      "contentHash": "3c4b09bfb97da22defe16dfcabce0c28b22a3bfdba9ace1a1c8691937dab5336",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@testing-library/react",
+          "specifiers": [
+            "render",
+            "screen"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "ReactNode"
+          ]
+        },
+        {
+          "source": "vitest",
+          "specifiers": [
+            "beforeEach",
+            "describe",
+            "expect",
+            "it",
+            "vi"
+          ]
+        },
+        {
+          "source": "#/routes/checkout",
+          "specifiers": [
+            "Route"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 108,
+      "hasStructuralAnalysis": true
+    },
+    "src/test/checkout.functions.test.ts": {
+      "filePath": "src/test/checkout.functions.test.ts",
+      "contentHash": "b6f66406476040718f07e87ed3d5ed3a7be26936d6a90cab171cc31fa3a41af3",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "describe",
+            "expect",
+            "it"
+          ]
+        },
+        {
+          "source": "#/lib/checkout.functions",
+          "specifiers": [
+            "checkoutErrorResponse"
+          ]
+        },
+        {
+          "source": "#/lib/checkout.server",
+          "specifiers": [
+            "EmptyCartError",
+            "MixedCurrencyError",
+            "OrderNotFoundError",
+            "VariantUnavailableError"
+          ]
+        },
+        {
+          "source": "#/lib/inventory.server",
+          "specifiers": [
+            "InsufficientInventoryError",
+            "InventoryOrderNotReservableError",
+            "InventoryReservationStateError"
+          ]
+        },
+        {
+          "source": "#/lib/payments.server",
+          "specifiers": [
+            "PaymentAttemptExistsError"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 63,
+      "hasStructuralAnalysis": true
+    },
+    "src/test/checkout.server.test.ts": {
+      "filePath": "src/test/checkout.server.test.ts",
+      "contentHash": "3b505b0540ff9b9dfd7d7bd66bc314c014f4aff315d11e8696705672a52f7b08",
+      "functions": [
+        {
+          "name": "makeChainable",
+          "params": [
+            "rows"
+          ],
+          "exported": false,
+          "lineCount": 16
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "beforeEach",
+            "describe",
+            "expect",
+            "it",
+            "vi"
+          ]
+        },
+        {
+          "source": "#/db/schema",
+          "specifiers": [
+            "orderAddresses",
+            "orderEvents",
+            "orderItems",
+            "orders"
+          ]
+        },
+        {
+          "source": "#/lib/checkout.server",
+          "specifiers": [
+            "EmptyCartError",
+            "MixedCurrencyError",
+            "startCheckout",
+            "VariantUnavailableError"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 270,
+      "hasStructuralAnalysis": true
+    },
+    "src/test/health.test.ts": {
+      "filePath": "src/test/health.test.ts",
+      "contentHash": "900db0f43abb1df09169f5fe192e184c81412095e73f096d21b97dfdfd964919",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "afterEach",
+            "beforeEach",
+            "describe",
+            "expect",
+            "it",
+            "vi"
+          ]
+        },
+        {
+          "source": "#/routes/api/health",
+          "specifiers": [
+            "Route"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 68,
+      "hasStructuralAnalysis": true
+    },
+    "src/test/home-page.test.tsx": {
+      "filePath": "src/test/home-page.test.tsx",
+      "contentHash": "7097f67c0e52d3491f4574c46766d48e0f85a67572a471e771d1d5febe8db158",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@testing-library/react",
+          "specifiers": [
+            "render",
+            "screen"
+          ]
+        },
+        {
+          "source": "@testing-library/user-event",
+          "specifiers": [
+            "userEvent"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "ReactNode"
+          ]
+        },
+        {
+          "source": "vitest",
+          "specifiers": [
+            "beforeEach",
+            "describe",
+            "expect",
+            "it",
+            "vi"
+          ]
+        },
+        {
+          "source": "#/lib/catalog.server",
+          "specifiers": [
+            "StorefrontProduct"
+          ]
+        },
+        {
+          "source": "#/routes/index",
+          "specifiers": [
+            "Route"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 154,
+      "hasStructuralAnalysis": true
+    },
+    "src/test/inventory.server.test.ts": {
+      "filePath": "src/test/inventory.server.test.ts",
+      "contentHash": "b3d6b18d48d4046b8b98c55ef5f6b05caca8fa9849e6a9b94dc2a2bc3bc5e7b8",
+      "functions": [
+        {
+          "name": "chainable",
+          "params": [
+            "rows"
+          ],
+          "exported": false,
+          "lineCount": 15
+        },
+        {
+          "name": "queryBuilder",
+          "params": [],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "insertBuilder",
+          "params": [
+            "table"
+          ],
+          "exported": false,
+          "lineCount": 16
+        },
+        {
+          "name": "updateBuilder",
+          "params": [
+            "table"
+          ],
+          "exported": false,
+          "lineCount": 17
+        },
+        {
+          "name": "queueSelect",
+          "params": [
+            "table",
+            "...rows"
+          ],
+          "exported": false,
+          "lineCount": 5
+        },
+        {
+          "name": "queueReturning",
+          "params": [
+            "store",
+            "table",
+            "...rows"
+          ],
+          "exported": false,
+          "lineCount": 9
+        },
+        {
+          "name": "lot",
+          "params": [
+            "overrides"
+          ],
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "activeReservation",
+          "params": [
+            "overrides"
+          ],
+          "exported": false,
+          "lineCount": 9
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "beforeEach",
+            "describe",
+            "expect",
+            "it",
+            "vi"
+          ]
+        },
+        {
+          "source": "#/db/schema",
+          "specifiers": [
+            "inventoryLots",
+            "inventoryMovements",
+            "inventoryReservationItems",
+            "inventoryReservations",
+            "orderItems",
+            "orders"
+          ]
+        },
+        {
+          "source": "#/lib/inventory.server",
+          "specifiers": [
+            "commitInventoryReservationInTransaction",
+            "InventoryReservationNotExpiredError",
+            "InventoryTransaction",
+            "releaseInventoryReservationInTransaction",
+            "reserveOrderInventoryInTransaction"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 311,
+      "hasStructuralAnalysis": true
+    },
+    "src/test/order-email.test.ts": {
+      "filePath": "src/test/order-email.test.ts",
+      "contentHash": "410ed3c6f004e9f10fc19347770235980c03d355cb2f2b0a48ac2501650a0cfc",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "beforeEach",
+            "describe",
+            "expect",
+            "it",
+            "vi"
+          ]
+        },
+        {
+          "source": "#/lib/order-email",
+          "specifiers": [
+            "sendOrderCancellationEmail",
+            "sendOrderConfirmationEmail",
+            "sendOrderFulfillmentEmail"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 101,
+      "hasStructuralAnalysis": true
+    },
+    "src/test/orders.server.test.ts": {
+      "filePath": "src/test/orders.server.test.ts",
+      "contentHash": "20ad4a46f7904585a1fa8674378e7722bf7201bd90ba451ea737e98105e9e45f",
+      "functions": [
+        {
+          "name": "mockQueryChain",
+          "params": [
+            "result"
+          ],
+          "exported": false,
+          "lineCount": 9
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "beforeEach",
+            "describe",
+            "expect",
+            "it",
+            "vi"
+          ]
+        },
+        {
+          "source": "#/lib/orders.server",
+          "specifiers": [
+            "getLatestCustomerShippingAddress",
+            "listCustomerOrders"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 225,
+      "hasStructuralAnalysis": true
+    },
+    "src/test/payments.server.test.ts": {
+      "filePath": "src/test/payments.server.test.ts",
+      "contentHash": "2a4196bd7a0bfe0c348be0e05e102e03bff7505e3ae29e4669d61b1027206b9d",
+      "functions": [
+        {
+          "name": "chainable",
+          "params": [
+            "rows"
+          ],
+          "exported": false,
+          "lineCount": 14
+        },
+        {
+          "name": "queryBuilder",
+          "params": [],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "insertBuilder",
+          "params": [
+            "table"
+          ],
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "updateBuilder",
+          "params": [
+            "table"
+          ],
+          "exported": false,
+          "lineCount": 12
+        },
+        {
+          "name": "queueSelect",
+          "params": [
+            "table",
+            "...rows"
+          ],
+          "exported": false,
+          "lineCount": 3
+        },
+        {
+          "name": "makeEvent",
+          "params": [
+            "data",
+            "type"
+          ],
+          "returnType": "Stripe.Event",
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "checkoutSession",
+          "params": [
+            "overrides"
+          ],
+          "exported": false,
+          "lineCount": 11
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "beforeEach",
+            "describe",
+            "expect",
+            "it",
+            "vi"
+          ]
+        },
+        {
+          "source": "stripe",
+          "specifiers": [
+            "Stripe"
+          ]
+        },
+        {
+          "source": "#/db/schema",
+          "specifiers": [
+            "inventoryReservations",
+            "orderEvents",
+            "orders",
+            "paymentAttempts",
+            "paymentWebhookEvents"
+          ]
+        },
+        {
+          "source": "#/lib/payments.server",
+          "specifiers": [
+            "createPaymentAttempt",
+            "handlePaymentWebhookEvent",
+            "PaymentAttemptExistsError",
+            "PaymentAttemptNotReadyError"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 467,
+      "hasStructuralAnalysis": true
+    },
+    "src/test/product-detail-page.test.tsx": {
+      "filePath": "src/test/product-detail-page.test.tsx",
+      "contentHash": "5b7c3792b3539c93984f5937c1eaf5657d2cadaf37d1f506475fdd1c6c0c15e1",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@testing-library/react",
+          "specifiers": [
+            "render",
+            "screen"
+          ]
+        },
+        {
+          "source": "@testing-library/user-event",
+          "specifiers": [
+            "userEvent"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "ReactNode"
+          ]
+        },
+        {
+          "source": "vitest",
+          "specifiers": [
+            "beforeEach",
+            "describe",
+            "expect",
+            "it",
+            "vi"
+          ]
+        },
+        {
+          "source": "#/lib/catalog.server",
+          "specifiers": [
+            "StorefrontProductDetail"
+          ]
+        },
+        {
+          "source": "#/routes/products.$slug",
+          "specifiers": [
+            "Route"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 236,
+      "hasStructuralAnalysis": true
+    },
+    "src/test/reservation-expiry.server.test.ts": {
+      "filePath": "src/test/reservation-expiry.server.test.ts",
+      "contentHash": "f2fdb09ed922d774998ced175ed62d1018e7fe2e584af7a9157d5bbd671038eb",
+      "functions": [
+        {
+          "name": "makeChainable",
+          "params": [
+            "rows"
+          ],
+          "exported": false,
+          "lineCount": 13
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "beforeEach",
+            "describe",
+            "expect",
+            "it",
+            "vi"
+          ]
+        },
+        {
+          "source": "#/db/schema",
+          "specifiers": [
+            "orderEvents",
+            "orders",
+            "paymentAttempts"
+          ]
+        },
+        {
+          "source": "#/lib/inventory.server",
+          "specifiers": [
+            "InventoryReservationStateError"
+          ]
+        },
+        {
+          "source": "#/lib/reservation-expiry.server",
+          "specifiers": [
+            "expireUnpaidReservations"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 125,
+      "hasStructuralAnalysis": true
+    },
+    "src/test/reviews.server.test.ts": {
+      "filePath": "src/test/reviews.server.test.ts",
+      "contentHash": "f0fd21b26998e66b8bcab08196f65f18bfec90b746789055a79d62533d56eaa0",
+      "functions": [
+        {
+          "name": "mockLimitChain",
+          "params": [
+            "result"
+          ],
+          "exported": false,
+          "lineCount": 10
+        },
+        {
+          "name": "mockOffsetChain",
+          "params": [
+            "result"
+          ],
+          "exported": false,
+          "lineCount": 11
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "beforeEach",
+            "describe",
+            "expect",
+            "it",
+            "vi"
+          ]
+        },
+        {
+          "source": "#/lib/reviews.server",
+          "specifiers": [
+            "canUserReview",
+            "getPendingReviews",
+            "getReviewSummary",
+            "updateReviewStatus"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 233,
+      "hasStructuralAnalysis": true
+    },
+    "src/test/setup.ts": {
+      "filePath": "src/test/setup.ts",
+      "contentHash": "1a3c0ab051b8c586a5b6defc1902ffa4cd5709cf0841a3afb7acff23ef1ecb7c",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@testing-library/jest-dom/vitest",
+          "specifiers": []
+        },
+        {
+          "source": "@testing-library/react",
+          "specifiers": [
+            "cleanup"
+          ]
+        },
+        {
+          "source": "vitest",
+          "specifiers": [
+            "afterEach"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 9,
+      "hasStructuralAnalysis": true
+    },
+    "src/test/shipping.test.ts": {
+      "filePath": "src/test/shipping.test.ts",
+      "contentHash": "1c4f8654073bb8986a9a384f8206b5c58542775dee2165590986dce24d272199",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "describe",
+            "expect",
+            "it"
+          ]
+        },
+        {
+          "source": "#/lib/shipping",
+          "specifiers": [
+            "calculateShippingAmount",
+            "DEFAULT_SHIPPING_AMOUNT",
+            "FREE_SHIPPING_THRESHOLD",
+            "getAmountToFreeShipping"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 29,
+      "hasStructuralAnalysis": true
+    },
+    "src/test/shop-page.test.tsx": {
+      "filePath": "src/test/shop-page.test.tsx",
+      "contentHash": "f6a771812385400a4e6de1c4dcdfe372ccf7ca5d40ca04f504561384949ede65",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@testing-library/react",
+          "specifiers": [
+            "render",
+            "screen"
+          ]
+        },
+        {
+          "source": "@testing-library/user-event",
+          "specifiers": [
+            "userEvent"
+          ]
+        },
+        {
+          "source": "react",
+          "specifiers": [
+            "ReactNode"
+          ]
+        },
+        {
+          "source": "vitest",
+          "specifiers": [
+            "beforeEach",
+            "describe",
+            "expect",
+            "it",
+            "vi"
+          ]
+        },
+        {
+          "source": "#/lib/catalog.server",
+          "specifiers": [
+            "StorefrontProduct"
+          ]
+        },
+        {
+          "source": "#/routes/shop",
+          "specifiers": [
+            "Route"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 224,
+      "hasStructuralAnalysis": true
+    },
+    "src/test/stripe-webhook.test.ts": {
+      "filePath": "src/test/stripe-webhook.test.ts",
+      "contentHash": "032be96cf2f7f60a765d126102bba926c70d84bee8a7b43c1a790e7489876d00",
+      "functions": [
+        {
+          "name": "postWebhook",
+          "params": [
+            "body",
+            "signature"
+          ],
+          "exported": false,
+          "lineCount": 10
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "afterEach",
+            "beforeEach",
+            "describe",
+            "expect",
+            "it",
+            "vi"
+          ]
+        },
+        {
+          "source": "#/routes/api/stripe/webhook",
+          "specifiers": [
+            "Route"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 97,
+      "hasStructuralAnalysis": true
+    },
+    "src/test/wishlist.server.test.ts": {
+      "filePath": "src/test/wishlist.server.test.ts",
+      "contentHash": "f69d87201dc9bcb9ed49cc461cdee112ae854d0bea8476876174fd10347655ba",
+      "functions": [
+        {
+          "name": "mockLimitChain",
+          "params": [
+            "result"
+          ],
+          "exported": false,
+          "lineCount": 7
+        }
+      ],
+      "classes": [],
+      "imports": [
+        {
+          "source": "vitest",
+          "specifiers": [
+            "beforeEach",
+            "describe",
+            "expect",
+            "it",
+            "vi"
+          ]
+        },
+        {
+          "source": "#/lib/wishlist.server",
+          "specifiers": [
+            "addToWishlist",
+            "isInWishlist",
+            "moveToCart",
+            "removeFromWishlist"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 146,
+      "hasStructuralAnalysis": true
+    },
+    "vite.config.ts": {
+      "filePath": "vite.config.ts",
+      "contentHash": "8aae59284db895cac19ba914aedb1d2ec6f8b4a9ac8ea78d80e017b1f511ff7d",
+      "functions": [],
+      "classes": [],
+      "imports": [
+        {
+          "source": "@rolldown/plugin-babel",
+          "specifiers": [
+            "babel"
+          ]
+        },
+        {
+          "source": "@tailwindcss/vite",
+          "specifiers": [
+            "tailwindcss"
+          ]
+        },
+        {
+          "source": "@tanstack/devtools-vite",
+          "specifiers": [
+            "devtools"
+          ]
+        },
+        {
+          "source": "@tanstack/react-start/plugin/vite",
+          "specifiers": [
+            "tanstackStart"
+          ]
+        },
+        {
+          "source": "@vitejs/plugin-react",
+          "specifiers": [
+            "viteReact",
+            "reactCompilerPreset"
+          ]
+        },
+        {
+          "source": "nitro/vite",
+          "specifiers": [
+            "nitro"
+          ]
+        },
+        {
+          "source": "vite",
+          "specifiers": [
+            "defineConfig"
+          ]
+        }
+      ],
+      "exports": [],
+      "totalLines": 35,
+      "hasStructuralAnalysis": true
+    }
+  },
+  "deletedFiles": [
+    "src/mcp-todos.ts",
+    "src/routes/mcp.ts",
+    "src/utils/mcp-handler.ts"
+  ]
+}

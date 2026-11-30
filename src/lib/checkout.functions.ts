@@ -24,6 +24,7 @@ export const addressSchema = z.object({
 export const checkoutInputSchema = z.object({
 	idempotencyKey: z.string().trim().min(1).max(128),
 	address: addressSchema,
+	promoCode: z.string().trim().max(40).optional(),
 	items: z
 		.array(
 			z.object({
@@ -42,6 +43,7 @@ export type CheckoutInput = z.infer<typeof checkoutInputSchema>;
 const CHECKOUT_ERROR_STATUS: Record<string, number> = {
 	EmptyCartError: 400,
 	MixedCurrencyError: 400,
+	PromoCodeInvalidError: 400,
 	OrderNotFoundError: 404,
 	InventoryOrderNotFoundError: 404,
 	InventoryReservationNotFoundError: 404,
@@ -83,6 +85,7 @@ export const checkoutCartFn = createServerFn({ method: "POST" })
 				idempotencyKey: data.idempotencyKey,
 				address: data.address,
 				items: data.items,
+				promoCode: data.promoCode,
 			});
 			const { attempt, checkoutUrl } = await createPaymentAttempt({
 				orderId: order.id,

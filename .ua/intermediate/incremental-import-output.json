@@ -1,0 +1,551 @@
+{
+  "scriptCompleted": true,
+  "stats": {
+    "filesScanned": 176,
+    "filesWithImports": 99,
+    "totalEdges": 265
+  },
+  "failures": [],
+  "importMap": {
+    ".agents/skills/better-auth-best-practices/SKILL.md": [],
+    ".agents/skills/better-auth-security-best-practices/SKILL.md": [],
+    ".agents/skills/create-auth/SKILL.md": [],
+    ".agents/skills/email-and-password-best-practices/SKILL.md": [],
+    ".agents/skills/organization-best-practices/SKILL.md": [],
+    ".agents/skills/two-factor-authentication-best-practices/SKILL.md": [],
+    ".cta.json": [],
+    ".cursorrules": [],
+    ".dockerignore": [],
+    ".env.example": [],
+    ".github/workflows/ci.yml": [],
+    ".playwright-mcp/page-2026-11-28T10-38-29-089Z.yml": [],
+    ".playwright-mcp/page-2026-11-28T10-39-22-208Z.yml": [],
+    ".playwright-mcp/page-2026-11-28T10-50-05-942Z.yml": [],
+    ".playwright-mcp/page-2026-11-28T10-54-39-257Z.yml": [],
+    "CONTEXT.md": [],
+    "Dockerfile": [],
+    "README.md": [],
+    "biome.json": [],
+    "components.json": [],
+    "docker-compose.yml": [],
+    "docs/adr/0001-lot-based-inventory-ledger.md": [],
+    "docs/superpowers/plans/2026-11-25-checkout-stripe-payment.md": [],
+    "drizzle.config.ts": [],
+    "drizzle/0000_thankful_marrow.sql": [],
+    "drizzle/0001_nostalgic_true_believers.sql": [],
+    "drizzle/0002_damp_sentinel.sql": [],
+    "drizzle/0003_careful_valeria_richards.sql": [],
+    "drizzle/0004_legal_edwin_jarvis.sql": [],
+    "drizzle/0005_wide_christian_walker.sql": [],
+    "drizzle/0006_clean_azazel.sql": [],
+    "drizzle/0007_silly_roughhouse.sql": [],
+    "drizzle/meta/0000_snapshot.json": [],
+    "drizzle/meta/0001_snapshot.json": [],
+    "drizzle/meta/0002_snapshot.json": [],
+    "drizzle/meta/0003_snapshot.json": [],
+    "drizzle/meta/0004_snapshot.json": [],
+    "drizzle/meta/0005_snapshot.json": [],
+    "drizzle/meta/0006_snapshot.json": [],
+    "drizzle/meta/0007_snapshot.json": [],
+    "drizzle/meta/_journal.json": [],
+    "e2e/auth-helper.ts": [],
+    "e2e/authenticated.spec.ts": [
+      "e2e/auth-helper.ts"
+    ],
+    "e2e/storefront.spec.ts": [],
+    "package.json": [],
+    "playwright.config.ts": [],
+    "pnpm-workspace.yaml": [],
+    "scripts/seed.ts": [],
+    "scripts/test-email.ts": [],
+    "skills-lock.json": [],
+    "src/components/ContactForm.test.tsx": [
+      "src/components/ContactForm.tsx"
+    ],
+    "src/components/ContactForm.tsx": [
+      "src/components/ui/button.tsx",
+      "src/components/ui/input.tsx",
+      "src/components/ui/label.tsx",
+      "src/components/ui/textarea.tsx"
+    ],
+    "src/components/MarocShopLogo.tsx": [],
+    "src/components/StorefrontFooter.tsx": [
+      "src/components/MarocShopLogo.tsx"
+    ],
+    "src/components/StorefrontHeader.tsx": [
+      "src/components/MarocShopLogo.tsx",
+      "src/components/ui/button.tsx",
+      "src/lib/cart.ts",
+      "src/lib/shipping.ts"
+    ],
+    "src/components/ui/button.tsx": [],
+    "src/components/ui/input.tsx": [],
+    "src/components/ui/label.tsx": [],
+    "src/components/ui/select.tsx": [],
+    "src/components/ui/slider.tsx": [],
+    "src/components/ui/switch.tsx": [],
+    "src/components/ui/textarea.tsx": [],
+    "src/db-collections/index.ts": [],
+    "src/db/index.ts": [
+      "src/db/schema.ts"
+    ],
+    "src/db/schema.ts": [],
+    "src/integrations/tanstack-query/devtools.tsx": [],
+    "src/integrations/tanstack-query/root-provider.tsx": [],
+    "src/lib/admin-cache.functions.ts": [
+      "src/lib/admin-cache.server.ts",
+      "src/lib/auth.server.ts"
+    ],
+    "src/lib/admin-cache.server.ts": [
+      "src/lib/cache.server.ts",
+      "src/lib/redis.server.ts"
+    ],
+    "src/lib/admin-categories.functions.ts": [
+      "src/lib/admin-categories.server.ts",
+      "src/lib/auth.server.ts"
+    ],
+    "src/lib/admin-categories.server.test.ts": [
+      "src/db/schema.ts",
+      "src/lib/admin-categories.server.ts"
+    ],
+    "src/lib/admin-categories.server.ts": [
+      "src/db/index.ts",
+      "src/db/schema.ts",
+      "src/lib/cache.server.ts"
+    ],
+    "src/lib/admin-inventory.functions.ts": [
+      "src/lib/admin-inventory.server.ts",
+      "src/lib/auth.server.ts"
+    ],
+    "src/lib/admin-inventory.server.ts": [
+      "src/db/index.ts",
+      "src/db/schema.ts",
+      "src/lib/cache.server.ts"
+    ],
+    "src/lib/admin-orders.functions.ts": [
+      "src/lib/admin-orders.server.ts",
+      "src/lib/auth.server.ts"
+    ],
+    "src/lib/admin-orders.server.ts": [
+      "src/db/index.ts",
+      "src/db/schema.ts",
+      "src/lib/cache.server.ts",
+      "src/lib/inventory.server.ts",
+      "src/lib/order-display.ts",
+      "src/lib/order-email.ts",
+      "src/lib/orders.server.ts",
+      "src/lib/stripe.ts"
+    ],
+    "src/lib/admin-products.functions.ts": [
+      "src/lib/admin-products.server.ts",
+      "src/lib/auth.server.ts"
+    ],
+    "src/lib/admin-products.server.ts": [
+      "src/db/index.ts",
+      "src/db/schema.ts",
+      "src/lib/cache.server.ts"
+    ],
+    "src/lib/admin-user-email.ts": [],
+    "src/lib/admin-users.functions.ts": [
+      "src/lib/admin-users.server.ts",
+      "src/lib/auth.server.ts"
+    ],
+    "src/lib/admin-users.server.test.ts": [
+      "src/db/schema.ts",
+      "src/lib/admin-users.server.ts",
+      "src/lib/member-access.server.ts"
+    ],
+    "src/lib/admin-users.server.ts": [
+      "src/db/index.ts",
+      "src/db/schema.ts",
+      "src/lib/admin-user-email.ts"
+    ],
+    "src/lib/auth-client.ts": [],
+    "src/lib/auth-email.ts": [],
+    "src/lib/auth-rate-limit.ts": [
+      "src/lib/redis.server.ts"
+    ],
+    "src/lib/auth.functions.ts": [
+      "src/lib/auth.server.ts"
+    ],
+    "src/lib/auth.server.test.ts": [
+      "src/lib/auth.server.ts"
+    ],
+    "src/lib/auth.server.ts": [
+      "src/lib/auth.ts",
+      "src/lib/member-access.server.ts"
+    ],
+    "src/lib/auth.ts": [
+      "src/db/index.ts",
+      "src/db/schema.ts",
+      "src/lib/auth-email.ts",
+      "src/lib/auth-rate-limit.ts",
+      "src/lib/member-access.server.ts"
+    ],
+    "src/lib/cache.server.ts": [
+      "src/lib/redis.server.ts"
+    ],
+    "src/lib/cart.functions.ts": [
+      "src/lib/auth.server.ts",
+      "src/lib/cart.server.ts"
+    ],
+    "src/lib/cart.server.ts": [
+      "src/db/index.ts",
+      "src/db/schema.ts"
+    ],
+    "src/lib/cart.ts": [
+      "src/lib/auth.functions.ts",
+      "src/lib/cart.functions.ts"
+    ],
+    "src/lib/catalog.functions.ts": [
+      "src/lib/catalog.server.ts"
+    ],
+    "src/lib/catalog.server.ts": [
+      "src/db/index.ts",
+      "src/db/schema.ts",
+      "src/lib/cache.server.ts",
+      "src/lib/reviews.server.ts"
+    ],
+    "src/lib/checkout.functions.ts": [
+      "src/lib/auth.server.ts",
+      "src/lib/checkout.server.ts",
+      "src/lib/orders.server.ts",
+      "src/lib/payments.server.ts"
+    ],
+    "src/lib/checkout.server.ts": [
+      "src/db/index.ts",
+      "src/db/schema.ts",
+      "src/lib/cache.server.ts",
+      "src/lib/inventory.server.ts",
+      "src/lib/shipping.ts"
+    ],
+    "src/lib/email.ts": [],
+    "src/lib/inventory.server.ts": [
+      "src/db/index.ts",
+      "src/db/schema.ts"
+    ],
+    "src/lib/member-access.server.ts": [
+      "src/db/index.ts",
+      "src/db/schema.ts"
+    ],
+    "src/lib/order-display.ts": [],
+    "src/lib/order-email.ts": [
+      "src/lib/cart.ts"
+    ],
+    "src/lib/orders.functions.ts": [
+      "src/lib/auth.server.ts",
+      "src/lib/orders.server.ts"
+    ],
+    "src/lib/orders.server.ts": [
+      "src/db/index.ts",
+      "src/db/schema.ts"
+    ],
+    "src/lib/payments.server.ts": [
+      "src/db/index.ts",
+      "src/db/schema.ts",
+      "src/lib/cache.server.ts",
+      "src/lib/checkout.server.ts",
+      "src/lib/inventory.server.ts",
+      "src/lib/order-email.ts",
+      "src/lib/stripe.ts"
+    ],
+    "src/lib/redis.server.ts": [],
+    "src/lib/reservation-expiry.server.ts": [
+      "src/db/index.ts",
+      "src/db/schema.ts",
+      "src/lib/cache.server.ts",
+      "src/lib/inventory.server.ts"
+    ],
+    "src/lib/reviews.functions.ts": [
+      "src/lib/auth.server.ts",
+      "src/lib/reviews.server.ts"
+    ],
+    "src/lib/reviews.server.ts": [
+      "src/db/index.ts",
+      "src/db/schema.ts"
+    ],
+    "src/lib/reviews.ts": [
+      "src/lib/auth.functions.ts",
+      "src/lib/reviews.functions.ts"
+    ],
+    "src/lib/shipping.ts": [],
+    "src/lib/stripe.ts": [],
+    "src/lib/utils.ts": [],
+    "src/lib/wishlist.functions.ts": [
+      "src/lib/auth.server.ts",
+      "src/lib/wishlist.server.ts"
+    ],
+    "src/lib/wishlist.server.ts": [
+      "src/db/index.ts",
+      "src/db/schema.ts"
+    ],
+    "src/lib/wishlist.ts": [
+      "src/lib/auth.functions.ts",
+      "src/lib/wishlist.functions.ts"
+    ],
+    "src/routeTree.gen.ts": [
+      "src/router.tsx",
+      "src/routes/__root.tsx",
+      "src/routes/account.tsx",
+      "src/routes/admin.cache.tsx",
+      "src/routes/admin.categories.tsx",
+      "src/routes/admin.index.tsx",
+      "src/routes/admin.inventory.tsx",
+      "src/routes/admin.orders.tsx",
+      "src/routes/admin.products.tsx",
+      "src/routes/admin.reviews.tsx",
+      "src/routes/admin.tsx",
+      "src/routes/admin.users.$userId.tsx",
+      "src/routes/admin.users.index.tsx",
+      "src/routes/admin.users.tsx",
+      "src/routes/api/auth/$.ts",
+      "src/routes/api/contact.ts",
+      "src/routes/api/health.ts",
+      "src/routes/api/stripe/webhook.ts",
+      "src/routes/checkout.tsx",
+      "src/routes/contact.tsx",
+      "src/routes/index.tsx",
+      "src/routes/products.$slug.tsx",
+      "src/routes/shop.tsx",
+      "src/routes/sign-in.tsx",
+      "src/routes/wishlist.tsx"
+    ],
+    "src/router.tsx": [
+      "src/integrations/tanstack-query/root-provider.tsx",
+      "src/routeTree.gen.ts"
+    ],
+    "src/routes/__root.tsx": [
+      "src/components/StorefrontFooter.tsx",
+      "src/components/StorefrontHeader.tsx",
+      "src/integrations/tanstack-query/devtools.tsx"
+    ],
+    "src/routes/account.tsx": [
+      "src/lib/auth-client.ts",
+      "src/lib/auth.functions.ts",
+      "src/lib/cart.ts",
+      "src/lib/order-display.ts",
+      "src/lib/orders.functions.ts",
+      "src/lib/orders.server.ts"
+    ],
+    "src/routes/admin.cache.tsx": [
+      "src/components/ui/button.tsx",
+      "src/lib/admin-cache.functions.ts",
+      "src/lib/admin-cache.server.ts"
+    ],
+    "src/routes/admin.categories.tsx": [
+      "src/components/ui/button.tsx",
+      "src/components/ui/input.tsx",
+      "src/lib/admin-categories.functions.ts",
+      "src/lib/admin-categories.server.ts"
+    ],
+    "src/routes/admin.index.tsx": [
+      "src/lib/admin-users.functions.ts"
+    ],
+    "src/routes/admin.inventory.tsx": [
+      "src/components/ui/button.tsx",
+      "src/components/ui/input.tsx",
+      "src/components/ui/label.tsx",
+      "src/lib/admin-inventory.functions.ts",
+      "src/lib/admin-inventory.server.ts"
+    ],
+    "src/routes/admin.orders.tsx": [
+      "src/components/ui/button.tsx",
+      "src/components/ui/input.tsx",
+      "src/lib/admin-orders.functions.ts",
+      "src/lib/admin-orders.server.ts",
+      "src/lib/cart.ts",
+      "src/lib/order-display.ts"
+    ],
+    "src/routes/admin.products.tsx": [
+      "src/components/ui/button.tsx",
+      "src/components/ui/input.tsx",
+      "src/components/ui/label.tsx",
+      "src/components/ui/switch.tsx",
+      "src/components/ui/textarea.tsx",
+      "src/lib/admin-products.functions.ts",
+      "src/lib/admin-products.server.ts",
+      "src/lib/cart.ts"
+    ],
+    "src/routes/admin.reviews.tsx": [
+      "src/components/ui/button.tsx",
+      "src/lib/reviews.functions.ts"
+    ],
+    "src/routes/admin.tsx": [
+      "src/components/MarocShopLogo.tsx",
+      "src/lib/auth.functions.ts"
+    ],
+    "src/routes/admin.users.$userId.tsx": [
+      "src/components/ui/button.tsx",
+      "src/components/ui/input.tsx",
+      "src/components/ui/textarea.tsx",
+      "src/lib/admin-users.functions.ts",
+      "src/lib/admin-users.server.ts"
+    ],
+    "src/routes/admin.users.index.tsx": [
+      "src/components/ui/button.tsx",
+      "src/components/ui/input.tsx",
+      "src/lib/admin-users.functions.ts",
+      "src/lib/admin-users.server.ts"
+    ],
+    "src/routes/admin.users.tsx": [],
+    "src/routes/api/auth/$.ts": [
+      "src/lib/auth.ts"
+    ],
+    "src/routes/api/contact.ts": [
+      "src/lib/auth-rate-limit.ts",
+      "src/lib/email.ts"
+    ],
+    "src/routes/api/health.ts": [
+      "src/db/index.ts"
+    ],
+    "src/routes/api/stripe/webhook.ts": [
+      "src/lib/payments.server.ts"
+    ],
+    "src/routes/checkout.tsx": [
+      "src/components/ui/button.tsx",
+      "src/components/ui/input.tsx",
+      "src/components/ui/label.tsx",
+      "src/lib/auth.functions.ts",
+      "src/lib/cart.ts",
+      "src/lib/checkout.functions.ts",
+      "src/lib/shipping.ts"
+    ],
+    "src/routes/contact.tsx": [
+      "src/components/ContactForm.tsx"
+    ],
+    "src/routes/index.tsx": [
+      "src/components/ui/button.tsx",
+      "src/lib/cart.ts",
+      "src/lib/catalog.functions.ts",
+      "src/lib/catalog.server.ts"
+    ],
+    "src/routes/products.$slug.tsx": [
+      "src/components/ui/button.tsx",
+      "src/lib/cart.ts",
+      "src/lib/catalog.functions.ts",
+      "src/lib/catalog.server.ts",
+      "src/lib/reviews.ts",
+      "src/lib/wishlist.ts"
+    ],
+    "src/routes/shop.tsx": [
+      "src/components/ui/button.tsx",
+      "src/lib/cart.ts",
+      "src/lib/catalog.functions.ts",
+      "src/lib/catalog.server.ts",
+      "src/lib/wishlist.ts"
+    ],
+    "src/routes/sign-in.tsx": [
+      "src/lib/auth-client.ts",
+      "src/lib/cart.functions.ts"
+    ],
+    "src/routes/wishlist.tsx": [
+      "src/components/ui/button.tsx",
+      "src/lib/auth.functions.ts",
+      "src/lib/cart.ts",
+      "src/lib/wishlist.ts"
+    ],
+    "src/styles.css": [],
+    "src/tasks/expire-reservations.ts": [
+      "src/lib/reservation-expiry.server.ts"
+    ],
+    "src/test/account-page.test.ts": [
+      "src/routes/account.tsx"
+    ],
+    "src/test/admin-cache.server.test.ts": [
+      "src/lib/admin-cache.server.ts"
+    ],
+    "src/test/admin-dashboard.test.ts": [
+      "src/lib/admin-users.server.ts"
+    ],
+    "src/test/admin-inventory.server.test.ts": [
+      "src/lib/admin-inventory.server.ts"
+    ],
+    "src/test/admin-orders.server.test.ts": [
+      "src/lib/admin-orders.server.ts",
+      "src/lib/order-display.ts"
+    ],
+    "src/test/admin-products.server.test.ts": [
+      "src/lib/admin-products.server.ts"
+    ],
+    "src/test/cache.server.test.ts": [
+      "src/lib/cache.server.ts"
+    ],
+    "src/test/cart-drawer.test.tsx": [
+      "src/components/StorefrontHeader.tsx",
+      "src/lib/cart.ts"
+    ],
+    "src/test/cart.server.test.ts": [
+      "src/lib/cart.server.ts"
+    ],
+    "src/test/catalog.server.test.ts": [
+      "src/lib/catalog.server.ts"
+    ],
+    "src/test/checkout-page.test.ts": [
+      "src/routes/checkout.tsx"
+    ],
+    "src/test/checkout-prefill.test.tsx": [
+      "src/routes/checkout.tsx"
+    ],
+    "src/test/checkout.functions.test.ts": [
+      "src/lib/checkout.functions.ts",
+      "src/lib/checkout.server.ts",
+      "src/lib/inventory.server.ts",
+      "src/lib/payments.server.ts"
+    ],
+    "src/test/checkout.server.test.ts": [
+      "src/db/schema.ts",
+      "src/lib/checkout.server.ts"
+    ],
+    "src/test/health.test.ts": [
+      "src/routes/api/health.ts"
+    ],
+    "src/test/home-page.test.tsx": [
+      "src/lib/catalog.server.ts",
+      "src/routes/index.tsx"
+    ],
+    "src/test/inventory.server.test.ts": [
+      "src/db/schema.ts",
+      "src/lib/inventory.server.ts"
+    ],
+    "src/test/order-email.test.ts": [
+      "src/lib/order-email.ts"
+    ],
+    "src/test/orders.server.test.ts": [
+      "src/lib/orders.server.ts"
+    ],
+    "src/test/payments.server.test.ts": [
+      "src/db/schema.ts",
+      "src/lib/payments.server.ts"
+    ],
+    "src/test/product-detail-page.test.tsx": [
+      "src/lib/catalog.server.ts",
+      "src/routes/products.$slug.tsx"
+    ],
+    "src/test/reservation-expiry.server.test.ts": [
+      "src/db/schema.ts",
+      "src/lib/inventory.server.ts",
+      "src/lib/reservation-expiry.server.ts"
+    ],
+    "src/test/reviews.server.test.ts": [
+      "src/lib/reviews.server.ts"
+    ],
+    "src/test/setup.ts": [],
+    "src/test/shipping.test.ts": [
+      "src/lib/shipping.ts"
+    ],
+    "src/test/shop-page.test.tsx": [
+      "src/lib/catalog.server.ts",
+      "src/routes/shop.tsx"
+    ],
+    "src/test/stripe-webhook.test.ts": [
+      "src/routes/api/stripe/webhook.ts"
+    ],
+    "src/test/wishlist.server.test.ts": [
+      "src/lib/wishlist.server.ts"
+    ],
+    "tsconfig.json": [],
+    "tsr.config.json": [],
+    "vite.config.ts": [],
+    "vitest.config.ts": []
+  }
+}

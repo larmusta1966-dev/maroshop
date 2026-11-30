@@ -1,16 +1,37 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { selectMock } = vi.hoisted(() => ({
+const {
+	selectMock,
+	transactionMock,
+	releaseInventoryReservationInTransactionMock,
+	invalidateCatalogCacheMock,
+} = vi.hoisted(() => ({
 	selectMock: vi.fn(),
+	transactionMock: vi.fn(),
+	releaseInventoryReservationInTransactionMock: vi.fn(),
+	invalidateCatalogCacheMock: vi.fn(),
 }));
 
 vi.mock("#/db", () => ({
 	db: {
 		select: selectMock,
+		transaction: transactionMock,
 	},
 }));
 
+vi.mock("#/lib/inventory.server", () => ({
+	releaseInventoryReservationInTransaction:
+		releaseInventoryReservationInTransactionMock,
+}));
+
+vi.mock("#/lib/cache.server", () => ({
+	invalidateCatalogCache: invalidateCatalogCacheMock,
+}));
+
 import {
+	CustomerOrderNotCancellableError,
+	CustomerOrderNotFoundError,
+	cancelCustomerOrder,
 	getLatestCustomerShippingAddress,
 	listCustomerOrders,
 } from "#/lib/orders.server";
@@ -220,5 +241,135 @@ describe("getLatestCustomerShippingAddress", () => {
 		const result = await getLatestCustomerShippingAddress("user-1");
 
 		expect(result).toEqual(saved);
+	});
+});
+
+describe("cancelCustomerOrder", () => {
+	beforeEach(() => {
+		transactionMock.mockReset();
+		releaseInventoryReservationInTransactionMock.mockReset();
+		invalidateCatalogCacheMock.mockReset();
+	});
+
+	it("throws CustomerOrderNotFoundError when the order does not belong to the customer", async () => {
+		transactionMock.mockImplementationOnce(
+			async (cb: (tx: unknown) => Promise<unknown>) => {
+				const tx = {
+					select: vi.fn().mockReturnValueOnce({
+						from: vi.fn().mockReturnThis(),
+						where: vi.fn().mockReturnThis(),
+						for: vi.fn().mockResolvedValue([]),
+					}),
+				};
+				return cb(tx);
+			},
+		);
+
+		await expect(
+			cancelCustomerOrder({ orderId: "ord-missing", customerUserId: "user-1" }),
+		).rejects.toBeInstanceOf(CustomerOrderNotFoundError);
+	});
+
+	it("throws CustomerOrderNotCancellableError when the order is already paid or confirmed", async () => {
+		transactionMock.mockImplementationOnce(
+			async (cb: (tx: unknown) => Promise<unknown>) => {
+				const tx = {
+					select: vi.fn().mockReturnValueOnce({
+						from: vi.fn().mockReturnThis(),
+						where: vi.fn().mockReturnThis(),
+						for: vi.fn().mockResolvedValue([
+							{
+								id: "ord-1",
+								orderNumber: "MS-1001",
+								status: "confirmed",
+								paymentStatus: "paid",
+							},
+						]),
+					}),
+				};
+				return cb(tx);
+			},
+		);
+
+		await expect(
+			cancelCustomerOrder({ orderId: "ord-1", customerUserId: "user-1" }),
+		).rejects.toBeInstanceOf(CustomerOrderNotCancellableError);
+	});
+
+	it("cancels an unpaid pending_payment order, releases its active reservation, and invalidates catalog cache", async () => {
+		const orderUpdateWhereMock = vi.fn().mockResolvedValue(undefined);
+		const attemptUpdateWhereMock = vi.fn().mockResolvedValue(undefined);
+		const eventInsertValuesMock = vi.fn().mockResolvedValue(undefined);
+
+		transactionMock.mockImplementationOnce(
+			async (cb: (tx: unknown) => Promise<unknown>) => {
+				const tx = {
+					select: vi
+						.fn()
+						.mockReturnValueOnce({
+							from: vi.fn().mockReturnThis(),
+							where: vi.fn().mockReturnThis(),
+							for: vi.fn().mockResolvedValue([
+								{
+									id: "ord-1",
+									orderNumber: "MS-1001",
+									status: "pending_payment",
+									paymentStatus: "unpaid",
+								},
+							]),
+						})
+						.mockReturnValueOnce({
+							from: vi.fn().mockReturnThis(),
+							where: vi.fn().mockReturnThis(),
+							orderBy: vi.fn().mockReturnThis(),
+							limit: vi.fn().mockResolvedValue([
+								{
+									id: "res-1",
+									status: "active",
+								},
+							]),
+						}),
+					update: vi
+						.fn()
+						.mockReturnValueOnce({
+							set: vi.fn().mockReturnValue({ where: orderUpdateWhereMock }),
+						})
+						.mockReturnValueOnce({
+							set: vi.fn().mockReturnValue({ where: attemptUpdateWhereMock }),
+						}),
+					insert: vi.fn().mockReturnValue({
+						values: eventInsertValuesMock,
+					}),
+				};
+				return cb(tx);
+			},
+		);
+
+		const result = await cancelCustomerOrder({
+			orderId: "ord-1",
+			customerUserId: "user-1",
+		});
+
+		expect(result).toEqual({
+			orderId: "ord-1",
+			orderNumber: "MS-1001",
+			status: "cancelled",
+		});
+		expect(releaseInventoryReservationInTransactionMock).toHaveBeenCalledWith(
+			expect.anything(),
+			"res-1",
+			{ reason: "released", actorUserId: "user-1" },
+		);
+		expect(orderUpdateWhereMock).toHaveBeenCalledTimes(1);
+		expect(attemptUpdateWhereMock).toHaveBeenCalledTimes(1);
+		expect(eventInsertValuesMock).toHaveBeenCalledWith(
+			expect.objectContaining({
+				orderId: "ord-1",
+				eventType: "customer_cancelled",
+				fromStatus: "pending_payment",
+				toStatus: "cancelled",
+			}),
+		);
+		expect(invalidateCatalogCacheMock).toHaveBeenCalledTimes(1);
 	});
 });

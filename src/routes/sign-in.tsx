@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { type FormEvent, useState } from "react";
 import { z } from "zod";
 
+import { TurnstileWidget } from "#/components/TurnstileWidget";
 import { authClient } from "#/lib/auth-client";
 import { mergeGuestCartFn } from "#/lib/cart.functions";
 
@@ -26,6 +27,13 @@ function SignInPage() {
 	const [busy, setBusy] = useState(false);
 	const [errorMessage, setErrorMessage] = useState("");
 	const [statusMessage, setStatusMessage] = useState("");
+	const [turnstileToken, setTurnstileToken] = useState("");
+	const [turnstileReset, setTurnstileReset] = useState(0);
+
+	function consumeTurnstileToken() {
+		setTurnstileToken("");
+		setTurnstileReset((value) => value + 1);
+	}
 
 	async function requestCode(event: FormEvent<HTMLFormElement>) {
 		event.preventDefault();
@@ -33,10 +41,19 @@ function SignInPage() {
 		setErrorMessage("");
 		setStatusMessage("");
 
+		if (!turnstileToken) {
+			setErrorMessage("Merci de valider le contrôle anti-robot.");
+			setBusy(false);
+			return;
+		}
+
 		try {
 			const result = await authClient.emailOtp.sendVerificationOtp({
 				email: email.trim(),
 				type: "sign-in",
+				fetchOptions: {
+					headers: { "x-captcha-response": turnstileToken },
+				},
 			});
 
 			if (result.error) {
@@ -52,6 +69,7 @@ function SignInPage() {
 				"Impossible d’envoyer le code. Vérifiez votre connexion et réessayez.",
 			);
 		} finally {
+			consumeTurnstileToken();
 			setBusy(false);
 		}
 	}
@@ -103,10 +121,19 @@ function SignInPage() {
 		setErrorMessage("");
 		setStatusMessage("");
 
+		if (!turnstileToken) {
+			setErrorMessage("Merci de valider le contrôle anti-robot.");
+			setBusy(false);
+			return;
+		}
+
 		try {
 			const result = await authClient.emailOtp.sendVerificationOtp({
 				email: email.trim(),
 				type: "sign-in",
+				fetchOptions: {
+					headers: { "x-captcha-response": turnstileToken },
+				},
 			});
 
 			if (result.error) {
@@ -122,6 +149,7 @@ function SignInPage() {
 				"Impossible d’envoyer un nouveau code. Vérifiez votre connexion et réessayez.",
 			);
 		} finally {
+			consumeTurnstileToken();
 			setBusy(false);
 		}
 	}
@@ -134,6 +162,14 @@ function SignInPage() {
 					Entrez votre adresse e-mail. Nous vous enverrons un code de connexion.
 					Votre compte sera créé après vérification.
 				</p>
+
+				<div className="mt-6">
+					<TurnstileWidget
+						action="sign-in"
+						onToken={(token) => setTurnstileToken(token ?? "")}
+						resetSignal={turnstileReset}
+					/>
+				</div>
 
 				{!codeSent ? (
 					<form className="mt-8 space-y-5" onSubmit={requestCode}>
@@ -155,7 +191,7 @@ function SignInPage() {
 						</label>
 						<button
 							className="w-full rounded-md bg-primary px-4 py-2 font-medium text-primary-foreground disabled:opacity-60"
-							disabled={busy}
+							disabled={busy || !turnstileToken}
 							type="submit"
 						>
 							{busy ? "Envoi…" : "Recevoir un code"}
@@ -196,7 +232,7 @@ function SignInPage() {
 						</button>
 						<button
 							className="w-full text-sm text-primary underline underline-offset-4"
-							disabled={busy}
+							disabled={busy || !turnstileToken}
 							onClick={resendCode}
 							type="button"
 						>

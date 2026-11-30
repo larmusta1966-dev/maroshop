@@ -72,171 +72,69 @@
       "fileCategory": "code"
     },
     {
+      "path": ".dockerignore",
+      "language": "unknown",
+      "sizeLines": 16,
+      "fileCategory": "infra"
+    },
+    {
       "path": ".env.example",
       "language": "config",
-      "sizeLines": 33,
+      "sizeLines": 34,
       "fileCategory": "config"
     },
     {
-      "path": ".ua/intermediate/batch-1.json",
-      "language": "json",
-      "sizeLines": 689,
+      "path": ".github/workflows/ci.yml",
+      "language": "yaml",
+      "sizeLines": 81,
+      "fileCategory": "infra"
+    },
+    {
+      "path": ".playwright-mcp/page-2026-11-28T10-38-29-089Z.yml",
+      "language": "yaml",
+      "sizeLines": 147,
       "fileCategory": "config"
     },
     {
-      "path": ".ua/intermediate/batch-2.json",
-      "language": "json",
-      "sizeLines": 945,
+      "path": ".playwright-mcp/page-2026-11-28T10-39-22-208Z.yml",
+      "language": "yaml",
+      "sizeLines": 150,
       "fileCategory": "config"
     },
     {
-      "path": ".ua/intermediate/batch-3.json",
-      "language": "json",
-      "sizeLines": 671,
+      "path": ".playwright-mcp/page-2026-11-28T10-50-05-942Z.yml",
+      "language": "yaml",
+      "sizeLines": 150,
       "fileCategory": "config"
     },
     {
-      "path": ".ua/intermediate/batch-4.json",
-      "language": "json",
-      "sizeLines": 750,
+      "path": ".playwright-mcp/page-2026-11-28T10-54-39-257Z.yml",
+      "language": "yaml",
+      "sizeLines": 150,
       "fileCategory": "config"
     },
     {
-      "path": ".ua/intermediate/batch-5.json",
-      "language": "json",
-      "sizeLines": 86,
-      "fileCategory": "config"
+      "path": "CONTEXT.md",
+      "language": "markdown",
+      "sizeLines": 52,
+      "fileCategory": "docs"
     },
     {
-      "path": ".ua/intermediate/batches.json",
-      "language": "json",
-      "sizeLines": 1336,
-      "fileCategory": "config"
-    },
-    {
-      "path": ".ua/intermediate/scan-result.json",
-      "language": "json",
-      "sizeLines": 693,
-      "fileCategory": "config"
-    },
-    {
-      "path": ".ua/tmp/build-batch-1.cjs",
-      "language": "javascript",
-      "sizeLines": 60,
-      "fileCategory": "code"
-    },
-    {
-      "path": ".ua/tmp/ua-file-analyzer-input-1.json",
-      "language": "json",
-      "sizeLines": 137,
-      "fileCategory": "config"
-    },
-    {
-      "path": ".ua/tmp/ua-file-analyzer-input-2.json",
-      "language": "json",
-      "sizeLines": 212,
-      "fileCategory": "config"
-    },
-    {
-      "path": ".ua/tmp/ua-file-analyzer-input-3.json",
-      "language": "json",
-      "sizeLines": 100,
-      "fileCategory": "config"
-    },
-    {
-      "path": ".ua/tmp/ua-file-analyzer-input-4.json",
-      "language": "json",
-      "sizeLines": 165,
-      "fileCategory": "config"
-    },
-    {
-      "path": ".ua/tmp/ua-file-analyzer-input-5.json",
-      "language": "json",
-      "sizeLines": 30,
-      "fileCategory": "config"
-    },
-    {
-      "path": ".ua/tmp/ua-file-analyzer-input-6.json",
-      "language": "json",
-      "sizeLines": 83,
-      "fileCategory": "config"
-    },
-    {
-      "path": ".ua/tmp/ua-file-analyzer-input-7.json",
-      "language": "json",
-      "sizeLines": 27,
-      "fileCategory": "config"
-    },
-    {
-      "path": ".ua/tmp/ua-file-extract-results-1.json",
-      "language": "json",
-      "sizeLines": 875,
-      "fileCategory": "config"
-    },
-    {
-      "path": ".ua/tmp/ua-file-extract-results-2.json",
-      "language": "json",
-      "sizeLines": 831,
-      "fileCategory": "config"
-    },
-    {
-      "path": ".ua/tmp/ua-file-extract-results-3.json",
-      "language": "json",
-      "sizeLines": 1077,
-      "fileCategory": "config"
-    },
-    {
-      "path": ".ua/tmp/ua-file-extract-results-4.json",
-      "language": "json",
-      "sizeLines": 1160,
-      "fileCategory": "config"
-    },
-    {
-      "path": ".ua/tmp/ua-file-extract-results-5.json",
-      "language": "json",
-      "sizeLines": 373,
-      "fileCategory": "config"
-    },
-    {
-      "path": ".ua/tmp/ua-file-extract-results-6.json",
-      "language": "json",
-      "sizeLines": 610,
-      "fileCategory": "config"
-    },
-    {
-      "path": ".ua/tmp/ua-file-extract-results-7.json",
-      "language": "json",
-      "sizeLines": 222,
-      "fileCategory": "config"
-    },
-    {
-      "path": ".ua/tmp/ua-import-map-input.json",
-      "language": "json",
-      "sizeLines": 404,
-      "fileCategory": "config"
-    },
-    {
-      "path": ".ua/tmp/ua-import-map-output.json",
-      "language": "json",
-      "sizeLines": 194,
-      "fileCategory": "config"
-    },
-    {
-      "path": ".ua/tmp/ua-scan-files.json",
-      "language": "json",
-      "sizeLines": 510,
-      "fileCategory": "config"
+      "path": "Dockerfile",
+      "language": "dockerfile",
+      "sizeLines": 29,
+      "fileCategory": "infra"
     },
     {
       "path": "README.md",
       "language": "markdown",
-      "sizeLines": 315,
+      "sizeLines": 114,
       "fileCategory": "docs"
     },
     {
       "path": "biome.json",
       "language": "json",
-      "sizeLines": 37,
+      "sizeLines": 36,
       "fileCategory": "config"
     },
     {
@@ -250,6 +148,18 @@
       "language": "yaml",
       "sizeLines": 196,
       "fileCategory": "infra"
+    },
+    {
+      "path": "docs/adr/0001-lot-based-inventory-ledger.md",
+      "language": "markdown",
+      "sizeLines": 3,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "docs/superpowers/plans/2026-11-25-checkout-stripe-payment.md",
+      "language": "markdown",
+      "sizeLines": 123,
+      "fileCategory": "docs"
     },
     {
       "path": "drizzle.config.ts",
@@ -276,6 +186,36 @@
       "fileCategory": "data"
     },
     {
+      "path": "drizzle/0003_careful_valeria_richards.sql",
+      "language": "sql",
+      "sizeLines": 344,
+      "fileCategory": "data"
+    },
+    {
+      "path": "drizzle/0004_legal_edwin_jarvis.sql",
+      "language": "sql",
+      "sizeLines": 4,
+      "fileCategory": "data"
+    },
+    {
+      "path": "drizzle/0005_wide_christian_walker.sql",
+      "language": "sql",
+      "sizeLines": 14,
+      "fileCategory": "data"
+    },
+    {
+      "path": "drizzle/0006_clean_azazel.sql",
+      "language": "sql",
+      "sizeLines": 1,
+      "fileCategory": "data"
+    },
+    {
+      "path": "drizzle/0007_silly_roughhouse.sql",
+      "language": "sql",
+      "sizeLines": 41,
+      "fileCategory": "data"
+    },
+    {
       "path": "drizzle/meta/0000_snapshot.json",
       "language": "json",
       "sizeLines": 399,
@@ -294,22 +234,82 @@
       "fileCategory": "config"
     },
     {
+      "path": "drizzle/meta/0003_snapshot.json",
+      "language": "json",
+      "sizeLines": 3489,
+      "fileCategory": "config"
+    },
+    {
+      "path": "drizzle/meta/0004_snapshot.json",
+      "language": "json",
+      "sizeLines": 3510,
+      "fileCategory": "config"
+    },
+    {
+      "path": "drizzle/meta/0005_snapshot.json",
+      "language": "json",
+      "sizeLines": 3510,
+      "fileCategory": "config"
+    },
+    {
+      "path": "drizzle/meta/0006_snapshot.json",
+      "language": "json",
+      "sizeLines": 3512,
+      "fileCategory": "config"
+    },
+    {
+      "path": "drizzle/meta/0007_snapshot.json",
+      "language": "json",
+      "sizeLines": 3935,
+      "fileCategory": "config"
+    },
+    {
       "path": "drizzle/meta/_journal.json",
       "language": "json",
-      "sizeLines": 26,
+      "sizeLines": 61,
       "fileCategory": "config"
+    },
+    {
+      "path": "e2e/auth-helper.ts",
+      "language": "typescript",
+      "sizeLines": 85,
+      "fileCategory": "code"
+    },
+    {
+      "path": "e2e/authenticated.spec.ts",
+      "language": "typescript",
+      "sizeLines": 210,
+      "fileCategory": "code"
+    },
+    {
+      "path": "e2e/storefront.spec.ts",
+      "language": "typescript",
+      "sizeLines": 211,
+      "fileCategory": "code"
     },
     {
       "path": "package.json",
       "language": "json",
-      "sizeLines": 86,
+      "sizeLines": 89,
       "fileCategory": "config"
+    },
+    {
+      "path": "playwright.config.ts",
+      "language": "typescript",
+      "sizeLines": 26,
+      "fileCategory": "code"
     },
     {
       "path": "pnpm-workspace.yaml",
       "language": "yaml",
       "sizeLines": 2,
       "fileCategory": "config"
+    },
+    {
+      "path": "scripts/seed.ts",
+      "language": "typescript",
+      "sizeLines": 321,
+      "fileCategory": "code"
     },
     {
       "path": "scripts/test-email.ts",
@@ -326,13 +326,31 @@
     {
       "path": "src/components/ContactForm.test.tsx",
       "language": "typescript",
-      "sizeLines": 39,
+      "sizeLines": 46,
       "fileCategory": "code"
     },
     {
       "path": "src/components/ContactForm.tsx",
       "language": "typescript",
-      "sizeLines": 173,
+      "sizeLines": 185,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/MarocShopLogo.tsx",
+      "language": "typescript",
+      "sizeLines": 115,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/StorefrontFooter.tsx",
+      "language": "typescript",
+      "sizeLines": 41,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/components/StorefrontHeader.tsx",
+      "language": "typescript",
+      "sizeLines": 286,
       "fileCategory": "code"
     },
     {
@@ -386,13 +404,13 @@
     {
       "path": "src/db/index.ts",
       "language": "typescript",
-      "sizeLines": 5,
+      "sizeLines": 7,
       "fileCategory": "code"
     },
     {
       "path": "src/db/schema.ts",
       "language": "typescript",
-      "sizeLines": 127,
+      "sizeLines": 938,
       "fileCategory": "code"
     },
     {
@@ -405,6 +423,18 @@
       "path": "src/integrations/tanstack-query/root-provider.tsx",
       "language": "typescript",
       "sizeLines": 10,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/admin-cache.functions.ts",
+      "language": "typescript",
+      "sizeLines": 43,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/admin-cache.server.ts",
+      "language": "typescript",
+      "sizeLines": 179,
       "fileCategory": "code"
     },
     {
@@ -422,7 +452,43 @@
     {
       "path": "src/lib/admin-categories.server.ts",
       "language": "typescript",
-      "sizeLines": 176,
+      "sizeLines": 180,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/admin-inventory.functions.ts",
+      "language": "typescript",
+      "sizeLines": 142,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/admin-inventory.server.ts",
+      "language": "typescript",
+      "sizeLines": 359,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/admin-orders.functions.ts",
+      "language": "typescript",
+      "sizeLines": 97,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/admin-orders.server.ts",
+      "language": "typescript",
+      "sizeLines": 516,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/admin-products.functions.ts",
+      "language": "typescript",
+      "sizeLines": 206,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/admin-products.server.ts",
+      "language": "typescript",
+      "sizeLines": 567,
       "fileCategory": "code"
     },
     {
@@ -434,7 +500,7 @@
     {
       "path": "src/lib/admin-users.functions.ts",
       "language": "typescript",
-      "sizeLines": 74,
+      "sizeLines": 82,
       "fileCategory": "code"
     },
     {
@@ -446,7 +512,7 @@
     {
       "path": "src/lib/admin-users.server.ts",
       "language": "typescript",
-      "sizeLines": 279,
+      "sizeLines": 351,
       "fileCategory": "code"
     },
     {
@@ -464,7 +530,7 @@
     {
       "path": "src/lib/auth-rate-limit.ts",
       "language": "typescript",
-      "sizeLines": 104,
+      "sizeLines": 88,
       "fileCategory": "code"
     },
     {
@@ -492,9 +558,63 @@
       "fileCategory": "code"
     },
     {
+      "path": "src/lib/cache.server.ts",
+      "language": "typescript",
+      "sizeLines": 103,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/cart.functions.ts",
+      "language": "typescript",
+      "sizeLines": 84,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/cart.server.ts",
+      "language": "typescript",
+      "sizeLines": 411,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/cart.ts",
+      "language": "typescript",
+      "sizeLines": 290,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/catalog.functions.ts",
+      "language": "typescript",
+      "sizeLines": 25,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/catalog.server.ts",
+      "language": "typescript",
+      "sizeLines": 598,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/checkout.functions.ts",
+      "language": "typescript",
+      "sizeLines": 103,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/checkout.server.ts",
+      "language": "typescript",
+      "sizeLines": 263,
+      "fileCategory": "code"
+    },
+    {
       "path": "src/lib/email.ts",
       "language": "typescript",
-      "sizeLines": 96,
+      "sizeLines": 105,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/inventory.server.ts",
+      "language": "typescript",
+      "sizeLines": 772,
       "fileCategory": "code"
     },
     {
@@ -504,39 +624,129 @@
       "fileCategory": "code"
     },
     {
+      "path": "src/lib/order-display.ts",
+      "language": "typescript",
+      "sizeLines": 87,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/order-email.ts",
+      "language": "typescript",
+      "sizeLines": 260,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/orders.functions.ts",
+      "language": "typescript",
+      "sizeLines": 12,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/orders.server.ts",
+      "language": "typescript",
+      "sizeLines": 234,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/payments.server.ts",
+      "language": "typescript",
+      "sizeLines": 639,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/redis.server.ts",
+      "language": "typescript",
+      "sizeLines": 56,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/reservation-expiry.server.ts",
+      "language": "typescript",
+      "sizeLines": 133,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/reviews.functions.ts",
+      "language": "typescript",
+      "sizeLines": 169,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/reviews.server.ts",
+      "language": "typescript",
+      "sizeLines": 495,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/reviews.ts",
+      "language": "typescript",
+      "sizeLines": 177,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/shipping.ts",
+      "language": "typescript",
+      "sizeLines": 16,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/stripe.ts",
+      "language": "typescript",
+      "sizeLines": 12,
+      "fileCategory": "code"
+    },
+    {
       "path": "src/lib/utils.ts",
       "language": "typescript",
       "sizeLines": 7,
       "fileCategory": "code"
     },
     {
-      "path": "src/mcp-todos.ts",
+      "path": "src/lib/wishlist.functions.ts",
       "language": "typescript",
-      "sizeLines": 24,
+      "sizeLines": 132,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/wishlist.server.ts",
+      "language": "typescript",
+      "sizeLines": 295,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/lib/wishlist.ts",
+      "language": "typescript",
+      "sizeLines": 201,
       "fileCategory": "code"
     },
     {
       "path": "src/routeTree.gen.ts",
       "language": "typescript",
-      "sizeLines": 338,
+      "sizeLines": 548,
       "fileCategory": "code"
     },
     {
       "path": "src/router.tsx",
       "language": "typescript",
-      "sizeLines": 28,
+      "sizeLines": 26,
       "fileCategory": "code"
     },
     {
       "path": "src/routes/__root.tsx",
       "language": "typescript",
-      "sizeLines": 67,
+      "sizeLines": 74,
       "fileCategory": "code"
     },
     {
       "path": "src/routes/account.tsx",
       "language": "typescript",
-      "sizeLines": 52,
+      "sizeLines": 597,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/routes/admin.cache.tsx",
+      "language": "typescript",
+      "sizeLines": 285,
       "fileCategory": "code"
     },
     {
@@ -548,13 +758,37 @@
     {
       "path": "src/routes/admin.index.tsx",
       "language": "typescript",
-      "sizeLines": 72,
+      "sizeLines": 197,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/routes/admin.inventory.tsx",
+      "language": "typescript",
+      "sizeLines": 537,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/routes/admin.orders.tsx",
+      "language": "typescript",
+      "sizeLines": 406,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/routes/admin.products.tsx",
+      "language": "typescript",
+      "sizeLines": 856,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/routes/admin.reviews.tsx",
+      "language": "typescript",
+      "sizeLines": 189,
       "fileCategory": "code"
     },
     {
       "path": "src/routes/admin.tsx",
       "language": "typescript",
-      "sizeLines": 79,
+      "sizeLines": 122,
       "fileCategory": "code"
     },
     {
@@ -584,38 +818,212 @@
     {
       "path": "src/routes/api/contact.ts",
       "language": "typescript",
-      "sizeLines": 87,
+      "sizeLines": 107,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/routes/api/health.ts",
+      "language": "typescript",
+      "sizeLines": 35,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/routes/api/stripe/webhook.ts",
+      "language": "typescript",
+      "sizeLines": 49,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/routes/checkout.tsx",
+      "language": "typescript",
+      "sizeLines": 378,
       "fileCategory": "code"
     },
     {
       "path": "src/routes/contact.tsx",
       "language": "typescript",
-      "sizeLines": 31,
+      "sizeLines": 33,
       "fileCategory": "code"
     },
     {
       "path": "src/routes/index.tsx",
       "language": "typescript",
-      "sizeLines": 20,
+      "sizeLines": 408,
       "fileCategory": "code"
     },
     {
-      "path": "src/routes/mcp.ts",
+      "path": "src/routes/products.$slug.tsx",
       "language": "typescript",
-      "sizeLines": 65,
+      "sizeLines": 1092,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/routes/shop.tsx",
+      "language": "typescript",
+      "sizeLines": 520,
       "fileCategory": "code"
     },
     {
       "path": "src/routes/sign-in.tsx",
       "language": "typescript",
-      "sizeLines": 221,
+      "sizeLines": 234,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/routes/wishlist.tsx",
+      "language": "typescript",
+      "sizeLines": 277,
       "fileCategory": "code"
     },
     {
       "path": "src/styles.css",
       "language": "css",
-      "sizeLines": 347,
+      "sizeLines": 353,
       "fileCategory": "markup"
+    },
+    {
+      "path": "src/tasks/expire-reservations.ts",
+      "language": "typescript",
+      "sizeLines": 25,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/account-page.test.ts",
+      "language": "typescript",
+      "sizeLines": 33,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/admin-cache.server.test.ts",
+      "language": "typescript",
+      "sizeLines": 172,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/admin-dashboard.test.ts",
+      "language": "typescript",
+      "sizeLines": 95,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/admin-inventory.server.test.ts",
+      "language": "typescript",
+      "sizeLines": 271,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/admin-orders.server.test.ts",
+      "language": "typescript",
+      "sizeLines": 394,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/admin-products.server.test.ts",
+      "language": "typescript",
+      "sizeLines": 379,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/cache.server.test.ts",
+      "language": "typescript",
+      "sizeLines": 121,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/cart-drawer.test.tsx",
+      "language": "typescript",
+      "sizeLines": 98,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/cart.server.test.ts",
+      "language": "typescript",
+      "sizeLines": 225,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/catalog.server.test.ts",
+      "language": "typescript",
+      "sizeLines": 453,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/checkout-page.test.ts",
+      "language": "typescript",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/checkout-prefill.test.tsx",
+      "language": "typescript",
+      "sizeLines": 107,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/checkout.functions.test.ts",
+      "language": "typescript",
+      "sizeLines": 62,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/checkout.server.test.ts",
+      "language": "typescript",
+      "sizeLines": 269,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/health.test.ts",
+      "language": "typescript",
+      "sizeLines": 67,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/home-page.test.tsx",
+      "language": "typescript",
+      "sizeLines": 153,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/inventory.server.test.ts",
+      "language": "typescript",
+      "sizeLines": 310,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/order-email.test.ts",
+      "language": "typescript",
+      "sizeLines": 100,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/orders.server.test.ts",
+      "language": "typescript",
+      "sizeLines": 224,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/payments.server.test.ts",
+      "language": "typescript",
+      "sizeLines": 466,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/product-detail-page.test.tsx",
+      "language": "typescript",
+      "sizeLines": 235,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/reservation-expiry.server.test.ts",
+      "language": "typescript",
+      "sizeLines": 124,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/reviews.server.test.ts",
+      "language": "typescript",
+      "sizeLines": 232,
+      "fileCategory": "code"
     },
     {
       "path": "src/test/setup.ts",
@@ -624,9 +1032,27 @@
       "fileCategory": "code"
     },
     {
-      "path": "src/utils/mcp-handler.ts",
+      "path": "src/test/shipping.test.ts",
       "language": "typescript",
-      "sizeLines": 76,
+      "sizeLines": 28,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/shop-page.test.tsx",
+      "language": "typescript",
+      "sizeLines": 223,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/stripe-webhook.test.ts",
+      "language": "typescript",
+      "sizeLines": 96,
+      "fileCategory": "code"
+    },
+    {
+      "path": "src/test/wishlist.server.test.ts",
+      "language": "typescript",
+      "sizeLines": 145,
       "fileCategory": "code"
     },
     {
@@ -644,7 +1070,7 @@
     {
       "path": "vite.config.ts",
       "language": "typescript",
-      "sizeLines": 23,
+      "sizeLines": 34,
       "fileCategory": "code"
     },
     {
@@ -654,9 +1080,9 @@
       "fileCategory": "code"
     }
   ],
-  "totalFiles": 105,
+  "totalFiles": 176,
   "filteredByIgnore": 0,
-  "estimatedComplexity": "moderate",
+  "estimatedComplexity": "large",
   "importMap": {
     ".agents/skills/better-auth-best-practices/SKILL.md": [],
     ".agents/skills/better-auth-security-best-practices/SKILL.md": [],
@@ -666,46 +1092,48 @@
     ".agents/skills/two-factor-authentication-best-practices/SKILL.md": [],
     ".cta.json": [],
     ".cursorrules": [],
+    ".dockerignore": [],
     ".env.example": [],
-    ".ua/intermediate/batch-1.json": [],
-    ".ua/intermediate/batch-2.json": [],
-    ".ua/intermediate/batch-3.json": [],
-    ".ua/intermediate/batch-4.json": [],
-    ".ua/intermediate/batch-5.json": [],
-    ".ua/intermediate/batches.json": [],
-    ".ua/intermediate/scan-result.json": [],
-    ".ua/tmp/build-batch-1.cjs": [],
-    ".ua/tmp/ua-file-analyzer-input-1.json": [],
-    ".ua/tmp/ua-file-analyzer-input-2.json": [],
-    ".ua/tmp/ua-file-analyzer-input-3.json": [],
-    ".ua/tmp/ua-file-analyzer-input-4.json": [],
-    ".ua/tmp/ua-file-analyzer-input-5.json": [],
-    ".ua/tmp/ua-file-analyzer-input-6.json": [],
-    ".ua/tmp/ua-file-analyzer-input-7.json": [],
-    ".ua/tmp/ua-file-extract-results-1.json": [],
-    ".ua/tmp/ua-file-extract-results-2.json": [],
-    ".ua/tmp/ua-file-extract-results-3.json": [],
-    ".ua/tmp/ua-file-extract-results-4.json": [],
-    ".ua/tmp/ua-file-extract-results-5.json": [],
-    ".ua/tmp/ua-file-extract-results-6.json": [],
-    ".ua/tmp/ua-file-extract-results-7.json": [],
-    ".ua/tmp/ua-import-map-input.json": [],
-    ".ua/tmp/ua-import-map-output.json": [],
-    ".ua/tmp/ua-scan-files.json": [],
+    ".github/workflows/ci.yml": [],
+    ".playwright-mcp/page-2026-11-28T10-38-29-089Z.yml": [],
+    ".playwright-mcp/page-2026-11-28T10-39-22-208Z.yml": [],
+    ".playwright-mcp/page-2026-11-28T10-50-05-942Z.yml": [],
+    ".playwright-mcp/page-2026-11-28T10-54-39-257Z.yml": [],
+    "CONTEXT.md": [],
+    "Dockerfile": [],
     "README.md": [],
     "biome.json": [],
     "components.json": [],
     "docker-compose.yml": [],
+    "docs/adr/0001-lot-based-inventory-ledger.md": [],
+    "docs/superpowers/plans/2026-11-25-checkout-stripe-payment.md": [],
     "drizzle.config.ts": [],
     "drizzle/0000_thankful_marrow.sql": [],
     "drizzle/0001_nostalgic_true_believers.sql": [],
     "drizzle/0002_damp_sentinel.sql": [],
+    "drizzle/0003_careful_valeria_richards.sql": [],
+    "drizzle/0004_legal_edwin_jarvis.sql": [],
+    "drizzle/0005_wide_christian_walker.sql": [],
+    "drizzle/0006_clean_azazel.sql": [],
+    "drizzle/0007_silly_roughhouse.sql": [],
     "drizzle/meta/0000_snapshot.json": [],
     "drizzle/meta/0001_snapshot.json": [],
     "drizzle/meta/0002_snapshot.json": [],
+    "drizzle/meta/0003_snapshot.json": [],
+    "drizzle/meta/0004_snapshot.json": [],
+    "drizzle/meta/0005_snapshot.json": [],
+    "drizzle/meta/0006_snapshot.json": [],
+    "drizzle/meta/0007_snapshot.json": [],
     "drizzle/meta/_journal.json": [],
+    "e2e/auth-helper.ts": [],
+    "e2e/authenticated.spec.ts": [
+      "e2e/auth-helper.ts"
+    ],
+    "e2e/storefront.spec.ts": [],
     "package.json": [],
+    "playwright.config.ts": [],
     "pnpm-workspace.yaml": [],
+    "scripts/seed.ts": [],
     "scripts/test-email.ts": [],
     "skills-lock.json": [],
     "src/components/ContactForm.test.tsx": [
@@ -716,6 +1144,16 @@
       "src/components/ui/input.tsx",
       "src/components/ui/label.tsx",
       "src/components/ui/textarea.tsx"
+    ],
+    "src/components/MarocShopLogo.tsx": [],
+    "src/components/StorefrontFooter.tsx": [
+      "src/components/MarocShopLogo.tsx"
+    ],
+    "src/components/StorefrontHeader.tsx": [
+      "src/components/MarocShopLogo.tsx",
+      "src/components/ui/button.tsx",
+      "src/lib/cart.ts",
+      "src/lib/shipping.ts"
     ],
     "src/components/ui/button.tsx": [],
     "src/components/ui/input.tsx": [],
@@ -731,6 +1169,14 @@
     "src/db/schema.ts": [],
     "src/integrations/tanstack-query/devtools.tsx": [],
     "src/integrations/tanstack-query/root-provider.tsx": [],
+    "src/lib/admin-cache.functions.ts": [
+      "src/lib/admin-cache.server.ts",
+      "src/lib/auth.server.ts"
+    ],
+    "src/lib/admin-cache.server.ts": [
+      "src/lib/cache.server.ts",
+      "src/lib/redis.server.ts"
+    ],
     "src/lib/admin-categories.functions.ts": [
       "src/lib/admin-categories.server.ts",
       "src/lib/auth.server.ts"
@@ -741,7 +1187,40 @@
     ],
     "src/lib/admin-categories.server.ts": [
       "src/db/index.ts",
-      "src/db/schema.ts"
+      "src/db/schema.ts",
+      "src/lib/cache.server.ts"
+    ],
+    "src/lib/admin-inventory.functions.ts": [
+      "src/lib/admin-inventory.server.ts",
+      "src/lib/auth.server.ts"
+    ],
+    "src/lib/admin-inventory.server.ts": [
+      "src/db/index.ts",
+      "src/db/schema.ts",
+      "src/lib/cache.server.ts"
+    ],
+    "src/lib/admin-orders.functions.ts": [
+      "src/lib/admin-orders.server.ts",
+      "src/lib/auth.server.ts"
+    ],
+    "src/lib/admin-orders.server.ts": [
+      "src/db/index.ts",
+      "src/db/schema.ts",
+      "src/lib/cache.server.ts",
+      "src/lib/inventory.server.ts",
+      "src/lib/order-display.ts",
+      "src/lib/order-email.ts",
+      "src/lib/orders.server.ts",
+      "src/lib/stripe.ts"
+    ],
+    "src/lib/admin-products.functions.ts": [
+      "src/lib/admin-products.server.ts",
+      "src/lib/auth.server.ts"
+    ],
+    "src/lib/admin-products.server.ts": [
+      "src/db/index.ts",
+      "src/db/schema.ts",
+      "src/lib/cache.server.ts"
     ],
     "src/lib/admin-user-email.ts": [],
     "src/lib/admin-users.functions.ts": [
@@ -760,7 +1239,9 @@
     ],
     "src/lib/auth-client.ts": [],
     "src/lib/auth-email.ts": [],
-    "src/lib/auth-rate-limit.ts": [],
+    "src/lib/auth-rate-limit.ts": [
+      "src/lib/redis.server.ts"
+    ],
     "src/lib/auth.functions.ts": [
       "src/lib/auth.server.ts"
     ],
@@ -778,43 +1259,155 @@
       "src/lib/auth-rate-limit.ts",
       "src/lib/member-access.server.ts"
     ],
+    "src/lib/cache.server.ts": [
+      "src/lib/redis.server.ts"
+    ],
+    "src/lib/cart.functions.ts": [
+      "src/lib/auth.server.ts",
+      "src/lib/cart.server.ts"
+    ],
+    "src/lib/cart.server.ts": [
+      "src/db/index.ts",
+      "src/db/schema.ts"
+    ],
+    "src/lib/cart.ts": [
+      "src/lib/auth.functions.ts",
+      "src/lib/cart.functions.ts"
+    ],
+    "src/lib/catalog.functions.ts": [
+      "src/lib/catalog.server.ts"
+    ],
+    "src/lib/catalog.server.ts": [
+      "src/db/index.ts",
+      "src/db/schema.ts",
+      "src/lib/cache.server.ts",
+      "src/lib/reviews.server.ts"
+    ],
+    "src/lib/checkout.functions.ts": [
+      "src/lib/auth.server.ts",
+      "src/lib/checkout.server.ts",
+      "src/lib/orders.server.ts",
+      "src/lib/payments.server.ts"
+    ],
+    "src/lib/checkout.server.ts": [
+      "src/db/index.ts",
+      "src/db/schema.ts",
+      "src/lib/cache.server.ts",
+      "src/lib/inventory.server.ts",
+      "src/lib/shipping.ts"
+    ],
     "src/lib/email.ts": [],
+    "src/lib/inventory.server.ts": [
+      "src/db/index.ts",
+      "src/db/schema.ts"
+    ],
     "src/lib/member-access.server.ts": [
       "src/db/index.ts",
       "src/db/schema.ts"
     ],
-    "src/lib/utils.ts": [],
-    "src/mcp-todos.ts": [
+    "src/lib/order-display.ts": [],
+    "src/lib/order-email.ts": [
+      "src/lib/cart.ts"
+    ],
+    "src/lib/orders.functions.ts": [
+      "src/lib/auth.server.ts",
+      "src/lib/orders.server.ts"
+    ],
+    "src/lib/orders.server.ts": [
       "src/db/index.ts",
       "src/db/schema.ts"
+    ],
+    "src/lib/payments.server.ts": [
+      "src/db/index.ts",
+      "src/db/schema.ts",
+      "src/lib/cache.server.ts",
+      "src/lib/checkout.server.ts",
+      "src/lib/inventory.server.ts",
+      "src/lib/order-email.ts",
+      "src/lib/stripe.ts"
+    ],
+    "src/lib/redis.server.ts": [],
+    "src/lib/reservation-expiry.server.ts": [
+      "src/db/index.ts",
+      "src/db/schema.ts",
+      "src/lib/cache.server.ts",
+      "src/lib/inventory.server.ts"
+    ],
+    "src/lib/reviews.functions.ts": [
+      "src/lib/auth.server.ts",
+      "src/lib/reviews.server.ts"
+    ],
+    "src/lib/reviews.server.ts": [
+      "src/db/index.ts",
+      "src/db/schema.ts"
+    ],
+    "src/lib/reviews.ts": [
+      "src/lib/auth.functions.ts",
+      "src/lib/reviews.functions.ts"
+    ],
+    "src/lib/shipping.ts": [],
+    "src/lib/stripe.ts": [],
+    "src/lib/utils.ts": [],
+    "src/lib/wishlist.functions.ts": [
+      "src/lib/auth.server.ts",
+      "src/lib/wishlist.server.ts"
+    ],
+    "src/lib/wishlist.server.ts": [
+      "src/db/index.ts",
+      "src/db/schema.ts"
+    ],
+    "src/lib/wishlist.ts": [
+      "src/lib/auth.functions.ts",
+      "src/lib/wishlist.functions.ts"
     ],
     "src/routeTree.gen.ts": [
       "src/router.tsx",
       "src/routes/__root.tsx",
       "src/routes/account.tsx",
+      "src/routes/admin.cache.tsx",
       "src/routes/admin.categories.tsx",
       "src/routes/admin.index.tsx",
+      "src/routes/admin.inventory.tsx",
+      "src/routes/admin.orders.tsx",
+      "src/routes/admin.products.tsx",
+      "src/routes/admin.reviews.tsx",
       "src/routes/admin.tsx",
       "src/routes/admin.users.$userId.tsx",
       "src/routes/admin.users.index.tsx",
       "src/routes/admin.users.tsx",
       "src/routes/api/auth/$.ts",
       "src/routes/api/contact.ts",
+      "src/routes/api/health.ts",
+      "src/routes/api/stripe/webhook.ts",
+      "src/routes/checkout.tsx",
       "src/routes/contact.tsx",
       "src/routes/index.tsx",
-      "src/routes/mcp.ts",
-      "src/routes/sign-in.tsx"
+      "src/routes/products.$slug.tsx",
+      "src/routes/shop.tsx",
+      "src/routes/sign-in.tsx",
+      "src/routes/wishlist.tsx"
     ],
     "src/router.tsx": [
       "src/integrations/tanstack-query/root-provider.tsx",
       "src/routeTree.gen.ts"
     ],
     "src/routes/__root.tsx": [
+      "src/components/StorefrontFooter.tsx",
+      "src/components/StorefrontHeader.tsx",
       "src/integrations/tanstack-query/devtools.tsx"
     ],
     "src/routes/account.tsx": [
       "src/lib/auth-client.ts",
-      "src/lib/auth.functions.ts"
+      "src/lib/auth.functions.ts",
+      "src/lib/cart.ts",
+      "src/lib/order-display.ts",
+      "src/lib/orders.functions.ts",
+      "src/lib/orders.server.ts"
+    ],
+    "src/routes/admin.cache.tsx": [
+      "src/components/ui/button.tsx",
+      "src/lib/admin-cache.functions.ts",
+      "src/lib/admin-cache.server.ts"
     ],
     "src/routes/admin.categories.tsx": [
       "src/components/ui/button.tsx",
@@ -825,7 +1418,37 @@
     "src/routes/admin.index.tsx": [
       "src/lib/admin-users.functions.ts"
     ],
+    "src/routes/admin.inventory.tsx": [
+      "src/components/ui/button.tsx",
+      "src/components/ui/input.tsx",
+      "src/components/ui/label.tsx",
+      "src/lib/admin-inventory.functions.ts",
+      "src/lib/admin-inventory.server.ts"
+    ],
+    "src/routes/admin.orders.tsx": [
+      "src/components/ui/button.tsx",
+      "src/components/ui/input.tsx",
+      "src/lib/admin-orders.functions.ts",
+      "src/lib/admin-orders.server.ts",
+      "src/lib/cart.ts",
+      "src/lib/order-display.ts"
+    ],
+    "src/routes/admin.products.tsx": [
+      "src/components/ui/button.tsx",
+      "src/components/ui/input.tsx",
+      "src/components/ui/label.tsx",
+      "src/components/ui/switch.tsx",
+      "src/components/ui/textarea.tsx",
+      "src/lib/admin-products.functions.ts",
+      "src/lib/admin-products.server.ts",
+      "src/lib/cart.ts"
+    ],
+    "src/routes/admin.reviews.tsx": [
+      "src/components/ui/button.tsx",
+      "src/lib/reviews.functions.ts"
+    ],
     "src/routes/admin.tsx": [
+      "src/components/MarocShopLogo.tsx",
       "src/lib/auth.functions.ts"
     ],
     "src/routes/admin.users.$userId.tsx": [
@@ -849,23 +1472,158 @@
       "src/lib/auth-rate-limit.ts",
       "src/lib/email.ts"
     ],
+    "src/routes/api/health.ts": [
+      "src/db/index.ts"
+    ],
+    "src/routes/api/stripe/webhook.ts": [
+      "src/lib/payments.server.ts"
+    ],
+    "src/routes/checkout.tsx": [
+      "src/components/ui/button.tsx",
+      "src/components/ui/input.tsx",
+      "src/components/ui/label.tsx",
+      "src/lib/auth.functions.ts",
+      "src/lib/cart.ts",
+      "src/lib/checkout.functions.ts",
+      "src/lib/shipping.ts"
+    ],
     "src/routes/contact.tsx": [
       "src/components/ContactForm.tsx"
     ],
-    "src/routes/index.tsx": [],
-    "src/routes/mcp.ts": [
-      "src/mcp-todos.ts",
-      "src/utils/mcp-handler.ts"
+    "src/routes/index.tsx": [
+      "src/components/ui/button.tsx",
+      "src/lib/cart.ts",
+      "src/lib/catalog.functions.ts",
+      "src/lib/catalog.server.ts"
+    ],
+    "src/routes/products.$slug.tsx": [
+      "src/components/ui/button.tsx",
+      "src/lib/cart.ts",
+      "src/lib/catalog.functions.ts",
+      "src/lib/catalog.server.ts",
+      "src/lib/reviews.ts",
+      "src/lib/wishlist.ts"
+    ],
+    "src/routes/shop.tsx": [
+      "src/components/ui/button.tsx",
+      "src/lib/cart.ts",
+      "src/lib/catalog.functions.ts",
+      "src/lib/catalog.server.ts",
+      "src/lib/wishlist.ts"
     ],
     "src/routes/sign-in.tsx": [
-      "src/lib/auth-client.ts"
+      "src/lib/auth-client.ts",
+      "src/lib/cart.functions.ts"
+    ],
+    "src/routes/wishlist.tsx": [
+      "src/components/ui/button.tsx",
+      "src/lib/auth.functions.ts",
+      "src/lib/cart.ts",
+      "src/lib/wishlist.ts"
     ],
     "src/styles.css": [],
+    "src/tasks/expire-reservations.ts": [
+      "src/lib/reservation-expiry.server.ts"
+    ],
+    "src/test/account-page.test.ts": [
+      "src/routes/account.tsx"
+    ],
+    "src/test/admin-cache.server.test.ts": [
+      "src/lib/admin-cache.server.ts"
+    ],
+    "src/test/admin-dashboard.test.ts": [
+      "src/lib/admin-users.server.ts"
+    ],
+    "src/test/admin-inventory.server.test.ts": [
+      "src/lib/admin-inventory.server.ts"
+    ],
+    "src/test/admin-orders.server.test.ts": [
+      "src/lib/admin-orders.server.ts",
+      "src/lib/order-display.ts"
+    ],
+    "src/test/admin-products.server.test.ts": [
+      "src/lib/admin-products.server.ts"
+    ],
+    "src/test/cache.server.test.ts": [
+      "src/lib/cache.server.ts"
+    ],
+    "src/test/cart-drawer.test.tsx": [
+      "src/components/StorefrontHeader.tsx",
+      "src/lib/cart.ts"
+    ],
+    "src/test/cart.server.test.ts": [
+      "src/lib/cart.server.ts"
+    ],
+    "src/test/catalog.server.test.ts": [
+      "src/lib/catalog.server.ts"
+    ],
+    "src/test/checkout-page.test.ts": [
+      "src/routes/checkout.tsx"
+    ],
+    "src/test/checkout-prefill.test.tsx": [
+      "src/routes/checkout.tsx"
+    ],
+    "src/test/checkout.functions.test.ts": [
+      "src/lib/checkout.functions.ts",
+      "src/lib/checkout.server.ts",
+      "src/lib/inventory.server.ts",
+      "src/lib/payments.server.ts"
+    ],
+    "src/test/checkout.server.test.ts": [
+      "src/db/schema.ts",
+      "src/lib/checkout.server.ts"
+    ],
+    "src/test/health.test.ts": [
+      "src/routes/api/health.ts"
+    ],
+    "src/test/home-page.test.tsx": [
+      "src/lib/catalog.server.ts",
+      "src/routes/index.tsx"
+    ],
+    "src/test/inventory.server.test.ts": [
+      "src/db/schema.ts",
+      "src/lib/inventory.server.ts"
+    ],
+    "src/test/order-email.test.ts": [
+      "src/lib/order-email.ts"
+    ],
+    "src/test/orders.server.test.ts": [
+      "src/lib/orders.server.ts"
+    ],
+    "src/test/payments.server.test.ts": [
+      "src/db/schema.ts",
+      "src/lib/payments.server.ts"
+    ],
+    "src/test/product-detail-page.test.tsx": [
+      "src/lib/catalog.server.ts",
+      "src/routes/products.$slug.tsx"
+    ],
+    "src/test/reservation-expiry.server.test.ts": [
+      "src/db/schema.ts",
+      "src/lib/inventory.server.ts",
+      "src/lib/reservation-expiry.server.ts"
+    ],
+    "src/test/reviews.server.test.ts": [
+      "src/lib/reviews.server.ts"
+    ],
     "src/test/setup.ts": [],
-    "src/utils/mcp-handler.ts": [],
+    "src/test/shipping.test.ts": [
+      "src/lib/shipping.ts"
+    ],
+    "src/test/shop-page.test.tsx": [
+      "src/lib/catalog.server.ts",
+      "src/routes/shop.tsx"
+    ],
+    "src/test/stripe-webhook.test.ts": [
+      "src/routes/api/stripe/webhook.ts"
+    ],
+    "src/test/wishlist.server.test.ts": [
+      "src/lib/wishlist.server.ts"
+    ],
     "tsconfig.json": [],
     "tsr.config.json": [],
     "vite.config.ts": [],
     "vitest.config.ts": []
-  }
+  },
+  "contentDigest": "191fb95a1440de238f99432d9345fc2089f02e2d5c0e1406f2edeeac0b321597"
 }

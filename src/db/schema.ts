@@ -486,6 +486,54 @@ export const reviews = pgTable(
 
 // Orders and payment records --------------------------------------------------
 
+export const promoDiscountTypeEnum = pgEnum("promo_discount_type", [
+	"percentage",
+	"fixed_amount",
+]);
+
+export const promoCodes = pgTable(
+	"promo_codes",
+	{
+		id: uuid("id").primaryKey().defaultRandom(),
+		code: text("code").notNull(),
+		description: text("description"),
+		discountType: promoDiscountTypeEnum("discount_type").notNull(),
+		discountValue: bigint("discount_value", { mode: "number" }).notNull(),
+		minSubtotalAmount: bigint("min_subtotal_amount", { mode: "number" })
+			.notNull()
+			.default(0),
+		maxRedemptions: integer("max_redemptions"),
+		redemptionCount: integer("redemption_count").notNull().default(0),
+		isActive: boolean("is_active").notNull().default(true),
+		startsAt: timestamp("starts_at", { withTimezone: true, mode: "date" }),
+		expiresAt: timestamp("expires_at", { withTimezone: true, mode: "date" }),
+		createdAt: createdAt(),
+		updatedAt: updatedAt(),
+	},
+	(table) => [
+		uniqueIndex("promo_codes_code_unique").on(table.code),
+		index("promo_codes_active_idx").on(table.isActive),
+		check("promo_codes_code_upper", sql`${table.code} = upper(${table.code})`),
+		check("promo_codes_value_positive", sql`${table.discountValue} > 0`),
+		check(
+			"promo_codes_percentage_max",
+			sql`${table.discountType} != 'percentage' or ${table.discountValue} <= 100`,
+		),
+		check(
+			"promo_codes_min_subtotal_nonnegative",
+			sql`${table.minSubtotalAmount} >= 0`,
+		),
+		check(
+			"promo_codes_redemption_count_nonnegative",
+			sql`${table.redemptionCount} >= 0`,
+		),
+		check(
+			"promo_codes_max_redemptions_positive",
+			sql`${table.maxRedemptions} is null or ${table.maxRedemptions} > 0`,
+		),
+	],
+);
+
 export const orders = pgTable(
 	"orders",
 	{
@@ -509,6 +557,10 @@ export const orders = pgTable(
 			.default(0),
 		taxAmount: bigint("tax_amount", { mode: "number" }).notNull().default(0),
 		totalAmount: bigint("total_amount", { mode: "number" }).notNull(),
+		promoCodeId: uuid("promo_code_id").references(() => promoCodes.id, {
+			onDelete: "set null",
+		}),
+		promoCodeSnapshot: text("promo_code_snapshot"),
 		checkoutIdempotencyKey: text("checkout_idempotency_key").notNull(),
 		placedAt: timestamp("placed_at", { withTimezone: true, mode: "date" }),
 		createdAt: createdAt(),

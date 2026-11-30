@@ -1,4 +1,9 @@
-import { createFileRoute, Link, redirect } from "@tanstack/react-router";
+import {
+	createFileRoute,
+	Link,
+	redirect,
+	useRouter,
+} from "@tanstack/react-router";
 import {
 	AlertCircle,
 	CheckCircle2,
@@ -17,7 +22,7 @@ import { getAuthContext } from "#/lib/auth.functions";
 import { authClient } from "#/lib/auth-client";
 import { formatPrice } from "#/lib/cart";
 import { formatOrderStatus, formatPaymentStatus } from "#/lib/order-display";
-import { listMyOrdersFn } from "#/lib/orders.functions";
+import { cancelMyOrderFn, listMyOrdersFn } from "#/lib/orders.functions";
 import type { CustomerOrder } from "#/lib/orders.server";
 
 const accountSearchSchema = z.object({
@@ -211,12 +216,21 @@ function AccountPage() {
 	const { user, isStoreOwner } = Route.useRouteContext();
 	const { payment } = Route.useSearch();
 	const orders = Route.useLoaderData();
+	const router = useRouter();
 	const paymentBanner = getPaymentBanner(payment);
 
 	// Expand the first order by default
 	const [expandedOrderIds, setExpandedOrderIds] = useState<Set<string>>(
 		() => new Set(orders[0] ? [orders[0].id] : []),
 	);
+	const [confirmCancelOrderId, setConfirmCancelOrderId] = useState<
+		string | null
+	>(null);
+	const [cancellingOrderId, setCancellingOrderId] = useState<string | null>(
+		null,
+	);
+	const [cancelNotice, setCancelNotice] = useState("");
+	const [cancelError, setCancelError] = useState("");
 
 	function toggleOrder(id: string) {
 		setExpandedOrderIds((prev) => {
@@ -228,6 +242,28 @@ function AccountPage() {
 			}
 			return next;
 		});
+	}
+
+	async function handleCancelOrder(orderId: string) {
+		setCancellingOrderId(orderId);
+		setCancelNotice("");
+		setCancelError("");
+		try {
+			const res = await cancelMyOrderFn({ data: { orderId } });
+			setConfirmCancelOrderId(null);
+			setCancelNotice(
+				`La commande ${res.orderNumber} a été annulée et le stock réservé a été libéré.`,
+			);
+			await router.invalidate();
+		} catch (err) {
+			setCancelError(
+				err instanceof Error
+					? err.message
+					: "Impossible d’annuler cette commande.",
+			);
+		} finally {
+			setCancellingOrderId(null);
+		}
 	}
 
 	async function signOut() {
@@ -294,6 +330,22 @@ function AccountPage() {
 
 			{/* Orders Management */}
 			<section className="space-y-4">
+				{cancelNotice ? (
+					<div
+						className="rounded-xl border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-sm text-emerald-950 dark:text-emerald-100"
+						role="status"
+					>
+						{cancelNotice}
+					</div>
+				) : null}
+				{cancelError ? (
+					<div
+						className="rounded-xl border border-destructive/40 bg-destructive/10 px-4 py-3 text-sm text-destructive"
+						role="alert"
+					>
+						{cancelError}
+					</div>
+				) : null}
 				<div className="flex items-center justify-between">
 					<div>
 						<h2 className="text-xl font-bold tracking-tight sm:text-2xl">
@@ -407,14 +459,56 @@ function AccountPage() {
 									{isExpanded ? (
 										<div className="border-t bg-muted/10 p-5 sm:p-6 space-y-6">
 											{/* Fulfillment Stepper & Tracking */}
-											<div className="rounded-xl border bg-card p-5">
-												<h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-4">
+											<div className="rounded-xl border bg-card p-5 space-y-4">
+												<h3 className="text-xs font-semibold text-muted-foreground uppercase tracking-wider">
 													Suivi de votre commande
 												</h3>
 												<OrderFulfillmentTimeline
 													events={order.events}
 													status={order.status}
 												/>
+												{order.status === "pending_payment" &&
+												order.paymentStatus === "unpaid" ? (
+													<div className="border-t pt-4 flex flex-wrap items-center justify-between gap-3">
+														<p className="text-xs text-muted-foreground">
+															Cette commande est en attente de paiement. Vous
+															pouvez l’annuler à tout moment avant le règlement.
+														</p>
+														{confirmCancelOrderId === order.id ? (
+															<div className="flex items-center gap-2">
+																<button
+																	className="rounded-md bg-destructive px-3 py-1.5 text-xs font-semibold text-destructive-foreground hover:bg-destructive/90 disabled:opacity-50"
+																	disabled={cancellingOrderId === order.id}
+																	onClick={() => handleCancelOrder(order.id)}
+																	type="button"
+																>
+																	{cancellingOrderId === order.id
+																		? "Annulation…"
+																		: "Confirmer l’annulation"}
+																</button>
+																<button
+																	className="rounded-md border px-3 py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground disabled:opacity-50"
+																	disabled={cancellingOrderId === order.id}
+																	onClick={() => setConfirmCancelOrderId(null)}
+																	type="button"
+																>
+																	Garder
+																</button>
+															</div>
+														) : (
+															<button
+																className="rounded-md border border-destructive/40 px-3 py-1.5 text-xs font-semibold text-destructive hover:bg-destructive/10 transition-colors"
+																onClick={() => {
+																	setCancelError("");
+																	setConfirmCancelOrderId(order.id);
+																}}
+																type="button"
+															>
+																Annuler la commande
+															</button>
+														)}
+													</div>
+												) : null}
 											</div>
 
 											{/* Line Items Breakdown Table */}

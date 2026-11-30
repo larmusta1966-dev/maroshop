@@ -1,0 +1,2133 @@
+{
+  "version": 1,
+  "baseCommit": "5791ca212aa6bc91e87132bf4fdd01716c003fc8",
+  "headCommit": "bf2dfcf44889372b59eb8682eb64f5827e14a737",
+  "files": [
+    {
+      "filePath": ".dockerignore",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": ".env.example",
+      "nodes": [
+        {
+          "id": "config:.env.example",
+          "type": "config",
+          "name": ".env.example",
+          "filePath": ".env.example",
+          "summary": "Template for local and production environment settings covering Postgres, Better Auth, Redis, the MCP endpoint, and Resend contact email delivery.",
+          "tags": [
+            "configuration",
+            "environment-variables",
+            "security"
+          ],
+          "complexity": "simple"
+        }
+      ],
+      "edges": []
+    },
+    {
+      "filePath": ".github/workflows/ci.yml",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": ".playwright-mcp/page-2026-11-28T10-38-29-089Z.yml",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": ".playwright-mcp/page-2026-11-28T10-39-22-208Z.yml",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": ".playwright-mcp/page-2026-11-28T10-50-05-942Z.yml",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": ".playwright-mcp/page-2026-11-28T10-54-39-257Z.yml",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "CONTEXT.md",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "Dockerfile",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "README.md",
+      "nodes": [
+        {
+          "id": "document:README.md",
+          "type": "document",
+          "name": "README.md",
+          "filePath": "README.md",
+          "summary": "Project guide covering setup, authentication and administrator configuration, contact email, tests, styling, deployment with Nitro, routing, server functions, and data fetching.",
+          "tags": [
+            "documentation",
+            "entry-point",
+            "getting-started"
+          ],
+          "complexity": "complex"
+        }
+      ],
+      "edges": []
+    },
+    {
+      "filePath": "biome.json",
+      "nodes": [
+        {
+          "id": "config:biome.json",
+          "type": "config",
+          "name": "biome.json",
+          "filePath": "biome.json",
+          "summary": "Configures Biome's source-file scope, tab indentation, double-quoted JavaScript strings, formatting, import organization, and recommended lint rules.",
+          "tags": [
+            "configuration",
+            "linting",
+            "formatting"
+          ],
+          "complexity": "simple"
+        }
+      ],
+      "edges": []
+    },
+    {
+      "filePath": "docs/adr/0001-lot-based-inventory-ledger.md",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "docs/superpowers/plans/2026-11-25-checkout-stripe-payment.md",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "drizzle/0003_careful_valeria_richards.sql",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "drizzle/0004_legal_edwin_jarvis.sql",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "drizzle/0005_wide_christian_walker.sql",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "drizzle/0006_clean_azazel.sql",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "drizzle/0007_silly_roughhouse.sql",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "drizzle/meta/0003_snapshot.json",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "drizzle/meta/0004_snapshot.json",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "drizzle/meta/0005_snapshot.json",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "drizzle/meta/0006_snapshot.json",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "drizzle/meta/0007_snapshot.json",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "drizzle/meta/_journal.json",
+      "nodes": [
+        {
+          "id": "config:drizzle/meta/_journal.json",
+          "type": "config",
+          "name": "_journal.json",
+          "filePath": "drizzle/meta/_journal.json",
+          "summary": "Drizzle Kit migration journal listing the ordered PostgreSQL migration tags and their sequence metadata.",
+          "tags": [
+            "configuration",
+            "database",
+            "migration",
+            "drizzle",
+            "build-system"
+          ],
+          "complexity": "simple"
+        }
+      ],
+      "edges": []
+    },
+    {
+      "filePath": "e2e/auth-helper.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "e2e/authenticated.spec.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "e2e/storefront.spec.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "package.json",
+      "nodes": [
+        {
+          "id": "config:package.json",
+          "type": "config",
+          "name": "package.json",
+          "filePath": "package.json",
+          "summary": "Declares the maroshop package, Bun package-manager metadata, application and database scripts, and the TanStack Start, React, Vite, Drizzle, Better Auth, Redis, and Resend dependencies.",
+          "tags": [
+            "configuration",
+            "package-manifest",
+            "dependencies",
+            "build-system"
+          ],
+          "complexity": "moderate"
+        }
+      ],
+      "edges": []
+    },
+    {
+      "filePath": "playwright.config.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "scripts/seed.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/components/MarocShopLogo.tsx",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/components/StorefrontFooter.tsx",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/components/StorefrontHeader.tsx",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/components/ui/button.tsx",
+      "nodes": [
+        {
+          "id": "file:src/components/ui/button.tsx",
+          "type": "file",
+          "name": "button.tsx",
+          "filePath": "src/components/ui/button.tsx",
+          "summary": "Defines the shared button variants and sizes, then renders a button or Radix Slot with consistent styling and forwarded props.",
+          "tags": [
+            "configuration",
+            "component",
+            "design-system"
+          ],
+          "complexity": "moderate"
+        },
+        {
+          "id": "function:src/components/ui/button.tsx:Button",
+          "type": "function",
+          "name": "Button",
+          "filePath": "src/components/ui/button.tsx",
+          "lineRange": [
+            40,
+            61
+          ],
+          "summary": "Renders a styled button and supports Slot-based composition through the asChild option.",
+          "tags": [
+            "component",
+            "design-system",
+            "reusable-ui"
+          ],
+          "complexity": "simple"
+        }
+      ],
+      "edges": [
+        {
+          "source": "file:src/components/ui/button.tsx",
+          "target": "function:src/components/ui/button.tsx:Button",
+          "type": "contains",
+          "direction": "forward",
+          "weight": 1
+        },
+        {
+          "source": "file:src/components/ui/button.tsx",
+          "target": "function:src/components/ui/button.tsx:Button",
+          "type": "exports",
+          "direction": "forward",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "filePath": "src/components/ui/label.tsx",
+      "nodes": [
+        {
+          "id": "file:src/components/ui/label.tsx",
+          "type": "file",
+          "name": "label.tsx",
+          "filePath": "src/components/ui/label.tsx",
+          "summary": "Provides a shared, styled form label that forwards label props and supports consistent class-name composition.",
+          "tags": [
+            "component",
+            "form-control",
+            "design-system"
+          ],
+          "complexity": "simple"
+        },
+        {
+          "id": "function:src/components/ui/label.tsx:Label",
+          "type": "function",
+          "name": "Label",
+          "filePath": "src/components/ui/label.tsx",
+          "lineRange": [
+            7,
+            21
+          ],
+          "summary": "Renders a styled label element with forwarded props for accessible form labeling.",
+          "tags": [
+            "component",
+            "form-control",
+            "reusable-ui"
+          ],
+          "complexity": "simple"
+        }
+      ],
+      "edges": [
+        {
+          "source": "file:src/components/ui/label.tsx",
+          "target": "function:src/components/ui/label.tsx:Label",
+          "type": "contains",
+          "direction": "forward",
+          "weight": 1
+        },
+        {
+          "source": "file:src/components/ui/label.tsx",
+          "target": "function:src/components/ui/label.tsx:Label",
+          "type": "exports",
+          "direction": "forward",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "filePath": "src/components/ui/select.tsx",
+      "nodes": [
+        {
+          "id": "file:src/components/ui/select.tsx",
+          "type": "file",
+          "name": "select.tsx",
+          "filePath": "src/components/ui/select.tsx",
+          "summary": "Exports typed wrappers for Radix Select primitives, applying shared styling, accessibility behavior, and scroll controls for application forms.",
+          "tags": [
+            "component",
+            "select",
+            "radix-ui",
+            "form-control"
+          ],
+          "complexity": "moderate"
+        },
+        {
+          "id": "function:src/components/ui/select.tsx:Select",
+          "type": "function",
+          "name": "Select",
+          "filePath": "src/components/ui/select.tsx",
+          "summary": "Exposes the root Radix Select primitive as the public entry point for composed select controls.",
+          "tags": [
+            "component",
+            "select",
+            "radix-ui"
+          ],
+          "complexity": "simple",
+          "lineRange": [
+            6,
+            10
+          ]
+        },
+        {
+          "id": "function:src/components/ui/select.tsx:SelectGroup",
+          "type": "function",
+          "name": "SelectGroup",
+          "filePath": "src/components/ui/select.tsx",
+          "summary": "Wraps Radix Select groups for organizing related options within a select menu.",
+          "tags": [
+            "component",
+            "select",
+            "radix-ui"
+          ],
+          "complexity": "simple",
+          "lineRange": [
+            12,
+            16
+          ]
+        },
+        {
+          "id": "function:src/components/ui/select.tsx:SelectValue",
+          "type": "function",
+          "name": "SelectValue",
+          "filePath": "src/components/ui/select.tsx",
+          "summary": "Renders the selected value or placeholder using the Radix Select value primitive.",
+          "tags": [
+            "component",
+            "select",
+            "radix-ui"
+          ],
+          "complexity": "simple",
+          "lineRange": [
+            18,
+            22
+          ]
+        },
+        {
+          "id": "function:src/components/ui/select.tsx:SelectTrigger",
+          "type": "function",
+          "name": "SelectTrigger",
+          "filePath": "src/components/ui/select.tsx",
+          "summary": "Renders the interactive select trigger with shared sizing, focus, disabled, and icon styling.",
+          "tags": [
+            "component",
+            "select",
+            "radix-ui"
+          ],
+          "complexity": "simple",
+          "lineRange": [
+            24,
+            48
+          ]
+        },
+        {
+          "id": "function:src/components/ui/select.tsx:SelectContent",
+          "type": "function",
+          "name": "SelectContent",
+          "filePath": "src/components/ui/select.tsx",
+          "summary": "Presents the select popup in a portal with styled positioning, animation, and scroll controls.",
+          "tags": [
+            "component",
+            "select",
+            "radix-ui"
+          ],
+          "complexity": "simple",
+          "lineRange": [
+            50,
+            85
+          ]
+        },
+        {
+          "id": "function:src/components/ui/select.tsx:SelectLabel",
+          "type": "function",
+          "name": "SelectLabel",
+          "filePath": "src/components/ui/select.tsx",
+          "summary": "Styles labels that group options inside the select popup.",
+          "tags": [
+            "component",
+            "select",
+            "radix-ui"
+          ],
+          "complexity": "simple",
+          "lineRange": [
+            87,
+            98
+          ]
+        },
+        {
+          "id": "function:src/components/ui/select.tsx:SelectItem",
+          "type": "function",
+          "name": "SelectItem",
+          "filePath": "src/components/ui/select.tsx",
+          "summary": "Renders an accessible selectable option with selected-state and item-indicator styling.",
+          "tags": [
+            "component",
+            "select",
+            "radix-ui"
+          ],
+          "complexity": "simple",
+          "lineRange": [
+            100,
+            125
+          ]
+        },
+        {
+          "id": "function:src/components/ui/select.tsx:SelectSeparator",
+          "type": "function",
+          "name": "SelectSeparator",
+          "filePath": "src/components/ui/select.tsx",
+          "summary": "Renders a visual separator between groups of select options.",
+          "tags": [
+            "component",
+            "select",
+            "radix-ui"
+          ],
+          "complexity": "simple",
+          "lineRange": [
+            127,
+            138
+          ]
+        },
+        {
+          "id": "function:src/components/ui/select.tsx:SelectScrollUpButton",
+          "type": "function",
+          "name": "SelectScrollUpButton",
+          "filePath": "src/components/ui/select.tsx",
+          "summary": "Provides the styled scroll-up control for long select menus.",
+          "tags": [
+            "component",
+            "select",
+            "radix-ui"
+          ],
+          "complexity": "simple",
+          "lineRange": [
+            140,
+            156
+          ]
+        },
+        {
+          "id": "function:src/components/ui/select.tsx:SelectScrollDownButton",
+          "type": "function",
+          "name": "SelectScrollDownButton",
+          "filePath": "src/components/ui/select.tsx",
+          "summary": "Provides the styled scroll-down control for long select menus.",
+          "tags": [
+            "component",
+            "select",
+            "radix-ui"
+          ],
+          "complexity": "simple",
+          "lineRange": [
+            158,
+            174
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "file:src/components/ui/select.tsx",
+          "target": "function:src/components/ui/select.tsx:Select",
+          "type": "contains",
+          "direction": "forward",
+          "weight": 1
+        },
+        {
+          "source": "file:src/components/ui/select.tsx",
+          "target": "function:src/components/ui/select.tsx:Select",
+          "type": "exports",
+          "direction": "forward",
+          "weight": 0.8
+        },
+        {
+          "source": "file:src/components/ui/select.tsx",
+          "target": "function:src/components/ui/select.tsx:SelectGroup",
+          "type": "contains",
+          "direction": "forward",
+          "weight": 1
+        },
+        {
+          "source": "file:src/components/ui/select.tsx",
+          "target": "function:src/components/ui/select.tsx:SelectGroup",
+          "type": "exports",
+          "direction": "forward",
+          "weight": 0.8
+        },
+        {
+          "source": "file:src/components/ui/select.tsx",
+          "target": "function:src/components/ui/select.tsx:SelectValue",
+          "type": "contains",
+          "direction": "forward",
+          "weight": 1
+        },
+        {
+          "source": "file:src/components/ui/select.tsx",
+          "target": "function:src/components/ui/select.tsx:SelectValue",
+          "type": "exports",
+          "direction": "forward",
+          "weight": 0.8
+        },
+        {
+          "source": "file:src/components/ui/select.tsx",
+          "target": "function:src/components/ui/select.tsx:SelectTrigger",
+          "type": "contains",
+          "direction": "forward",
+          "weight": 1
+        },
+        {
+          "source": "file:src/components/ui/select.tsx",
+          "target": "function:src/components/ui/select.tsx:SelectTrigger",
+          "type": "exports",
+          "direction": "forward",
+          "weight": 0.8
+        },
+        {
+          "source": "file:src/components/ui/select.tsx",
+          "target": "function:src/components/ui/select.tsx:SelectContent",
+          "type": "contains",
+          "direction": "forward",
+          "weight": 1
+        },
+        {
+          "source": "file:src/components/ui/select.tsx",
+          "target": "function:src/components/ui/select.tsx:SelectContent",
+          "type": "exports",
+          "direction": "forward",
+          "weight": 0.8
+        },
+        {
+          "source": "file:src/components/ui/select.tsx",
+          "target": "function:src/components/ui/select.tsx:SelectLabel",
+          "type": "contains",
+          "direction": "forward",
+          "weight": 1
+        },
+        {
+          "source": "file:src/components/ui/select.tsx",
+          "target": "function:src/components/ui/select.tsx:SelectLabel",
+          "type": "exports",
+          "direction": "forward",
+          "weight": 0.8
+        },
+        {
+          "source": "file:src/components/ui/select.tsx",
+          "target": "function:src/components/ui/select.tsx:SelectItem",
+          "type": "contains",
+          "direction": "forward",
+          "weight": 1
+        },
+        {
+          "source": "file:src/components/ui/select.tsx",
+          "target": "function:src/components/ui/select.tsx:SelectItem",
+          "type": "exports",
+          "direction": "forward",
+          "weight": 0.8
+        },
+        {
+          "source": "file:src/components/ui/select.tsx",
+          "target": "function:src/components/ui/select.tsx:SelectSeparator",
+          "type": "contains",
+          "direction": "forward",
+          "weight": 1
+        },
+        {
+          "source": "file:src/components/ui/select.tsx",
+          "target": "function:src/components/ui/select.tsx:SelectSeparator",
+          "type": "exports",
+          "direction": "forward",
+          "weight": 0.8
+        },
+        {
+          "source": "file:src/components/ui/select.tsx",
+          "target": "function:src/components/ui/select.tsx:SelectScrollUpButton",
+          "type": "contains",
+          "direction": "forward",
+          "weight": 1
+        },
+        {
+          "source": "file:src/components/ui/select.tsx",
+          "target": "function:src/components/ui/select.tsx:SelectScrollUpButton",
+          "type": "exports",
+          "direction": "forward",
+          "weight": 0.8
+        },
+        {
+          "source": "file:src/components/ui/select.tsx",
+          "target": "function:src/components/ui/select.tsx:SelectScrollDownButton",
+          "type": "contains",
+          "direction": "forward",
+          "weight": 1
+        },
+        {
+          "source": "file:src/components/ui/select.tsx",
+          "target": "function:src/components/ui/select.tsx:SelectScrollDownButton",
+          "type": "exports",
+          "direction": "forward",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "filePath": "src/components/ui/slider.tsx",
+      "nodes": [
+        {
+          "id": "file:src/components/ui/slider.tsx",
+          "type": "file",
+          "name": "slider.tsx",
+          "filePath": "src/components/ui/slider.tsx",
+          "summary": "Provides a styled Radix Slider wrapper with shared focus, disabled, track, and thumb presentation.",
+          "tags": [
+            "component",
+            "slider",
+            "radix-ui",
+            "form-control"
+          ],
+          "complexity": "moderate"
+        },
+        {
+          "id": "function:src/components/ui/slider.tsx:Slider",
+          "type": "function",
+          "name": "Slider",
+          "filePath": "src/components/ui/slider.tsx",
+          "summary": "Renders a Radix slider with range track, thumb, orientation-aware layout, and standard disabled and focus states.",
+          "tags": [
+            "component",
+            "slider",
+            "radix-ui",
+            "input-control"
+          ],
+          "complexity": "simple",
+          "lineRange": [
+            7,
+            60
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "file:src/components/ui/slider.tsx",
+          "target": "function:src/components/ui/slider.tsx:Slider",
+          "type": "contains",
+          "direction": "forward",
+          "weight": 1
+        },
+        {
+          "source": "file:src/components/ui/slider.tsx",
+          "target": "function:src/components/ui/slider.tsx:Slider",
+          "type": "exports",
+          "direction": "forward",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "filePath": "src/components/ui/switch.tsx",
+      "nodes": [
+        {
+          "id": "file:src/components/ui/switch.tsx",
+          "type": "file",
+          "name": "switch.tsx",
+          "filePath": "src/components/ui/switch.tsx",
+          "summary": "Provides a styled Radix Switch wrapper with checked-state visuals and accessible focus behavior.",
+          "tags": [
+            "component",
+            "switch",
+            "radix-ui",
+            "form-control"
+          ],
+          "complexity": "simple"
+        },
+        {
+          "id": "function:src/components/ui/switch.tsx:Switch",
+          "type": "function",
+          "name": "Switch",
+          "filePath": "src/components/ui/switch.tsx",
+          "summary": "Renders an accessible Radix switch with animated thumb positioning and distinct checked and unchecked backgrounds.",
+          "tags": [
+            "component",
+            "switch",
+            "radix-ui",
+            "input-control"
+          ],
+          "complexity": "simple",
+          "lineRange": [
+            5,
+            30
+          ]
+        }
+      ],
+      "edges": [
+        {
+          "source": "file:src/components/ui/switch.tsx",
+          "target": "function:src/components/ui/switch.tsx:Switch",
+          "type": "contains",
+          "direction": "forward",
+          "weight": 1
+        },
+        {
+          "source": "file:src/components/ui/switch.tsx",
+          "target": "function:src/components/ui/switch.tsx:Switch",
+          "type": "exports",
+          "direction": "forward",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "filePath": "src/db/schema.ts",
+      "nodes": [
+        {
+          "id": "file:src/db/schema.ts",
+          "type": "file",
+          "name": "schema.ts",
+          "filePath": "src/db/schema.ts",
+          "summary": "Defines the Better Auth tables, todo and category data, and audit records using Drizzle PostgreSQL table declarations.",
+          "tags": [
+            "data-model",
+            "database",
+            "schema-definition",
+            "drizzle"
+          ],
+          "complexity": "moderate"
+        }
+      ],
+      "edges": []
+    },
+    {
+      "filePath": "src/lib/admin-cache.functions.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/lib/admin-cache.server.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/lib/admin-categories.server.ts",
+      "nodes": [
+        {
+          "id": "file:src/lib/admin-categories.server.ts",
+          "type": "file",
+          "name": "admin-categories.server.ts",
+          "filePath": "src/lib/admin-categories.server.ts",
+          "summary": "Implements category persistence and business rules, including French-aware slug generation, hierarchical listing, uniqueness, updates, and guarded deletion.",
+          "tags": [
+            "service",
+            "database",
+            "category-management",
+            "business-logic",
+            "tested"
+          ],
+          "complexity": "moderate"
+        },
+        {
+          "id": "class:src/lib/admin-categories.server.ts:CategoryNotFoundError",
+          "type": "class",
+          "name": "CategoryNotFoundError",
+          "filePath": "src/lib/admin-categories.server.ts",
+          "lineRange": [
+            13,
+            18
+          ],
+          "summary": "Signals that a requested category or valid top-level parent does not exist.",
+          "tags": [
+            "error-handling",
+            "domain-model"
+          ],
+          "complexity": "simple"
+        },
+        {
+          "id": "class:src/lib/admin-categories.server.ts:CategoryHasChildrenError",
+          "type": "class",
+          "name": "CategoryHasChildrenError",
+          "filePath": "src/lib/admin-categories.server.ts",
+          "lineRange": [
+            20,
+            25
+          ],
+          "summary": "Signals that a category cannot be deleted while it still has subcategories.",
+          "tags": [
+            "error-handling",
+            "domain-model"
+          ],
+          "complexity": "simple"
+        },
+        {
+          "id": "function:src/lib/admin-categories.server.ts:slugifyCategoryName",
+          "type": "function",
+          "name": "slugifyCategoryName",
+          "filePath": "src/lib/admin-categories.server.ts",
+          "lineRange": [
+            27,
+            36
+          ],
+          "summary": "Normalizes category names into lowercase URL slugs, removes accents and punctuation, and falls back to a French category label when empty.",
+          "tags": [
+            "utility",
+            "slug-generation",
+            "normalization"
+          ],
+          "complexity": "simple"
+        },
+        {
+          "id": "function:src/lib/admin-categories.server.ts:getUniqueSlug",
+          "type": "function",
+          "name": "getUniqueSlug",
+          "filePath": "src/lib/admin-categories.server.ts",
+          "lineRange": [
+            38,
+            47
+          ],
+          "summary": "Finds an unused category slug by checking existing rows and appending a numeric suffix when needed.",
+          "tags": [
+            "database",
+            "slug-generation",
+            "utility"
+          ],
+          "complexity": "simple"
+        },
+        {
+          "id": "function:src/lib/admin-categories.server.ts:listAdminCategories",
+          "type": "function",
+          "name": "listAdminCategories",
+          "filePath": "src/lib/admin-categories.server.ts",
+          "lineRange": [
+            57,
+            98
+          ],
+          "summary": "Loads categories, separates roots from children, applies status and French-locale text filters, and returns matching roots with their children and counts.",
+          "tags": [
+            "database",
+            "query",
+            "category-management"
+          ],
+          "complexity": "moderate"
+        },
+        {
+          "id": "function:src/lib/admin-categories.server.ts:createAdminCategory",
+          "type": "function",
+          "name": "createAdminCategory",
+          "filePath": "src/lib/admin-categories.server.ts",
+          "lineRange": [
+            109,
+            123
+          ],
+          "summary": "Validates an optional parent, allocates a unique slug, and inserts a new category record.",
+          "tags": [
+            "database",
+            "mutation",
+            "category-management"
+          ],
+          "complexity": "moderate"
+        },
+        {
+          "id": "function:src/lib/admin-categories.server.ts:updateAdminCategory",
+          "type": "function",
+          "name": "updateAdminCategory",
+          "filePath": "src/lib/admin-categories.server.ts",
+          "lineRange": [
+            125,
+            159
+          ],
+          "summary": "Loads and updates a category while preserving subcategory slug stability and enforcing valid parent relationships.",
+          "tags": [
+            "database",
+            "mutation",
+            "category-management"
+          ],
+          "complexity": "moderate"
+        },
+        {
+          "id": "function:src/lib/admin-categories.server.ts:deleteAdminCategory",
+          "type": "function",
+          "name": "deleteAdminCategory",
+          "filePath": "src/lib/admin-categories.server.ts",
+          "lineRange": [
+            161,
+            176
+          ],
+          "summary": "Deletes a category only after confirming it exists and has no children.",
+          "tags": [
+            "database",
+            "mutation",
+            "category-management"
+          ],
+          "complexity": "simple"
+        }
+      ],
+      "edges": [
+        {
+          "source": "file:src/lib/admin-categories.server.ts",
+          "target": "class:src/lib/admin-categories.server.ts:CategoryNotFoundError",
+          "type": "contains",
+          "direction": "forward",
+          "weight": 1
+        },
+        {
+          "source": "file:src/lib/admin-categories.server.ts",
+          "target": "class:src/lib/admin-categories.server.ts:CategoryHasChildrenError",
+          "type": "contains",
+          "direction": "forward",
+          "weight": 1
+        },
+        {
+          "source": "file:src/lib/admin-categories.server.ts",
+          "target": "function:src/lib/admin-categories.server.ts:slugifyCategoryName",
+          "type": "contains",
+          "direction": "forward",
+          "weight": 1
+        },
+        {
+          "source": "file:src/lib/admin-categories.server.ts",
+          "target": "function:src/lib/admin-categories.server.ts:getUniqueSlug",
+          "type": "contains",
+          "direction": "forward",
+          "weight": 1
+        },
+        {
+          "source": "file:src/lib/admin-categories.server.ts",
+          "target": "function:src/lib/admin-categories.server.ts:listAdminCategories",
+          "type": "contains",
+          "direction": "forward",
+          "weight": 1
+        },
+        {
+          "source": "file:src/lib/admin-categories.server.ts",
+          "target": "function:src/lib/admin-categories.server.ts:createAdminCategory",
+          "type": "contains",
+          "direction": "forward",
+          "weight": 1
+        },
+        {
+          "source": "file:src/lib/admin-categories.server.ts",
+          "target": "function:src/lib/admin-categories.server.ts:updateAdminCategory",
+          "type": "contains",
+          "direction": "forward",
+          "weight": 1
+        },
+        {
+          "source": "file:src/lib/admin-categories.server.ts",
+          "target": "function:src/lib/admin-categories.server.ts:deleteAdminCategory",
+          "type": "contains",
+          "direction": "forward",
+          "weight": 1
+        },
+        {
+          "source": "file:src/lib/admin-categories.server.ts",
+          "target": "class:src/lib/admin-categories.server.ts:CategoryNotFoundError",
+          "type": "exports",
+          "direction": "forward",
+          "weight": 0.8
+        },
+        {
+          "source": "file:src/lib/admin-categories.server.ts",
+          "target": "class:src/lib/admin-categories.server.ts:CategoryHasChildrenError",
+          "type": "exports",
+          "direction": "forward",
+          "weight": 0.8
+        },
+        {
+          "source": "file:src/lib/admin-categories.server.ts",
+          "target": "function:src/lib/admin-categories.server.ts:slugifyCategoryName",
+          "type": "exports",
+          "direction": "forward",
+          "weight": 0.8
+        },
+        {
+          "source": "file:src/lib/admin-categories.server.ts",
+          "target": "function:src/lib/admin-categories.server.ts:listAdminCategories",
+          "type": "exports",
+          "direction": "forward",
+          "weight": 0.8
+        },
+        {
+          "source": "file:src/lib/admin-categories.server.ts",
+          "target": "function:src/lib/admin-categories.server.ts:createAdminCategory",
+          "type": "exports",
+          "direction": "forward",
+          "weight": 0.8
+        },
+        {
+          "source": "file:src/lib/admin-categories.server.ts",
+          "target": "function:src/lib/admin-categories.server.ts:updateAdminCategory",
+          "type": "exports",
+          "direction": "forward",
+          "weight": 0.8
+        },
+        {
+          "source": "file:src/lib/admin-categories.server.ts",
+          "target": "function:src/lib/admin-categories.server.ts:deleteAdminCategory",
+          "type": "exports",
+          "direction": "forward",
+          "weight": 0.8
+        },
+        {
+          "source": "function:src/lib/admin-categories.server.ts:getUniqueSlug",
+          "target": "function:src/lib/admin-categories.server.ts:slugifyCategoryName",
+          "type": "calls",
+          "direction": "forward",
+          "weight": 0.8
+        },
+        {
+          "source": "function:src/lib/admin-categories.server.ts:createAdminCategory",
+          "target": "function:src/lib/admin-categories.server.ts:getUniqueSlug",
+          "type": "calls",
+          "direction": "forward",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "filePath": "src/lib/admin-inventory.functions.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/lib/admin-inventory.server.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/lib/admin-orders.functions.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/lib/admin-orders.server.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/lib/admin-products.functions.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/lib/admin-products.server.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/lib/admin-users.functions.ts",
+      "nodes": [
+        {
+          "id": "file:src/lib/admin-users.functions.ts",
+          "type": "file",
+          "name": "admin-users.functions.ts",
+          "filePath": "src/lib/admin-users.functions.ts",
+          "summary": "Exposes validated TanStack Start server functions for listing, summarizing, retrieving, renaming, and activating or deactivating admin-managed users.",
+          "tags": [
+            "service",
+            "admin-users",
+            "server-functions",
+            "validation"
+          ],
+          "complexity": "moderate"
+        }
+      ],
+      "edges": []
+    },
+    {
+      "filePath": "src/lib/admin-users.server.ts",
+      "nodes": [
+        {
+          "id": "file:src/lib/admin-users.server.ts",
+          "type": "file",
+          "name": "admin-users.server.ts",
+          "filePath": "src/lib/admin-users.server.ts",
+          "summary": "Implements admin member search, detail retrieval, name changes, and activation controls with transactional audit logging.",
+          "tags": [
+            "admin",
+            "service",
+            "database",
+            "authorization",
+            "tested"
+          ],
+          "complexity": "complex"
+        },
+        {
+          "id": "class:src/lib/admin-users.server.ts:AdminUserNotFoundError",
+          "type": "class",
+          "name": "AdminUserNotFoundError",
+          "filePath": "src/lib/admin-users.server.ts",
+          "lineRange": [
+            22,
+            27
+          ],
+          "summary": "Represents an administrative lookup that cannot find the requested member.",
+          "tags": [
+            "error",
+            "admin",
+            "domain",
+            "exception"
+          ],
+          "complexity": "simple"
+        },
+        {
+          "id": "function:src/lib/admin-users.server.ts:getMemberConditions",
+          "type": "function",
+          "name": "getMemberConditions",
+          "filePath": "src/lib/admin-users.server.ts",
+          "lineRange": [
+            39,
+            58
+          ],
+          "summary": "Builds Drizzle filters for excluding the store owner and optionally selecting active status or matching a name or email query.",
+          "tags": [
+            "database",
+            "filtering",
+            "admin",
+            "utility"
+          ],
+          "complexity": "moderate"
+        },
+        {
+          "id": "function:src/lib/admin-users.server.ts:listAdminUsers",
+          "type": "function",
+          "name": "listAdminUsers",
+          "filePath": "src/lib/admin-users.server.ts",
+          "lineRange": [
+            81,
+            130
+          ],
+          "summary": "Returns a filtered, paginated member list and aggregate active versus deactivated counts while excluding the store owner.",
+          "tags": [
+            "admin",
+            "database",
+            "pagination",
+            "query"
+          ],
+          "complexity": "moderate"
+        },
+        {
+          "id": "function:src/lib/admin-users.server.ts:getAdminUserDetail",
+          "type": "function",
+          "name": "getAdminUserDetail",
+          "filePath": "src/lib/admin-users.server.ts",
+          "lineRange": [
+            132,
+            170
+          ],
+          "summary": "Loads a member's profile, membership status, and recent administrative audit history, enforcing the owner visibility rule.",
+          "tags": [
+            "admin",
+            "database",
+            "audit",
+            "query"
+          ],
+          "complexity": "moderate"
+        },
+        {
+          "id": "function:src/lib/admin-users.server.ts:updateAdminUserName",
+          "type": "function",
+          "name": "updateAdminUserName",
+          "filePath": "src/lib/admin-users.server.ts",
+          "lineRange": [
+            172,
+            209
+          ],
+          "summary": "Updates a member's name inside a transaction and records the prior and new values in the audit table.",
+          "tags": [
+            "admin",
+            "database",
+            "audit",
+            "transaction"
+          ],
+          "complexity": "moderate"
+        },
+        {
+          "id": "function:src/lib/admin-users.server.ts:setAdminUserActive",
+          "type": "function",
+          "name": "setAdminUserActive",
+          "filePath": "src/lib/admin-users.server.ts",
+          "lineRange": [
+            211,
+            279
+          ],
+          "summary": "Activates or deactivates a member transactionally, writes an audit record, revokes sessions on deactivation, and sends a status email.",
+          "tags": [
+            "admin",
+            "database",
+            "audit",
+            "security",
+            "transaction"
+          ],
+          "complexity": "moderate"
+        }
+      ],
+      "edges": [
+        {
+          "source": "file:src/lib/admin-users.server.ts",
+          "target": "class:src/lib/admin-users.server.ts:AdminUserNotFoundError",
+          "type": "contains",
+          "direction": "forward",
+          "weight": 1
+        },
+        {
+          "source": "file:src/lib/admin-users.server.ts",
+          "target": "class:src/lib/admin-users.server.ts:AdminUserNotFoundError",
+          "type": "exports",
+          "direction": "forward",
+          "weight": 0.8
+        },
+        {
+          "source": "file:src/lib/admin-users.server.ts",
+          "target": "function:src/lib/admin-users.server.ts:getMemberConditions",
+          "type": "contains",
+          "direction": "forward",
+          "weight": 1
+        },
+        {
+          "source": "file:src/lib/admin-users.server.ts",
+          "target": "function:src/lib/admin-users.server.ts:listAdminUsers",
+          "type": "contains",
+          "direction": "forward",
+          "weight": 1
+        },
+        {
+          "source": "file:src/lib/admin-users.server.ts",
+          "target": "function:src/lib/admin-users.server.ts:listAdminUsers",
+          "type": "exports",
+          "direction": "forward",
+          "weight": 0.8
+        },
+        {
+          "source": "file:src/lib/admin-users.server.ts",
+          "target": "function:src/lib/admin-users.server.ts:getAdminUserDetail",
+          "type": "contains",
+          "direction": "forward",
+          "weight": 1
+        },
+        {
+          "source": "file:src/lib/admin-users.server.ts",
+          "target": "function:src/lib/admin-users.server.ts:getAdminUserDetail",
+          "type": "exports",
+          "direction": "forward",
+          "weight": 0.8
+        },
+        {
+          "source": "file:src/lib/admin-users.server.ts",
+          "target": "function:src/lib/admin-users.server.ts:updateAdminUserName",
+          "type": "contains",
+          "direction": "forward",
+          "weight": 1
+        },
+        {
+          "source": "file:src/lib/admin-users.server.ts",
+          "target": "function:src/lib/admin-users.server.ts:updateAdminUserName",
+          "type": "exports",
+          "direction": "forward",
+          "weight": 0.8
+        },
+        {
+          "source": "file:src/lib/admin-users.server.ts",
+          "target": "function:src/lib/admin-users.server.ts:setAdminUserActive",
+          "type": "contains",
+          "direction": "forward",
+          "weight": 1
+        },
+        {
+          "source": "file:src/lib/admin-users.server.ts",
+          "target": "function:src/lib/admin-users.server.ts:setAdminUserActive",
+          "type": "exports",
+          "direction": "forward",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "filePath": "src/lib/auth-rate-limit.ts",
+      "nodes": [
+        {
+          "id": "file:src/lib/auth-rate-limit.ts",
+          "type": "file",
+          "name": "auth-rate-limit.ts",
+          "filePath": "src/lib/auth-rate-limit.ts",
+          "summary": "Implements Better Auth rate limiting with validated rules and a Redis-backed fixed-window counter. It lazily connects to Redis and returns retry timing when a key exceeds its limit.",
+          "tags": [
+            "security",
+            "rate-limiting",
+            "redis",
+            "service"
+          ],
+          "complexity": "moderate"
+        },
+        {
+          "id": "function:src/lib/auth-rate-limit.ts:validateRule",
+          "type": "function",
+          "name": "validateRule",
+          "filePath": "src/lib/auth-rate-limit.ts",
+          "lineRange": [
+            46,
+            57
+          ],
+          "summary": "Rejects rate limit rules with non-positive windows or non-positive, non-integer request limits.",
+          "tags": [
+            "validation",
+            "rate-limiting",
+            "security"
+          ],
+          "complexity": "simple"
+        },
+        {
+          "id": "function:src/lib/auth-rate-limit.ts:getConnectedRedis",
+          "type": "function",
+          "name": "getConnectedRedis",
+          "filePath": "src/lib/auth-rate-limit.ts",
+          "lineRange": [
+            59,
+            76
+          ],
+          "summary": "Requires REDIS_URL and establishes a shared lazy Redis connection before returning the client.",
+          "tags": [
+            "redis",
+            "connection-management",
+            "security"
+          ],
+          "complexity": "simple"
+        },
+        {
+          "id": "function:src/lib/auth-rate-limit.ts:consumeRateLimit",
+          "type": "function",
+          "name": "consumeRateLimit",
+          "filePath": "src/lib/auth-rate-limit.ts",
+          "lineRange": [
+            78,
+            98
+          ],
+          "summary": "Atomically consumes a rate-limit slot through a Redis Lua script and returns whether the request is allowed plus its retry delay.",
+          "tags": [
+            "rate-limiting",
+            "redis",
+            "api",
+            "validation"
+          ],
+          "complexity": "moderate"
+        }
+      ],
+      "edges": [
+        {
+          "source": "file:src/lib/auth-rate-limit.ts",
+          "target": "function:src/lib/auth-rate-limit.ts:validateRule",
+          "type": "contains",
+          "direction": "forward",
+          "weight": 1
+        },
+        {
+          "source": "file:src/lib/auth-rate-limit.ts",
+          "target": "function:src/lib/auth-rate-limit.ts:getConnectedRedis",
+          "type": "contains",
+          "direction": "forward",
+          "weight": 1
+        },
+        {
+          "source": "file:src/lib/auth-rate-limit.ts",
+          "target": "function:src/lib/auth-rate-limit.ts:consumeRateLimit",
+          "type": "contains",
+          "direction": "forward",
+          "weight": 1
+        },
+        {
+          "source": "file:src/lib/auth-rate-limit.ts",
+          "target": "function:src/lib/auth-rate-limit.ts:consumeRateLimit",
+          "type": "exports",
+          "direction": "forward",
+          "weight": 0.8
+        },
+        {
+          "source": "function:src/lib/auth-rate-limit.ts:consumeRateLimit",
+          "target": "function:src/lib/auth-rate-limit.ts:validateRule",
+          "type": "calls",
+          "direction": "forward",
+          "weight": 0.8
+        },
+        {
+          "source": "function:src/lib/auth-rate-limit.ts:consumeRateLimit",
+          "target": "function:src/lib/auth-rate-limit.ts:getConnectedRedis",
+          "type": "calls",
+          "direction": "forward",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "filePath": "src/lib/cache.server.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/lib/cart.functions.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/lib/cart.server.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/lib/cart.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/lib/catalog.functions.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/lib/catalog.server.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/lib/checkout.functions.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/lib/checkout.server.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/lib/email.ts",
+      "nodes": [
+        {
+          "id": "file:src/lib/email.ts",
+          "type": "file",
+          "name": "email.ts",
+          "filePath": "src/lib/email.ts",
+          "summary": "Sends contact form messages through Resend using configured sender and recipient addresses. It escapes submitted content before composing the HTML email and includes a plain-text alternative.",
+          "tags": [
+            "email",
+            "service",
+            "validation",
+            "api-handler"
+          ],
+          "complexity": "moderate"
+        },
+        {
+          "id": "function:src/lib/email.ts:sendContactEmail",
+          "type": "function",
+          "name": "sendContactEmail",
+          "filePath": "src/lib/email.ts",
+          "lineRange": [
+            29,
+            87
+          ],
+          "summary": "Builds and sends a contact email through Resend, escaping user-provided HTML and setting the sender, recipient, and reply-to address.",
+          "tags": [
+            "email",
+            "resend",
+            "service",
+            "validation"
+          ],
+          "complexity": "moderate"
+        }
+      ],
+      "edges": [
+        {
+          "source": "file:src/lib/email.ts",
+          "target": "function:src/lib/email.ts:sendContactEmail",
+          "type": "contains",
+          "direction": "forward",
+          "weight": 1
+        },
+        {
+          "source": "file:src/lib/email.ts",
+          "target": "function:src/lib/email.ts:sendContactEmail",
+          "type": "exports",
+          "direction": "forward",
+          "weight": 0.8
+        }
+      ]
+    },
+    {
+      "filePath": "src/lib/inventory.server.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/lib/order-display.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/lib/order-email.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/lib/orders.functions.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/lib/orders.server.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/lib/payments.server.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/lib/redis.server.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/lib/reservation-expiry.server.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/lib/reviews.functions.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/lib/reviews.server.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/lib/reviews.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/lib/shipping.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/lib/stripe.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/lib/wishlist.functions.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/lib/wishlist.server.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/lib/wishlist.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/routeTree.gen.ts",
+      "nodes": [
+        {
+          "id": "file:src/routeTree.gen.ts",
+          "type": "file",
+          "name": "routeTree.gen.ts",
+          "filePath": "src/routeTree.gen.ts",
+          "summary": "Generated TanStack Router route tree that assembles the application's file-based routes into the runtime route hierarchy.",
+          "tags": [
+            "routing",
+            "generated",
+            "route-tree"
+          ],
+          "complexity": "complex"
+        }
+      ],
+      "edges": []
+    },
+    {
+      "filePath": "src/routes/__root.tsx",
+      "nodes": [
+        {
+          "id": "file:src/routes/__root.tsx",
+          "type": "file",
+          "name": "__root.tsx",
+          "filePath": "src/routes/__root.tsx",
+          "summary": "Defines the root route metadata and HTML shell, loading global styles and mounting Router and Query developer tools.",
+          "tags": [
+            "root-route",
+            "document-shell",
+            "devtools"
+          ],
+          "complexity": "moderate"
+        },
+        {
+          "id": "function:src/routes/__root.tsx:RootDocument",
+          "type": "function",
+          "name": "RootDocument",
+          "filePath": "src/routes/__root.tsx",
+          "lineRange": [
+            43,
+            67
+          ],
+          "summary": "Renders the root HTML document with head metadata, route content, developer tools, and script tags.",
+          "tags": [
+            "root-layout",
+            "document-shell",
+            "component"
+          ],
+          "complexity": "moderate"
+        }
+      ],
+      "edges": [
+        {
+          "source": "file:src/routes/__root.tsx",
+          "target": "function:src/routes/__root.tsx:RootDocument",
+          "type": "contains",
+          "direction": "forward",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "filePath": "src/routes/account.tsx",
+      "nodes": [
+        {
+          "id": "file:src/routes/account.tsx",
+          "type": "file",
+          "name": "account.tsx",
+          "filePath": "src/routes/account.tsx",
+          "summary": "Implements the authenticated account page, redirects signed-out visitors, displays profile details, and offers sign-out and owner navigation.",
+          "tags": [
+            "route",
+            "account",
+            "authentication"
+          ],
+          "complexity": "simple"
+        },
+        {
+          "id": "function:src/routes/account.tsx:AccountPage",
+          "type": "function",
+          "name": "AccountPage",
+          "filePath": "src/routes/account.tsx",
+          "lineRange": [
+            16,
+            52
+          ],
+          "summary": "Displays the authenticated user's email and conditionally exposes administration navigation, with a sign-out action.",
+          "tags": [
+            "account",
+            "page-component",
+            "authentication"
+          ],
+          "complexity": "simple"
+        }
+      ],
+      "edges": [
+        {
+          "source": "file:src/routes/account.tsx",
+          "target": "function:src/routes/account.tsx:AccountPage",
+          "type": "contains",
+          "direction": "forward",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "filePath": "src/routes/admin.cache.tsx",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/routes/admin.index.tsx",
+      "nodes": [
+        {
+          "id": "file:src/routes/admin.index.tsx",
+          "type": "file",
+          "name": "admin.index.tsx",
+          "filePath": "src/routes/admin.index.tsx",
+          "summary": "Defines the admin dashboard route and presents active and deactivated member totals with links to category and member management.",
+          "tags": [
+            "route",
+            "admin-dashboard",
+            "component"
+          ],
+          "complexity": "moderate"
+        },
+        {
+          "id": "function:src/routes/admin.index.tsx:AdminDashboard",
+          "type": "function",
+          "name": "AdminDashboard",
+          "filePath": "src/routes/admin.index.tsx",
+          "lineRange": [
+            10,
+            72
+          ],
+          "summary": "Displays the member summary returned by the route loader and links to the admin category and user lists.",
+          "tags": [
+            "component",
+            "admin-dashboard",
+            "route-view"
+          ],
+          "complexity": "moderate"
+        }
+      ],
+      "edges": [
+        {
+          "source": "file:src/routes/admin.index.tsx",
+          "target": "function:src/routes/admin.index.tsx:AdminDashboard",
+          "type": "contains",
+          "direction": "forward",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "filePath": "src/routes/admin.inventory.tsx",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/routes/admin.orders.tsx",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/routes/admin.products.tsx",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/routes/admin.reviews.tsx",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/routes/admin.tsx",
+      "nodes": [
+        {
+          "id": "file:src/routes/admin.tsx",
+          "type": "file",
+          "name": "admin.tsx",
+          "filePath": "src/routes/admin.tsx",
+          "summary": "Guards the administration route to store owners and renders the shared admin header and nested route outlet.",
+          "tags": [
+            "route",
+            "admin",
+            "authorization"
+          ],
+          "complexity": "moderate"
+        },
+        {
+          "id": "function:src/routes/admin.tsx:AdminLayout",
+          "type": "function",
+          "name": "AdminLayout",
+          "filePath": "src/routes/admin.tsx",
+          "lineRange": [
+            22,
+            79
+          ],
+          "summary": "Renders the administration navigation shell, current owner email, and nested admin content.",
+          "tags": [
+            "admin",
+            "layout",
+            "navigation"
+          ],
+          "complexity": "moderate"
+        }
+      ],
+      "edges": [
+        {
+          "source": "file:src/routes/admin.tsx",
+          "target": "function:src/routes/admin.tsx:AdminLayout",
+          "type": "contains",
+          "direction": "forward",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "filePath": "src/routes/api/health.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/routes/api/stripe/webhook.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/routes/checkout.tsx",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/routes/index.tsx",
+      "nodes": [
+        {
+          "id": "file:src/routes/index.tsx",
+          "type": "file",
+          "name": "index.tsx",
+          "filePath": "src/routes/index.tsx",
+          "summary": "Renders the home page welcome screen and links visitors to the sign-in flow.",
+          "tags": [
+            "route",
+            "home-page",
+            "navigation"
+          ],
+          "complexity": "simple"
+        },
+        {
+          "id": "function:src/routes/index.tsx:Home",
+          "type": "function",
+          "name": "Home",
+          "filePath": "src/routes/index.tsx",
+          "lineRange": [
+            5,
+            20
+          ],
+          "summary": "Renders the landing page message and a link into the account sign-in experience.",
+          "tags": [
+            "home-page",
+            "page-component",
+            "navigation"
+          ],
+          "complexity": "simple"
+        }
+      ],
+      "edges": [
+        {
+          "source": "file:src/routes/index.tsx",
+          "target": "function:src/routes/index.tsx:Home",
+          "type": "contains",
+          "direction": "forward",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "filePath": "src/routes/products.$slug.tsx",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/routes/shop.tsx",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/routes/sign-in.tsx",
+      "nodes": [
+        {
+          "id": "file:src/routes/sign-in.tsx",
+          "type": "file",
+          "name": "sign-in.tsx",
+          "filePath": "src/routes/sign-in.tsx",
+          "summary": "Implements email one-time-code sign-in, including requesting, verifying, and resending codes with status and error feedback.",
+          "tags": [
+            "route",
+            "authentication",
+            "email-otp"
+          ],
+          "complexity": "complex"
+        },
+        {
+          "id": "function:src/routes/sign-in.tsx:SignInPage",
+          "type": "function",
+          "name": "SignInPage",
+          "filePath": "src/routes/sign-in.tsx",
+          "lineRange": [
+            20,
+            221
+          ],
+          "summary": "Manages the email OTP sign-in experience, handling code requests, verification, resend actions, and accessible feedback states.",
+          "tags": [
+            "sign-in",
+            "page-component",
+            "email-otp"
+          ],
+          "complexity": "complex"
+        }
+      ],
+      "edges": [
+        {
+          "source": "file:src/routes/sign-in.tsx",
+          "target": "function:src/routes/sign-in.tsx:SignInPage",
+          "type": "contains",
+          "direction": "forward",
+          "weight": 1
+        }
+      ]
+    },
+    {
+      "filePath": "src/routes/wishlist.tsx",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/styles.css",
+      "nodes": [
+        {
+          "id": "file:src/styles.css",
+          "type": "file",
+          "name": "styles.css",
+          "filePath": "src/styles.css",
+          "summary": "Defines the application theme tokens, Tailwind CSS integrations, font imports, and global styling for MarocShop’s interface.",
+          "tags": [
+            "styles",
+            "tailwind",
+            "theme",
+            "design-tokens"
+          ],
+          "complexity": "complex"
+        }
+      ],
+      "edges": []
+    },
+    {
+      "filePath": "src/tasks/expire-reservations.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/test/account-page.test.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/test/admin-cache.server.test.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/test/admin-dashboard.test.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/test/admin-inventory.server.test.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/test/admin-orders.server.test.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/test/admin-products.server.test.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/test/cache.server.test.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/test/cart-drawer.test.tsx",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/test/cart.server.test.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/test/catalog.server.test.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/test/checkout-page.test.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/test/checkout-prefill.test.tsx",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/test/checkout.functions.test.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/test/checkout.server.test.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/test/health.test.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/test/home-page.test.tsx",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/test/inventory.server.test.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/test/order-email.test.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/test/orders.server.test.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/test/payments.server.test.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/test/product-detail-page.test.tsx",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/test/reservation-expiry.server.test.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/test/reviews.server.test.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/test/shipping.test.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/test/shop-page.test.tsx",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/test/stripe-webhook.test.ts",
+      "nodes": [],
+      "edges": []
+    },
+    {
+      "filePath": "src/test/wishlist.server.test.ts",
+      "nodes": [],
+      "edges": []
+    }
+  ]
+}

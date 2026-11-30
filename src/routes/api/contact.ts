@@ -5,6 +5,7 @@ import { z } from "zod";
 
 import { consumeRateLimit, type RateLimitResult } from "#/lib/auth-rate-limit";
 import { sendContactEmail } from "#/lib/email";
+import { verifyTurnstileToken } from "#/lib/turnstile.server";
 
 const contactSchema = z.object({
 	name: z
@@ -19,6 +20,7 @@ const contactSchema = z.object({
 		.min(10, "Le message doit contenir au moins 10 caractères")
 		.max(5000),
 	company: z.string().max(200).optional(),
+	turnstileToken: z.string().trim().min(1).max(2048),
 });
 
 function getClientAddress(request: Request) {
@@ -72,6 +74,8 @@ export const Route = createFileRoute("/api/contact")({
 					);
 				}
 
+				const clientAddress = getClientAddress(request);
+
 				try {
 					const body = await request.json();
 					const result = contactSchema.safeParse(body);
@@ -86,8 +90,23 @@ export const Route = createFileRoute("/api/contact")({
 						);
 					}
 
-					const { name, email, message, company } = result.data;
+					const { name, email, message, company, turnstileToken } = result.data;
 					if (company?.trim()) return Response.json({ success: true });
+
+					const verification = await verifyTurnstileToken({
+						token: turnstileToken,
+						expectedAction: "contact",
+						remoteIp: clientAddress === "unknown" ? undefined : clientAddress,
+					});
+					if (!verification.ok) {
+						return Response.json(
+							{
+								message:
+									"La vérification anti-robot a échoué. Veuillez réessayer.",
+							},
+							{ status: 400 },
+						);
+					}
 
 					const data = await sendContactEmail({ name, email, message });
 

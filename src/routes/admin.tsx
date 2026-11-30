@@ -100,6 +100,13 @@ function AdminLayout() {
 						<Link
 							activeProps={{ className: "font-semibold text-primary" }}
 							className="text-muted-foreground hover:text-foreground"
+							to="/admin/promos"
+						>
+							Promos
+						</Link>
+						<Link
+							activeProps={{ className: "font-semibold text-primary" }}
+							className="text-muted-foreground hover:text-foreground"
 							to="/admin/cache"
 						>
 							Cache

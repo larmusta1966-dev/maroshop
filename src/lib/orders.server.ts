@@ -1,7 +1,16 @@
 import { and, asc, desc, eq, inArray } from "drizzle-orm";
 
 import { db } from "#/db";
-import { orderAddresses, orderEvents, orderItems, orders } from "#/db/schema";
+import {
+	inventoryReservations,
+	orderAddresses,
+	orderEvents,
+	orderItems,
+	orders,
+	paymentAttempts,
+} from "#/db/schema";
+import { invalidateCatalogCache } from "#/lib/cache.server";
+import { releaseInventoryReservationInTransaction } from "#/lib/inventory.server";
 
 export type CustomerOrderItem = {
 	id: string;
@@ -231,4 +240,123 @@ export async function getLatestCustomerShippingAddress(
 		.limit(1);
 
 	return row ?? null;
+}
+
+export class CustomerOrderNotFoundError extends Error {
+	constructor(orderId: string) {
+		super(`Commande introuvable : ${orderId}`);
+		this.name = "CustomerOrderNotFoundError";
+	}
+}
+
+export class CustomerOrderNotCancellableError extends Error {
+	constructor(status: string, paymentStatus: string) {
+		super(
+			`Impossible d’annuler cette commande (statut : ${status}, paiement : ${paymentStatus}).`,
+		);
+		this.name = "CustomerOrderNotCancellableError";
+	}
+}
+
+export async function cancelCustomerOrder({
+	orderId,
+	customerUserId,
+}: {
+	orderId: string;
+	customerUserId: string;
+}): Promise<{ orderId: string; orderNumber: string; status: "cancelled" }> {
+	const result = await db.transaction(async (tx) => {
+		const [order] = await tx
+			.select({
+				id: orders.id,
+				orderNumber: orders.orderNumber,
+				status: orders.status,
+				paymentStatus: orders.paymentStatus,
+			})
+			.from(orders)
+			.where(
+				and(eq(orders.id, orderId), eq(orders.customerUserId, customerUserId)),
+			)
+			.for("update");
+
+		if (!order) {
+			throw new CustomerOrderNotFoundError(orderId);
+		}
+
+		if (
+			order.status !== "pending_payment" ||
+			order.paymentStatus !== "unpaid"
+		) {
+			throw new CustomerOrderNotCancellableError(
+				order.status,
+				order.paymentStatus,
+			);
+		}
+
+		const [reservation] = await tx
+			.select({
+				id: inventoryReservations.id,
+				status: inventoryReservations.status,
+			})
+			.from(inventoryReservations)
+			.where(eq(inventoryReservations.orderId, order.id))
+			.orderBy(desc(inventoryReservations.createdAt))
+			.limit(1);
+
+		if (
+			reservation &&
+			reservation.status !== "released" &&
+			reservation.status !== "expired"
+		) {
+			await releaseInventoryReservationInTransaction(tx, reservation.id, {
+				reason: "released",
+				actorUserId: customerUserId,
+			});
+		}
+
+		const now = new Date();
+
+		await tx
+			.update(orders)
+			.set({
+				status: "cancelled",
+				paymentStatus: "failed",
+				updatedAt: now,
+			})
+			.where(eq(orders.id, order.id));
+
+		await tx
+			.update(paymentAttempts)
+			.set({ status: "failed", updatedAt: now })
+			.where(
+				and(
+					eq(paymentAttempts.orderId, order.id),
+					inArray(paymentAttempts.status, ["created", "processing"]),
+				),
+			);
+
+		await tx.insert(orderEvents).values({
+			orderId: order.id,
+			eventType: "customer_cancelled",
+			fromStatus: "pending_payment",
+			toStatus: "cancelled",
+			actorUserId: customerUserId,
+			note: "Commande annulée par le client — stock libéré",
+			metadata: reservation ? { reservationId: reservation.id } : undefined,
+		});
+
+		return {
+			orderId: order.id,
+			orderNumber: order.orderNumber,
+			status: "cancelled" as const,
+		};
+	});
+
+	try {
+		await invalidateCatalogCache();
+	} catch (error) {
+		console.error("Catalog cache invalidation error after cancel:", error);
+	}
+
+	return result;
 }

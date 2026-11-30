@@ -10,6 +10,8 @@ import {
 	checkoutCartFn,
 	getSavedShippingAddressFn,
 } from "#/lib/checkout.functions";
+import { validatePromoCodeFn } from "#/lib/promo-codes.functions";
+import type { ValidatedPromoCode } from "#/lib/promo-codes.server";
 import {
 	calculateShippingAmount,
 	getAmountToFreeShipping,
@@ -55,11 +57,49 @@ function CheckoutPage() {
 	const cart = useCart();
 	const [busy, setBusy] = useState(false);
 	const [error, setError] = useState("");
+	const [promoInput, setPromoInput] = useState("");
+	const [promoBusy, setPromoBusy] = useState(false);
+	const [promoError, setPromoError] = useState("");
+	const [appliedPromo, setAppliedPromo] = useState<ValidatedPromoCode | null>(
+		null,
+	);
 	const checkoutAttempt = useRef<{ fingerprint: string; key: string } | null>(
 		null,
 	);
 
 	const currency = cart.lines[0]?.currency ?? "JPY";
+	const discountAmount = appliedPromo?.discountAmount ?? 0;
+	const shippingAmount = calculateShippingAmount(cart.total);
+	const finalTotal = Math.max(0, cart.total - discountAmount + shippingAmount);
+
+	async function handleApplyPromo() {
+		const code = promoInput.trim();
+		if (!code || promoBusy) return;
+		setPromoBusy(true);
+		setPromoError("");
+		try {
+			const validated = await validatePromoCodeFn({
+				data: { code, subtotalAmount: cart.total },
+			});
+			setAppliedPromo(validated);
+			setPromoInput(validated.code);
+		} catch (caught) {
+			setAppliedPromo(null);
+			setPromoError(
+				caught instanceof Error
+					? caught.message
+					: "Code promo invalide ou expiré.",
+			);
+		} finally {
+			setPromoBusy(false);
+		}
+	}
+
+	function handleRemovePromo() {
+		setAppliedPromo(null);
+		setPromoInput("");
+		setPromoError("");
+	}
 
 	async function submit(event: FormEvent<HTMLFormElement>) {
 		event.preventDefault();
@@ -85,7 +125,8 @@ function CheckoutPage() {
 			variantId: line.variantId,
 			quantity: line.quantity,
 		}));
-		const fingerprint = JSON.stringify({ address, items });
+		const promoCode = appliedPromo?.code;
+		const fingerprint = JSON.stringify({ address, items, promoCode });
 		if (checkoutAttempt.current?.fingerprint !== fingerprint) {
 			checkoutAttempt.current = { fingerprint, key: crypto.randomUUID() };
 		}
@@ -99,6 +140,7 @@ function CheckoutPage() {
 					idempotencyKey: checkoutAttempt.current.key,
 					address,
 					items,
+					promoCode,
 				},
 			});
 
@@ -220,11 +262,19 @@ function CheckoutPage() {
 					<div className="flex items-center justify-between text-muted-foreground">
 						<span>Livraison</span>
 						<span className="tabular-nums">
-							{calculateShippingAmount(cart.total) === 0
+							{shippingAmount === 0
 								? "Gratuite"
-								: formatPrice(calculateShippingAmount(cart.total), currency)}
+								: formatPrice(shippingAmount, currency)}
 						</span>
 					</div>
+					{appliedPromo ? (
+						<div className="flex items-center justify-between text-emerald-700 dark:text-emerald-400">
+							<span>Code promo ({appliedPromo.code})</span>
+							<span className="tabular-nums font-medium">
+								- {formatPrice(discountAmount, currency)}
+							</span>
+						</div>
+					) : null}
 					{getAmountToFreeShipping(cart.total) > 0 ? (
 						<p className="text-xs text-muted-foreground">
 							Plus que{" "}
@@ -232,13 +282,55 @@ function CheckoutPage() {
 							bénéficier de la livraison gratuite.
 						</p>
 					) : null}
+					<div className="pt-2">
+						<Label
+							className="text-xs text-muted-foreground"
+							htmlFor="promoCode"
+						>
+							Code promo
+						</Label>
+						<div className="mt-1.5 flex gap-2">
+							<Input
+								aria-label="Code promo"
+								className="h-9 uppercase"
+								disabled={promoBusy || Boolean(appliedPromo)}
+								id="promoCode"
+								maxLength={40}
+								onChange={(e) => setPromoInput(e.target.value)}
+								placeholder="EX: MAROC10"
+								value={promoInput}
+							/>
+							{appliedPromo ? (
+								<Button
+									onClick={handleRemovePromo}
+									size="sm"
+									type="button"
+									variant="outline"
+								>
+									Retirer
+								</Button>
+							) : (
+								<Button
+									disabled={promoBusy || !promoInput.trim()}
+									onClick={handleApplyPromo}
+									size="sm"
+									type="button"
+									variant="secondary"
+								>
+									{promoBusy ? "Vérification…" : "Appliquer"}
+								</Button>
+							)}
+						</div>
+						{promoError ? (
+							<p className="mt-1.5 text-xs text-destructive" role="alert">
+								{promoError}
+							</p>
+						) : null}
+					</div>
 					<div className="flex items-center justify-between border-t pt-2 text-base">
 						<span className="font-semibold">Total</span>
 						<span className="text-lg font-semibold tabular-nums">
-							{formatPrice(
-								cart.total + calculateShippingAmount(cart.total),
-								currency,
-							)}
+							{formatPrice(finalTotal, currency)}
 						</span>
 					</div>
 				</div>

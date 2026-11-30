@@ -2,6 +2,7 @@
 
 import { cn } from "cn";
 import { useState } from "react";
+import { TurnstileWidget } from "@/components/TurnstileWidget";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -18,9 +19,16 @@ export function ContactForm() {
 		"idle" | "submitting" | "success" | "error"
 	>("idle");
 	const [errorMessage, setErrorMessage] = useState("");
+	const [turnstileToken, setTurnstileToken] = useState("");
+	const [turnstileReset, setTurnstileReset] = useState(0);
 
 	const handleSubmit = async (e: React.FormEvent) => {
 		e.preventDefault();
+		if (!turnstileToken) {
+			setStatus("error");
+			setErrorMessage("Merci de valider le contrôle anti-robot.");
+			return;
+		}
 		setStatus("submitting");
 		setErrorMessage("");
 
@@ -28,7 +36,7 @@ export function ContactForm() {
 			const response = await fetch("/api/contact", {
 				method: "POST",
 				headers: { "Content-Type": "application/json" },
-				body: JSON.stringify(formData),
+				body: JSON.stringify({ ...formData, turnstileToken }),
 			});
 
 			const data = await response.json();
@@ -39,11 +47,15 @@ export function ContactForm() {
 
 			setStatus("success");
 			setFormData({ name: "", email: "", message: "", company: "" });
+			setTurnstileToken("");
 		} catch (err) {
 			setStatus("error");
 			setErrorMessage(
 				err instanceof Error ? err.message : "Une erreur est survenue",
 			);
+			// The token was consumed by siteverify, so render a fresh challenge.
+			setTurnstileToken("");
+			setTurnstileReset((value) => value + 1);
 		}
 	};
 
@@ -120,6 +132,12 @@ export function ContactForm() {
 				/>
 			</div>
 
+			<TurnstileWidget
+				action="contact"
+				onToken={(token) => setTurnstileToken(token ?? "")}
+				resetSignal={turnstileReset}
+			/>
+
 			{status === "error" && (
 				<div
 					className={cn(
@@ -148,7 +166,7 @@ export function ContactForm() {
 			<Button
 				type="submit"
 				size="lg"
-				disabled={status === "submitting"}
+				disabled={status === "submitting" || !turnstileToken}
 				className="w-full sm:w-auto"
 			>
 				{status === "submitting" ? (

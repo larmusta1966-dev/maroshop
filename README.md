@@ -49,6 +49,9 @@ The app runs at `http://localhost:3000`.
 | `RESEND_TO_EMAIL` | Inbox that receives contact-form submissions. Defaults to `RESEND_FROM_EMAIL`. |
 | `STRIPE_SECRET_KEY` | Stripe secret key for checkout sessions and admin refunds. |
 | `STRIPE_WEBHOOK_SECRET` | Stripe webhook signing secret for `/api/stripe/webhook`. |
+| `VITE_TURNSTILE_SITE_KEY` | Public Cloudflare Turnstile site key embedded in the OTP and contact forms. |
+| `TURNSTILE_SECRET_KEY` | Turnstile secret used for server-side siteverify. Required in production. |
+| `TURNSTILE_ALLOWED_HOSTNAMES` | Optional comma-separated hostnames accepted from siteverify (defaults to `BETTER_AUTH_URL` / trusted origins). |
 
 ## Member Authentication & Admin
 
@@ -58,6 +61,14 @@ The app runs at `http://localhost:3000`.
   2. Read that account's `id` from the PostgreSQL `"user"` table.
   3. Set `STORE_ADMIN_USER_ID` to that ID and restart the app.
 - Admin routes cover `/admin` (overview), `/admin/products`, `/admin/categories`, `/admin/inventory` (lot-based FEFO stock & quarantine), `/admin/orders` (fulfillment & Stripe refunds), and `/admin/users`.
+
+## Bot Protection (Cloudflare Turnstile)
+
+The sign-in OTP endpoint and the contact form are protected by [Cloudflare Turnstile](https://developers.cloudflare.com/turnstile/):
+
+- `/sign-in` renders the widget with action `sign-in` and sends its token to Better Auth as `x-captcha-response`; the server enforces it on `/email-otp/send-verification-otp` (send and resend).
+- `/api/contact` verifies `turnstileToken` with `https://challenges.cloudflare.com/turnstile/v0/siteverify`, requiring `success: true`, action `contact`, and an approved hostname before sending email.
+- Set `VITE_TURNSTILE_SITE_KEY` (public) and `TURNSTILE_SECRET_KEY` (server-only) in `.env.local`. Without a secret the integration is skipped locally; production refuses to start.
 
 ## Email (Resend)
 
